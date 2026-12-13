@@ -1314,6 +1314,106 @@
     .bento-label { font-size:0.64rem; }
     .btn-submit,.btn-ink,.btn-gold-full { font-size:0.72rem; }
     .field input::placeholder,.field textarea::placeholder { color:rgba(82,91,85,0.72); }
+    .commission-shell { grid-template-columns:minmax(0,5.5fr) minmax(0,4.5fr); align-items:start; }
+    .commission-spec { padding:96px 5.5vw; }
+    .commission-inquiry { position:sticky; top:96px; align-self:start; max-height:calc(100svh - 112px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--hairline) transparent; padding:42px 4vw 48px; }
+    .commission-panel .section-head { margin-bottom:40px; }
+    .commission-panel .section-head p { margin-top:18px; }
+    .config-card .cfg-group { margin:0; padding:28px 0; border-bottom:1px solid var(--hairline); }
+    .config-card .cfg-group:first-child { padding-top:0; }
+    .config-card .dimension-group { border-bottom:0; padding-bottom:0; }
+    .range-scale { display:flex; justify-content:space-between; gap:12px; margin-top:8px; color:var(--ink-muted); font-family:var(--mono); font-size:0.68rem; }
+    #qty-text { color:var(--ink); }
+    .dimension-row { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:14px; margin-top:18px; }
+    .dimension-row input { min-width:0; width:100%; padding:12px 4px; border:0; border-bottom:1px solid rgba(17,30,23,0.3); border-radius:0; background:transparent; color:var(--ink); font-family:var(--mono); font-size:0.8rem; outline:none; }
+    .dimension-row input:focus { border-bottom-color:var(--gold); }
+    .dimension-row > span { color:var(--gold-ink); font-family:var(--serif); font-size:1.25rem; }
+    .dimension-row input::-webkit-outer-spin-button,.dimension-row input::-webkit-inner-spin-button { appearance:none; margin:0; }
+    .dimension-row input[type="number"] { appearance:textfield; }
+    .live-dossier { border:1px solid var(--hairline); border-radius:0; background:#E8E3DA; color:var(--ink); }
+    .live-dossier-head { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 16px; font-family:var(--mono); font-size:0.61rem; color:var(--ink-muted); }
+    .moq-badge { display:inline-flex; align-items:center; gap:7px; color:var(--ink); white-space:nowrap; }
+    .moq-badge i { width:6px; height:6px; border-radius:50%; background:var(--gold-ink); box-shadow:0 0 0 3px rgba(118,91,50,0.1); }
+    .preview-frame { position:relative; height:190px; overflow:hidden; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); background:var(--stone-deep); }
+    .preview-frame img { width:100%; height:100%; display:block; object-fit:cover; opacity:1; transition:opacity 0.2s var(--ease),transform 0.8s var(--ease); }
+    .preview-frame img.is-changing { opacity:0; }
+    .preview-frame:hover img { transform:scale(1.025); }
+    .preview-frame .fig-label { bottom:0; font-size:0.54rem; }
+    .live-specs { display:grid; grid-template-columns:1fr 1fr; list-style:none; }
+    .live-specs li { min-width:0; padding:12px 16px; border-bottom:1px dotted rgba(17,30,23,0.2); }
+    .live-specs li:nth-last-child(-n+2) { border-bottom:0; }
+    .live-specs li.wide { grid-column:1 / -1; }
+    .live-specs li > span { display:block; margin-bottom:5px; color:var(--ink-muted); font-family:var(--mono); font-size:0.57rem; }
+    .live-specs strong { display:block; color:var(--ink); font-family:var(--mono); font-size:0.66rem; font-weight:500; line-height:1.55; overflow-wrap:anywhere; }
+    .live-specs .gold-value { color:var(--gold-ink); }
+    .live-dossier.is-updating .live-value { animation:live-value 0.3s var(--ease); }
+    @keyframes live-value { from { opacity:0.45; transform:translateY(2px); } to { opacity:1; transform:translateY(0); } }
+    .commission-inquiry .inquiry-head { margin:36px 0 26px; padding-top:34px; border-top:1px solid var(--hairline); }
+    .commission-inquiry .inquiry-head h2 { font-size:36px; }
+    .commission-inquiry .field { margin-bottom:24px; }
+    .commission-inquiry .field textarea { min-height:92px; resize:none; overflow:auto; scrollbar-width:none; }
+    .commission-inquiry .field textarea::-webkit-scrollbar { display:none; }
+    @media (max-width:1200px) {
+      .commission-spec { padding:84px 4vw; }
+      .commission-inquiry { padding:36px 3vw 42px; }
+      .commission-inquiry .inquiry-head h2 { font-size:32px; }
+    }
+    @media (max-width:900px) {
+      .commission-shell { grid-template-columns:1fr; }
+      .commission-spec { padding:80px 6%; }
+      .commission-inquiry { position:static; max-height:none; overflow:visible; padding:64px 6%; border-left:0; border-top:1px solid var(--hairline); }
+      .preview-frame { height:300px; }
+    }
+    @media (max-width:640px) {
+      .commission-spec,.commission-inquiry { padding:68px 22px; }
+      .preview-frame { height:210px; }
+      .live-dossier-head { align-items:flex-start; flex-direction:column; }
+      .range-scale { font-size:0.59rem; }
+      .dimension-row { gap:9px; }
+      .live-specs li { padding:12px; }
+    }
+    body { overflow-x:clip; }
+    .commission-inquiry { max-height:none; overflow:visible; padding:32px 4vw 36px; }
+    .config-card .cfg-group { padding:32px 0; }
+    .preview-frame { height:150px; }
+    .live-dossier-head { padding:12px 14px; }
+    .live-specs li { padding:9px 14px; }
+    .live-specs li > span { margin-bottom:3px; font-size:0.56rem; }
+    .live-specs strong { font-size:0.65rem; line-height:1.45; }
+    .commission-inquiry .inquiry-head { margin:26px 0 18px; padding-top:24px; }
+    .commission-inquiry .inquiry-head .section-kicker { margin-bottom:12px; }
+    .commission-inquiry .inquiry-head h2 { font-size:32px; }
+    .commission-inquiry .inquiry-head p { display:none; }
+    .commission-inquiry .field { margin-bottom:18px; }
+    .commission-inquiry .field textarea { min-height:76px; }
+    @media (max-width:900px) {
+      .commission-inquiry { padding:64px 6%; }
+      .preview-frame { height:300px; }
+      .commission-inquiry .inquiry-head p { display:block; }
+    }
+    @media (max-width:640px) {
+      .commission-inquiry { padding:68px 22px; }
+      .preview-frame { height:210px; }
+    }
+    .commission-inquiry { padding:24px 4vw; }
+    .preview-frame { height:130px; }
+    .live-specs li { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:7px 12px; }
+    .live-specs li > span { margin:0; flex:0 0 auto; }
+    .live-specs strong { text-align:right; line-height:1.4; }
+    .commission-inquiry .inquiry-head { margin:20px 0 12px; padding-top:20px; padding-bottom:20px; }
+    .commission-inquiry .field { margin-bottom:12px; }
+    .commission-inquiry .field label { margin-bottom:6px; }
+    .commission-inquiry .field input,.commission-inquiry .field textarea { padding:9px 0; }
+    .commission-inquiry .field textarea { min-height:64px; }
+    .commission-inquiry .btn-submit { padding:14px; }
+    @media (max-width:900px) {
+      .commission-inquiry { padding:64px 6%; }
+      .preview-frame { height:300px; }
+    }
+    @media (max-width:640px) {
+      .commission-inquiry { padding:68px 22px; }
+      .preview-frame { height:210px; }
+    }
   </style>
   <noscript><style>.reveal { opacity:1; transform:none; }</style></noscript>
 </head>
@@ -1342,7 +1442,7 @@
         <button type="button" class="lang-btn active" id="lang-en" onclick="setLang('en')">EN</button>
         <button type="button" class="lang-btn" id="lang-zh" onclick="setLang('zh')">中文</button>
       </div>
-      <a href="#quote" class="nav-cta" data-i18n="nav_cta">Inquire</a>
+      <a href="#configurator" class="nav-cta" data-i18n="nav_cta">Inquire</a>
     </div>
   </nav>
 
@@ -1576,19 +1676,17 @@
     </div>
   </section>
 
-  <!-- Bespoke Commission Dossier -->
+  <!-- Bespoke Commission Workbench -->
   <div class="commission-shell">
-  <section class="commission-panel commission-spec" id="configurator">
-    <div class="section-head reveal">
-      <div>
-        <div class="section-kicker" data-i18n="cfg_k">05 / Bespoke Brief Builder</div>
-        <h2 data-i18n="cfg_h2">Build your packaging brief in 30 seconds.</h2>
+    <section class="commission-panel commission-spec" id="configurator">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker" data-i18n="cfg_k">05 / Bespoke Brief Builder</div>
+          <h2 data-i18n="cfg_h2">Build your packaging brief in 30 seconds.</h2>
+        </div>
+        <p data-i18n="cfg_p">Because exact unit cost depends on dimensions and paper weight, configure your specs below to receive an accurate factory quotation within 24 hours.</p>
       </div>
-      <p data-i18n="cfg_p">Because exact unit cost depends on dimensions and paper weight, configure your specs below to receive an accurate factory quotation within 24 hours.</p>
-    </div>
-
-    <div class="config-card reveal">
-      <div>
+      <div class="config-card reveal">
         <div class="cfg-group">
           <div class="cfg-label"><span data-i18n="cfg_l1">1. Structural Architecture</span></div>
           <div class="cfg-chips" id="cfg-types">
@@ -1597,21 +1695,14 @@
             <button type="button" class="cfg-chip" data-val="Luxury Rigid Magnetic Box" onclick="pickType(this)" data-i18n="t_rigid">Rigid Magnetic Box</button>
           </div>
         </div>
-
         <div class="cfg-group">
-          <div class="cfg-label">
-            <span data-i18n="cfg_l2">2. Target Production Volume</span>
-            <span id="qty-text" style="color:var(--forest);">1,000 pcs</span>
-          </div>
+          <div class="cfg-label"><span data-i18n="cfg_l2">2. Target Production Volume</span><span id="qty-text">1,000 pcs</span></div>
           <input type="range" id="qty-range" min="500" max="10000" step="500" value="1000" oninput="updateConfig()" />
-          <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--ink-muted); margin-top:8px;">
-            <span data-i18n="q_500">500 pcs (MOQ)</span>
-            <span>3,000 pcs</span>
-            <span data-i18n="q_10k">10,000+ pcs</span>
+          <div class="range-scale">
+            <span data-i18n="q_500">500 pcs (MOQ)</span><span data-i18n="q_3000">3,000 pcs</span><span data-i18n="q_10k">10,000+ pcs</span>
           </div>
         </div>
-
-        <div class="cfg-group" style="margin-bottom:0;">
+        <div class="cfg-group">
           <div class="cfg-label"><span data-i18n="cfg_l3">3. Craftsmanship &amp; Inserts (Multi-Select)</span></div>
           <div class="cfg-chips" id="cfg-finishes">
             <button type="button" class="cfg-chip selected" onclick="toggleCfgFinish(this)" data-i18n="f_matte">Soft-Touch Matte</button>
@@ -1621,75 +1712,52 @@
             <button type="button" class="cfg-chip selected" onclick="toggleCfgFinish(this)" data-i18n="f_fsc">100% FSC Eco Paper</button>
           </div>
         </div>
+        <div class="cfg-group dimension-group">
+          <div class="cfg-label"><span data-i18n="cfg_l4">4. Target Dimensions (Optional)</span><span>MM</span></div>
+          <div class="dimension-row">
+            <input id="dim-l" type="number" min="1" step="1" inputmode="numeric" placeholder="L" aria-label="Length in millimeters" oninput="updateConfig()" />
+            <span>×</span><input id="dim-w" type="number" min="1" step="1" inputmode="numeric" placeholder="W" aria-label="Width in millimeters" oninput="updateConfig()" />
+            <span>×</span><input id="dim-h" type="number" min="1" step="1" inputmode="numeric" placeholder="H" aria-label="Height in millimeters" oninput="updateConfig()" />
+          </div>
+        </div>
       </div>
+    </section>
 
-      <div class="cfg-summary">
-        <div>
-          <div class="dossier-ref"><span>Bespoke Commission Dossier</span><strong id="brief-id">AA-CM-01000</strong></div>
-          <div class="cfg-sum-kicker" data-i18n="sum_k">Factory Production Plan</div>
-          <div class="cfg-sum-title" id="sum-headline">Qualified for Direct Production</div>
-          <p class="cfg-sum-note" data-i18n="sum_n">Exact factory-direct pricing calculated from your box dimensions &amp; print coverage within 24 hours.</p>
-          <ul class="cfg-rows">
-            <li><span data-i18n="sr_arch">Architecture</span><strong id="sr-type">Corrugated Mailer</strong></li>
-            <li><span data-i18n="sr_finish">Selected Finishes</span><strong id="sr-finishes">Soft-Touch Matte, 100% FSC Eco Paper</strong></li>
-            <li><span data-i18n="sr_vol">Volume Tier</span><strong id="sr-qty">1,000 pcs</strong></li>
-            <li><span data-i18n="sr_sample">Physical Proofing</span><strong id="sr-sample">5–7 Business Days</strong></li>
-            <li><span data-i18n="sr_prod">Mass Production</span><strong id="sr-lead">10–12 Business Days</strong></li>
-            <li><span data-i18n="sr_ship">Recommended Freight</span><strong id="sr-freight">DDP Air / Fast Sea</strong></li>
-            <li><span data-i18n="sr_cad">3D Structural Dieline</span><strong style="color:var(--gold);" data-i18n="sr_free">Complimentary</strong></li>
-          </ul>
+    <section class="commission-panel commission-inquiry" id="quote">
+      <div class="live-dossier reveal" id="commission-preview">
+        <div class="live-dossier-head"><span data-i18n="preview_k">Live Commission Preview</span><span class="moq-badge"><i></i><span id="sum-headline">MOQ Qualified</span></span></div>
+        <div class="preview-frame">
+          <img id="preview-image" src="box1.webp" data-base="box1" alt="Selected packaging architecture" onerror="imgFallback(this,this.dataset.base)" />
+          <span class="fig-label" id="preview-fig">FIG. 01 / MAILER</span>
         </div>
-        <button type="button" class="btn-gold-full" onclick="sendConfigToForm()" data-i18n="sum_btn">Lock Brief &amp; Request Factory Quote →</button>
+        <ul class="live-specs">
+          <li class="wide"><span data-i18n="sr_arch">Architecture</span><strong class="live-value" id="sr-type">Corrugated Mailer</strong></li>
+          <li><span data-i18n="sr_vol">Quantity</span><strong class="live-value" id="sr-qty">1,000 pcs</strong></li>
+          <li><span data-i18n="sr_dims">Target Size</span><strong class="live-value" id="sr-dims">Open</strong></li>
+          <li class="wide"><span data-i18n="sr_finish">Selected Finishes</span><strong class="live-value" id="sr-finishes">Soft-Touch Matte, 100% FSC Eco Paper</strong></li>
+          <li><span data-i18n="sr_sample">Proofing</span><strong class="live-value" id="sr-sample">5–7 Business Days</strong></li>
+          <li><span data-i18n="sr_prod">Production</span><strong class="live-value" id="sr-lead">8–10 Business Days</strong></li>
+          <li><span data-i18n="sr_ship">DDP Freight</span><strong class="live-value" id="sr-freight">DDP Air Express</strong></li>
+          <li><span data-i18n="sr_cad">3D Dieline</span><strong class="live-value gold-value" data-i18n="sr_free">Complimentary</strong></li>
+        </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- Quote Form -->
-  <section class="commission-panel commission-inquiry" id="quote">
-    <div class="section-head reveal">
-      <div>
-        <div class="section-kicker" data-i18n="q_k">06 / Direct Factory Inquiry</div>
-        <h2 data-i18n="q_h2">Request your tailored quote &amp; free dieline.</h2>
+      <div class="section-head reveal inquiry-head">
+        <div><div class="section-kicker" data-i18n="q_k">06 / Direct Factory Inquiry</div><h2 data-i18n="q_h2">Request your tailored quote &amp; free dieline.</h2></div>
+        <p data-i18n="q_p">Share your target dimensions or product link. Our sourcing team responds directly from the production floor within 24 hours.</p>
       </div>
-      <p data-i18n="q_p">Share your target dimensions or product link. Our sourcing team responds directly from the production floor within 24 hours.</p>
-    </div>
-
-    <div class="quote-card reveal">
-      <form id="inquiry-form" action="https://script.google.com/macros/s/AKfycbxoNAZQsErlK7YSdQBQGh2UTN6W5yI-Y0Sjh3wtRooUm3suvYp7zDns7Sc-vhTwdbUTmw/exec" method="POST">
-        <div class="form-2col">
-          <div class="field">
-            <label data-i18n="fl_name">Name &amp; Brand *</label>
-            <input type="text" name="name" id="in-name" placeholder="e.g., Claire / Botanical Lab" required />
+      <div class="quote-card reveal">
+        <form id="inquiry-form" action="https://script.google.com/macros/s/AKfycbxoNAZQsErlK7YSdQBQGh2UTN6W5yI-Y0Sjh3wtRooUm3suvYp7zDns7Sc-vhTwdbUTmw/exec" method="POST">
+          <div class="form-2col">
+            <div class="field"><label data-i18n="fl_name">Name &amp; Brand *</label><input type="text" name="name" id="in-name" placeholder="e.g., Claire / Botanical Lab" required /></div>
+            <div class="field"><label data-i18n="fl_email">Work Email *</label><input type="email" name="email" id="in-email" placeholder="claire@yourbrand.com" required /></div>
           </div>
-          <div class="field">
-            <label data-i18n="fl_email">Work Email *</label>
-            <input type="email" name="email" id="in-email" placeholder="claire@yourbrand.com" required />
-          </div>
-        </div>
-        <div class="form-2col">
-          <div class="field">
-            <label data-i18n="fl_type">Box Architecture</label>
-            <select name="boxType" id="form-box-type">
-              <option value="Corrugated Mailer Box" data-i18n="op_1">Corrugated Mailer Box</option>
-              <option value="Folding Carton" data-i18n="op_2">Editorial Folding Carton</option>
-              <option value="Luxury Rigid Magnetic Box" data-i18n="op_3">Luxury Rigid / Magnetic Box</option>
-              <option value="Multi-SKU Packaging Suite" data-i18n="op_4">Multi-SKU Packaging Suite</option>
-            </select>
-          </div>
-          <div class="field">
-            <label data-i18n="fl_dest">Destination Country (DDP Freight)</label>
-            <input type="text" name="country" id="in-country" placeholder="e.g., United States, UK, EU, Australia" />
-          </div>
-        </div>
-        <div class="field">
-          <label data-i18n="fl_det">Dimensions (L × W × H), Quantity &amp; Finishing Notes *</label>
-          <textarea name="details" id="form-details" rows="5" placeholder="e.g., 210 × 150 × 75 mm, 1,000 pcs, deep forest matte finish with champagne gold foil logo..." required></textarea>
-        </div>
-        <button type="submit" class="btn-submit" id="inquiry-submit" data-i18n="fl_btn">Send Direct Inquiry</button>
-        <div class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
-      </form>
-    </div>
-  </section>
+          <div class="field"><label data-i18n="fl_dest">Destination Country (DDP Freight)</label><input type="text" name="country" id="in-country" placeholder="e.g., United States, UK, EU, Australia" /></div>
+          <div class="field"><label data-i18n="fl_det">Additional Notes</label><textarea name="details" id="form-details" rows="4" placeholder="Product link, special material or delivery notes..."></textarea></div>
+          <button type="submit" class="btn-submit" id="inquiry-submit" data-i18n="fl_btn">Send Direct Inquiry</button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        </form>
+      </div>
+    </section>
   </div>
 
   <footer>
@@ -1768,17 +1836,16 @@
         pr0_t: "01. CAD Engineering", pr0_s: "Free 3D dieline file", pr1_t: "02. Physical Proofing", pr1_s: "DHL sample to your desk", pr2_t: "03. Mass Production", pr2_s: "Live press & QC updates", pr3_t: "04. DDP Doorstep", pr3_s: "Air express or sea freight",
         cfg_k: "05 / Bespoke Brief Builder", cfg_h2: "Build your packaging brief in 30 seconds.", cfg_p: "Because exact unit cost depends on dimensions and paper weight, configure your specs below to receive an accurate factory quotation within 24 hours.",
         cfg_l1: "1. Structural Architecture", t_mailer: "Corrugated Mailer", t_carton: "Folding Carton", t_rigid: "Rigid Magnetic Box",
-        cfg_l2: "2. Target Production Volume", q_500: "500 pcs (MOQ)", q_10k: "10,000+ pcs",
+        cfg_l2: "2. Target Production Volume", q_500: "500 pcs (MOQ)", q_3000: "3,000 pcs", q_10k: "10,000+ pcs",
         cfg_l3: "3. Craftsmanship & Inserts (Multi-Select)", f_matte: "Soft-Touch Matte", f_foil: "Hot Gold/Silver Foil", f_emboss: "Blind Embossing", f_pulp: "Molded Pulp / Paper Insert", f_fsc: "100% FSC Eco Paper",
-        sum_k: "Factory Production Plan", sum_n: "Exact factory-direct pricing calculated from your box dimensions & print coverage within 24 hours.",
-        sr_arch: "Architecture", sr_finish: "Selected Finishes", sr_vol: "Volume Tier", sr_sample: "Physical Proofing", sr_prod: "Mass Production", sr_ship: "Recommended Freight", sr_cad: "3D Structural Dieline", sr_free: "Complimentary",
-        sum_btn: "Lock Brief & Request Factory Quote →",
+        cfg_l4: "4. Target Dimensions (Optional)", preview_k: "Live Commission Preview",
+        sr_arch: "Architecture", sr_finish: "Selected Finishes", sr_vol: "Quantity", sr_dims: "Target Size", sr_sample: "Proofing", sr_prod: "Production", sr_ship: "DDP Freight", sr_cad: "3D Dieline", sr_free: "Complimentary",
         q_k: "06 / Direct Factory Inquiry", q_h2: "Request your tailored quote & free dieline.", q_p: "Share your target dimensions or product link. Our sourcing team responds directly from the production floor within 24 hours.",
         fl_name: "Name & Brand *", fl_email: "Work Email *", fl_type: "Box Architecture", op_1: "Corrugated Mailer Box", op_2: "Editorial Folding Carton", op_3: "Luxury Rigid / Magnetic Box", op_4: "Multi-SKU Packaging Suite",
-        fl_dest: "Destination Country (DDP Freight)", fl_det: "Dimensions (L × W × H), Quantity & Finishing Notes *", fl_btn: "Send Direct Inquiry", fl_sending: "Sending Your Inquiry…",
-        fs_pending: "Please keep this page open while we deliver your brief.", fs_success: "✓ Inquiry sent successfully. Our team will reply within 24 hours.", fs_error: "We could not confirm delivery. Please email",
+        fl_dest: "Destination Country (DDP Freight)", fl_det: "Additional Notes", fl_btn: "Send Direct Inquiry", fl_sending: "Sending Your Inquiry…",
+        fs_pending: "Please keep this page open while we deliver your brief.", fs_success: "Inquiry sent successfully. Our team will reply within 24 hours.", fs_error: "We could not confirm delivery. Please email",
         ft_txt: "Factory-Direct Paper Packaging • FSC Certified • Direct Email: pandaohe10@gmail.com",
-        ph_name: "e.g., Claire / Botanical Lab", ph_email: "claire@yourbrand.com", ph_country: "e.g., United States, UK, EU, Australia", ph_det: "e.g., 210 × 150 × 75 mm, 1,000 pcs, deep forest matte finish with champagne gold foil logo...",
+        ph_name: "e.g., Claire / Botanical Lab", ph_email: "claire@yourbrand.com", ph_country: "e.g., United States, UK, EU, Australia", ph_det: "Product link, special material or delivery notes...",
         modal_btn: "Use This Architecture for Quote →", scen_btn: "Request Similar Setup →"
       },
       zh: {
@@ -1808,17 +1875,16 @@
         pr0_t: "01. 免费结构刀版", pr0_s: "24 小时出 3D 刀版", pr1_t: "02. 实物色准打样", pr1_s: "DHL 直寄客户桌面", pr2_t: "03. 自动化大货量产", pr2_s: "印刷与质检实拍同步", pr3_t: "04. 全球 DDP 交付", pr3_s: "空海运双清包税到门",
         cfg_k: "05 / 定制需求配置器", cfg_h2: "30 秒生成您的专属工厂核价清单。", cfg_p: "定制纸盒精准单价取决于具体长宽高尺寸与印色覆盖率；请在此锁定工艺参数，我们将在 24 小时内为您出具精准源头报价。",
         cfg_l1: "1. 选择盒子结构类型", t_mailer: "瓦楞飞机盒", t_carton: "卡纸彩盒", t_rigid: "磁吸精装礼盒",
-        cfg_l2: "2. 预计采购批量", q_500: "500 个 (起订量)", q_10k: "10,000+ 个",
+        cfg_l2: "2. 预计采购批量", q_500: "500 个 (起订量)", q_3000: "3,000 个", q_10k: "10,000+ 个",
         cfg_l3: "3. 工艺与环保内托 (可多选)", f_matte: "丝绒触感哑膜", f_foil: "烫金 / 烫银工艺", f_emboss: "立体击凸 / 盲压", f_pulp: "环保纸浆 / 卡纸内托", f_fsc: "100% FSC 环保纸材",
-        sum_k: "源头工厂排产建议", sum_n: "提交具体盒型尺寸后，工厂工程师将在 24 小时内核算精确出厂价与 DDP 物流费。",
-        sr_arch: "意向盒型", sr_finish: "已选工艺与内托", sr_vol: "数量阶梯", sr_sample: "实物打样周期", sr_prod: "预计大货货期", sr_ship: "推荐国际物流", sr_cad: "3D 结构刀版图", sr_free: "免费赠送",
-        sum_btn: "锁定此配置并获取 24h 精准报价 →",
+        cfg_l4: "4. 目标尺寸（选填，长 × 宽 × 高）", preview_k: "实时联动预览工单",
+        sr_arch: "当前盒型", sr_finish: "已选工艺与内托", sr_vol: "预计数量", sr_dims: "目标尺寸", sr_sample: "实物打样周期", sr_prod: "预计大货货期", sr_ship: "推荐 DDP 物流", sr_cad: "3D 结构刀版图", sr_free: "免费赠送",
         q_k: "06 / 工厂直连询盘", q_h2: "提交尺寸需求，24 小时内获取源头核价。", q_p: "留下您的盒型尺寸或产品链接，我们直接对接车间核算成本并免费附赠结构建议。",
         fl_name: "您的称呼与品牌 *", fl_email: "联系邮箱 *", fl_type: "意向盒型", op_1: "定制瓦楞飞机盒", op_2: "高端美妆卡纸彩盒", op_3: "高定磁吸精装礼盒", op_4: "多品类组合包装套装",
-        fl_dest: "收货国家 / 地区 (核算 DDP 运费)", fl_det: "目标尺寸 (长×宽×高)、数量与工艺备注 *", fl_btn: "立即发送需求至源头团队", fl_sending: "正在发送您的询盘…",
-        fs_pending: "请保持当前页面打开，我们正在提交您的包装需求。", fs_success: "✓ 提交成功，源头团队将在 24 小时内回复您。", fs_error: "暂时无法确认是否送达，请直接发送邮件至",
+        fl_dest: "收货国家 / 地区 (核算 DDP 运费)", fl_det: "补充说明", fl_btn: "立即发送需求至源头团队", fl_sending: "正在发送您的询盘…",
+        fs_pending: "请保持当前页面打开，我们正在提交您的包装需求。", fs_success: "提交成功，源头团队将在 24 小时内回复您。", fs_error: "暂时无法确认是否送达，请直接发送邮件至",
         ft_txt: "源头纸盒包装出口制造 • FSC 国际环保认证 • 商务联系邮箱：pandaohe10@gmail.com",
-        ph_name: "例如：林小姐 / 某某护肤品牌", ph_email: "name@yourbrand.com", ph_country: "例如：美国、英国、欧盟、澳大利亚", ph_det: "例如：210 × 150 × 75 mm，数量 1,000 个，深墨绿触感哑膜配香槟金烫金 Logo...",
+        ph_name: "例如：林小姐 / 某某护肤品牌", ph_email: "name@yourbrand.com", ph_country: "例如：美国、英国、欧盟、澳大利亚", ph_det: "产品链接、特殊材质或交付要求...",
         modal_btn: "带此盒型规格去询价 →", scen_btn: "定制同款行业方案 →"
       }
     };
@@ -1957,12 +2023,28 @@
 
       try {
         const formData = new FormData(inquiryForm);
+        const note = String(formData.get('details') || '').trim();
+        const qty = parseInt(document.getElementById('qty-range').value, 10).toLocaleString();
+        const isZh = lang === 'zh';
+        const dimensions = readDimensions() || (isZh ? '未填写' : 'Not specified');
+        const detailLines = isZh ? [
+          `预计数量：${qty} 个`,
+          `已选工艺：${document.getElementById('sr-finishes').textContent}`,
+          `目标尺寸：${dimensions}`,
+          `推荐物流：${document.getElementById('sr-freight').textContent}`
+        ] : [
+          `Quantity: ${qty} pcs`,
+          `Finishes: ${document.getElementById('sr-finishes').textContent}`,
+          `Dimensions: ${dimensions}`,
+          `Recommended Freight: ${document.getElementById('sr-freight').textContent}`
+        ];
+        if (note) detailLines.push(isZh ? `补充说明：${note}` : `Additional Notes: ${note}`);
         const payload = {
           name: formData.get('name') || '',
           email: formData.get('email') || '',
-          boxType: formData.get('boxType') || '',
+          boxType: cfgTypeVal,
           country: formData.get('country') || '',
-          details: formData.get('details') || ''
+          details: detailLines.join('\n')
         };
 
         const response = await fetch(inquiryForm.action, {
@@ -2069,11 +2151,11 @@
     }
 
     function prefillScen(typeVal, title) {
-      document.getElementById('form-box-type').value = typeVal;
+      selectConfigType(typeVal);
       document.getElementById('form-details').value = lang === 'zh'
         ? `希望定制类似案例「${title}」的包装方案。\n目标尺寸 (长×宽×高) 与数量：`
         : `Interested in a structural packaging solution similar to: "${title}".\nTarget dimensions (L × W × H) & quantity: `;
-      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
     }
 
     function switchProcess(idx) {
@@ -2111,10 +2193,18 @@
     }
     function jumpFromModal() {
       closeModal();
-      document.getElementById('form-box-type').value = curModalVal;
-      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+      selectConfigType(curModalVal);
+      document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
     }
 
+    function selectConfigType(typeVal) {
+      const btn = Array.from(document.querySelectorAll('#cfg-types .cfg-chip')).find(el => el.dataset.val === typeVal);
+      if (!btn) return;
+      document.querySelectorAll('#cfg-types .cfg-chip').forEach(el => el.classList.remove('selected'));
+      btn.classList.add('selected');
+      cfgTypeVal = typeVal;
+      updateConfig();
+    }
     function pickType(btn) {
       document.querySelectorAll('#cfg-types .cfg-chip').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
@@ -2125,45 +2215,59 @@
       btn.classList.toggle('selected');
       updateConfig();
     }
+    function readDimensions() {
+      const values = ['dim-l', 'dim-w', 'dim-h'].map(id => document.getElementById(id).value.trim());
+      return values.every(value => Number(value) > 0) ? values.join(' × ') + ' mm' : '';
+    }
+    let previewImageTimer;
+    function updatePreviewImage() {
+      const meta = {
+        'Corrugated Mailer Box': { base: 'box1', en: 'Corrugated Mailer Box', zh: '瓦楞飞机盒', fig: 'FIG. 01 / MAILER' },
+        'Folding Carton': { base: 'box2', en: 'Editorial Folding Carton', zh: '卡纸彩盒', fig: 'FIG. 02 / CARTON' },
+        'Luxury Rigid Magnetic Box': { base: 'box3', en: 'Architectural Rigid Box', zh: '磁吸精装礼盒', fig: 'FIG. 03 / RIGID' }
+      }[cfgTypeVal];
+      const img = document.getElementById('preview-image');
+      if (!meta || img.dataset.base === meta.base) return;
+      window.clearTimeout(previewImageTimer);
+      img.classList.add('is-changing');
+      previewImageTimer = window.setTimeout(() => {
+        img.dataset.base = meta.base;
+        delete img.dataset.fallbackApplied;
+        img.alt = meta[lang];
+        img.onload = () => img.classList.remove('is-changing');
+        img.src = meta.base + '.webp';
+        document.getElementById('preview-fig').textContent = meta.fig;
+      }, 120);
+    }
     function updateConfig() {
       const qty = parseInt(document.getElementById('qty-range').value, 10);
       const selType = document.querySelector('#cfg-types .cfg-chip.selected');
       const isZh = lang === 'zh';
       const selectedFinishes = Array.from(document.querySelectorAll('#cfg-finishes .cfg-chip.selected')).map(c => c.textContent.trim());
-      const typeCode = { 'Corrugated Mailer Box': 'CM', 'Folding Carton': 'FC', 'Luxury Rigid Magnetic Box': 'RB' }[cfgTypeVal] || 'BX';
+      const preview = document.getElementById('commission-preview');
 
       document.getElementById('qty-text').textContent = qty.toLocaleString() + (isZh ? ' 个' : ' pcs');
       document.getElementById('sr-type').textContent = selType ? selType.textContent : cfgTypeVal;
       document.getElementById('sr-finishes').textContent = selectedFinishes.join(isZh ? '、' : ', ') || (isZh ? '常规四色印刷' : 'Standard CMYK');
       document.getElementById('sr-qty').textContent = qty.toLocaleString() + (isZh ? ' 个' : ' pcs');
-      document.getElementById('brief-id').textContent = `AA-${typeCode}-${String(qty).padStart(5, '0')}`;
+      document.getElementById('sr-dims').textContent = readDimensions() || (isZh ? '待补充' : 'Open');
+      document.getElementById('sum-headline').textContent = isZh ? '已达起订量' : 'MOQ Qualified';
+      preview.classList.remove('is-updating');
+      void preview.offsetWidth;
+      preview.classList.add('is-updating');
+      updatePreviewImage();
 
       if (qty >= 5000) {
-        document.getElementById('sum-headline').textContent = isZh ? '大宗阶梯直供档位 ✓' : 'Volume Production Qualified ✓';
         document.getElementById('sr-lead').textContent = isZh ? '12–15 个工作日' : '12–15 Business Days';
         document.getElementById('sr-freight').textContent = isZh ? 'DDP 经济海运专线' : 'DDP Sea Freight (Best Value)';
       } else if (qty >= 2000) {
-        document.getElementById('sum-headline').textContent = isZh ? '标准商业量产档位 ✓' : 'Standard Commercial Run ✓';
         document.getElementById('sr-lead').textContent = isZh ? '10–12 个工作日' : '10–12 Business Days';
         document.getElementById('sr-freight').textContent = isZh ? 'DDP 快船海运 / 空运' : 'DDP Fast Sea / Air';
       } else {
-        document.getElementById('sum-headline').textContent = isZh ? '灵活低起订量试单 ✓' : 'Flexible Launch Run Qualified ✓';
         document.getElementById('sr-lead').textContent = isZh ? '8–10 个工作日' : '8–10 Business Days';
         document.getElementById('sr-freight').textContent = isZh ? 'DDP 国际空运直达' : 'DDP Air Express (Fastest)';
       }
       document.getElementById('sr-sample').textContent = isZh ? '5–7 个工作日' : '5–7 Business Days';
-    }
-
-    function sendConfigToForm() {
-      const qty = parseInt(document.getElementById('qty-range').value, 10).toLocaleString();
-      const finishes = Array.from(document.querySelectorAll('#cfg-finishes .cfg-chip.selected')).map(c => c.textContent).join(', ');
-      const freight = document.getElementById('sr-freight').textContent;
-      document.getElementById('form-box-type').value = cfgTypeVal;
-      document.getElementById('form-details').value = lang === 'zh'
-        ? `[定制配置器已锁定需求]\n• 盒型结构：${document.getElementById('sr-type').textContent}\n• 预计数量：${qty} 个\n• 已选工艺：${finishes || '常规四色印刷'}\n• 推荐物流：${freight}\n• 目标尺寸 (长×宽×高)：`
-        : `[Bespoke Packaging Brief]\n• Box Architecture: ${cfgTypeVal}\n• Target Volume: ${qty} pcs\n• Selected Finishes: ${finishes || 'Standard CMYK'}\n• Recommended Freight: ${freight}\n• Target Dimensions (L × W × H): `;
-      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('form-details').focus();
     }
 
     selectCraft('foil');
