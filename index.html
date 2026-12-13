@@ -863,6 +863,38 @@
       transition: background 0.3s, transform 0.3s var(--ease);
     }
     .btn-submit:hover { background: var(--ink); transform: translateY(-2px); }
+    .btn-submit:disabled {
+      background: var(--ink-muted);
+      cursor: wait;
+      opacity: 0.78;
+      transform: none;
+    }
+    .form-status {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: #FAF9F6;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+    .form-status[hidden] { display: none; }
+    .form-status-pending {
+      border-color: rgba(25, 50, 40, 0.2);
+      color: var(--forest);
+    }
+    .form-status-success {
+      border-color: rgba(25, 50, 40, 0.28);
+      background: rgba(25, 50, 40, 0.06);
+      color: var(--forest);
+    }
+    .form-status-error {
+      border-color: rgba(156, 74, 45, 0.25);
+      background: rgba(156, 74, 45, 0.06);
+      color: #7E3F29;
+    }
+    .form-status a { color: inherit; font-weight: 600; }
 
     /* Modal */
     .modal-bg {
@@ -1249,9 +1281,10 @@
     </div>
 
     <div class="quote-card reveal">
-      <form action="https://formsubmit.co/pandaohe10@gmail.com" method="POST">
+      <form id="inquiry-form" action="https://formsubmit.co/ajax/pandaohe10@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New Bespoke Packaging Brief — Atelier Apex" />
         <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
         <div class="form-2col">
           <div class="field">
             <label data-i18n="fl_name">Name &amp; Brand *</label>
@@ -1281,7 +1314,8 @@
           <label data-i18n="fl_det">Dimensions (L × W × H), Quantity &amp; Finishing Notes *</label>
           <textarea name="details" id="form-details" rows="5" placeholder="e.g., 210 × 150 × 75 mm, 1,000 pcs, deep forest matte finish with champagne gold foil logo..." required></textarea>
         </div>
-        <button type="submit" class="btn-submit" data-i18n="fl_btn">Send Direct Inquiry</button>
+        <button type="submit" class="btn-submit" id="inquiry-submit" data-i18n="fl_btn">Send Direct Inquiry</button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
       </form>
     </div>
   </section>
@@ -1366,7 +1400,8 @@
         sum_btn: "Lock Brief & Request Factory Quote →",
         q_k: "06 / Direct Factory Inquiry", q_h2: "Request your tailored quote & free dieline.", q_p: "Share your target dimensions or product link. Our sourcing team responds directly from the production floor within 24 hours.",
         fl_name: "Name & Brand *", fl_email: "Work Email *", fl_type: "Box Architecture", op_1: "Corrugated Mailer Box", op_2: "Editorial Folding Carton", op_3: "Luxury Rigid / Magnetic Box", op_4: "Multi-SKU Packaging Suite",
-        fl_dest: "Destination Country (DDP Freight)", fl_det: "Dimensions (L × W × H), Quantity & Finishing Notes *", fl_btn: "Send Direct Inquiry",
+        fl_dest: "Destination Country (DDP Freight)", fl_det: "Dimensions (L × W × H), Quantity & Finishing Notes *", fl_btn: "Send Direct Inquiry", fl_sending: "Sending Your Inquiry…",
+        fs_pending: "Please keep this page open while we deliver your brief.", fs_success: "✓ Inquiry sent successfully. Our team will reply within 24 hours.", fs_error: "We could not confirm delivery. Please email",
         ft_txt: "Factory-Direct Paper Packaging • FSC Certified • Direct Email: pandaohe10@gmail.com",
         ph_name: "e.g., Claire / Botanical Lab", ph_email: "claire@yourbrand.com", ph_country: "e.g., United States, UK, EU, Australia", ph_det: "e.g., 210 × 150 × 75 mm, 1,000 pcs, deep forest matte finish with champagne gold foil logo...",
         modal_btn: "Use This Architecture for Quote →", scen_btn: "Request Similar Setup →"
@@ -1405,7 +1440,8 @@
         sum_btn: "锁定此配置并获取 24h 精准报价 →",
         q_k: "06 / 工厂直连询盘", q_h2: "提交尺寸需求，24 小时内获取源头核价。", q_p: "留下您的盒型尺寸或产品链接，我们直接对接车间核算成本并免费附赠结构建议。",
         fl_name: "您的称呼与品牌 *", fl_email: "联系邮箱 *", fl_type: "意向盒型", op_1: "定制瓦楞飞机盒", op_2: "高端美妆卡纸彩盒", op_3: "高定磁吸精装礼盒", op_4: "多品类组合包装套装",
-        fl_dest: "收货国家 / 地区 (核算 DDP 运费)", fl_det: "目标尺寸 (长×宽×高)、数量与工艺备注 *", fl_btn: "立即发送需求至源头团队",
+        fl_dest: "收货国家 / 地区 (核算 DDP 运费)", fl_det: "目标尺寸 (长×宽×高)、数量与工艺备注 *", fl_btn: "立即发送需求至源头团队", fl_sending: "正在发送您的询盘…",
+        fs_pending: "请保持当前页面打开，我们正在提交您的包装需求。", fs_success: "✓ 提交成功，源头团队将在 24 小时内回复您。", fs_error: "暂时无法确认是否送达，请直接发送邮件至",
         ft_txt: "源头纸盒包装出口制造 • FSC 国际环保认证 • 商务联系邮箱：pandaohe10@gmail.com",
         ph_name: "例如：林小姐 / 某某护肤品牌", ph_email: "name@yourbrand.com", ph_country: "例如：美国、英国、欧盟、澳大利亚", ph_det: "例如：210 × 150 × 75 mm，数量 1,000 个，深墨绿触感哑膜配香槟金烫金 Logo...",
         modal_btn: "带此盒型规格去询价 →", scen_btn: "定制同款行业方案 →"
@@ -1495,6 +1531,90 @@
       }
     ];
 
+    const inquiryForm = document.getElementById('inquiry-form');
+    const inquirySubmit = document.getElementById('inquiry-submit');
+    const inquiryStatus = document.getElementById('form-status');
+    const contactEmail = 'pandaohe10@gmail.com';
+    let inquiryPending = false;
+    let inquiryStatusState = 'idle';
+    let inquiryController = null;
+
+    function updateInquiryButton() {
+      const d = dict[lang];
+      inquirySubmit.textContent = inquiryPending ? d.fl_sending : d.fl_btn;
+      inquirySubmit.disabled = inquiryPending;
+      inquirySubmit.setAttribute('aria-busy', String(inquiryPending));
+    }
+
+    function renderInquiryStatus() {
+      if (inquiryStatusState === 'idle') {
+        inquiryStatus.hidden = true;
+        inquiryStatus.className = 'form-status';
+        inquiryStatus.textContent = '';
+        return;
+      }
+
+      const d = dict[lang];
+      const key = inquiryStatusState === 'pending' ? 'fs_pending'
+        : inquiryStatusState === 'success' ? 'fs_success' : 'fs_error';
+      inquiryStatus.hidden = false;
+      inquiryStatus.className = `form-status form-status-${inquiryStatusState}`;
+      inquiryStatus.innerHTML = inquiryStatusState === 'error'
+        ? `${d[key]} <a href="mailto:${contactEmail}">${contactEmail}</a>.`
+        : d[key];
+    }
+
+    inquiryForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (inquiryPending) return;
+      if (!inquiryForm.checkValidity()) {
+        inquiryForm.reportValidity();
+        return;
+      }
+
+      inquiryPending = true;
+      inquiryStatusState = 'pending';
+      updateInquiryButton();
+      renderInquiryStatus();
+
+      inquiryController = new AbortController();
+      const timeoutId = window.setTimeout(() => inquiryController.abort(), 10000);
+
+      try {
+        const payload = Object.fromEntries(new FormData(inquiryForm).entries());
+        payload._captcha = 'false';
+        payload._template = 'table';
+        payload._replyto = payload.email;
+
+        const response = await fetch(inquiryForm.action, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload),
+          signal: inquiryController.signal,
+          cache: 'no-store'
+        });
+
+        let result = {};
+        try { result = await response.json(); } catch (parseError) {}
+        const accepted = result.success === true || result.success === 'true';
+        if (!response.ok || !accepted) throw new Error(result.message || `HTTP ${response.status}`);
+
+        inquiryStatusState = 'success';
+        inquiryForm.reset();
+      } catch (error) {
+        inquiryStatusState = 'error';
+      } finally {
+        window.clearTimeout(timeoutId);
+        inquiryController = null;
+        inquiryPending = false;
+        updateInquiryButton();
+        renderInquiryStatus();
+      }
+    });
+
     function setLang(l) {
       lang = l;
       document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
@@ -1513,6 +1633,8 @@
       document.getElementById('in-email').placeholder = d.ph_email;
       document.getElementById('in-country').placeholder = d.ph_country;
       document.getElementById('form-details').placeholder = d.ph_det;
+      updateInquiryButton();
+      renderInquiryStatus();
       selectCraft(curCraft);
       switchScenario(curScen);
       switchProcess(curProto);
