@@ -3,735 +3,893 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexPaper Studio — Precision Paper Packaging & Factory Direct Sourcing</title>
+  <title>ATELIER APEX — Architectural Paper Packaging & Direct Manufacturing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #000000;
-      --bg-dark-elevated: #111113;
-      --bg-dark-card: #18181b;
-      --bg-light: #f5f5f7;
-      --bg-white: #ffffff;
-      --text-light: #f5f5f7;
-      --text-light-muted: #a1a1a6;
-      --text-dark: #1d1d1f;
-      --text-dark-muted: #6e6e73;
-      --accent: #1e3a2f;
-      --accent-bright: #2e6f56;
-      --gold: #c9a86a;
-      --radius-lg: 28px;
-      --radius-md: 20px;
-      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+      --stone: #F6F4EF;
+      --paper: #FFFFFF;
+      --stone-deep: #EAE5DC;
+      --ink: #121312;
+      --ink-muted: #5C5E5B;
+      --obsidian: #0C0D0C;
+      --obsidian-card: #151716;
+      --forest: #193228;
+      --forest-light: #264A3B;
+      --gold: #C2A268;
+      --hairline: rgba(18, 19, 18, 0.1);
+      --hairline-dark: rgba(255, 255, 255, 0.11);
+      --serif: "Cormorant Garamond", Georgia, "Songti SC", "STSong", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-light);
-      color: var(--text-dark);
-      line-height: 1.5;
+      font-family: var(--sans);
+      background: var(--stone);
+      color: var(--ink);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* Apple Frosted Glass Navigation */
+    /* Ultra-Refined Frosted Navigation */
     nav {
       position: fixed;
       top: 0; left: 0; right: 0;
-      height: 56px;
-      background: rgba(16, 16, 18, 0.78);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      z-index: 1000;
+      height: 68px;
+      padding: 0 6%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 5%;
+      background: rgba(12, 13, 12, 0.78);
+      backdrop-filter: saturate(180%) blur(24px);
+      -webkit-backdrop-filter: saturate(180%) blur(24px);
+      border-bottom: 1px solid var(--hairline-dark);
+      z-index: 1000;
     }
-    .nav-logo {
+    .brand {
       color: #fff;
-      font-weight: 600;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
       text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
     }
-    .nav-logo-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: linear-gradient(135deg, #4ade80, #1e3a2f);
-    }
+    .brand span { color: var(--gold); }
     .nav-links {
       display: flex;
-      gap: 28px;
       list-style: none;
+      gap: 32px;
     }
     .nav-links a {
-      color: rgba(255,255,255,0.82);
+      color: rgba(255,255,255,0.72);
       text-decoration: none;
-      font-size: 0.85rem;
-      transition: color 0.25s;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.3s;
     }
     .nav-links a:hover { color: #fff; }
-    .nav-cta {
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 2px;
+      background: rgba(255,255,255,0.05);
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.68);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .lang-btn.active {
       background: #fff;
       color: #000;
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: transform 0.25s var(--ease-apple), background 0.25s;
     }
-    .nav-cta:hover { transform: scale(1.04); background: #e8e8ed; }
-    @media (max-width: 780px) { .nav-links { display: none; } }
+    .nav-cta {
+      background: var(--gold);
+      color: #0c0d0c;
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: transform 0.3s var(--ease), background 0.3s;
+    }
+    .nav-cta:hover { background: #d5b880; transform: translateY(-1px); }
+    @media (max-width: 900px) { .nav-links { display: none; } }
 
-    /* Scroll Reveal Animation */
+    /* Reveal Choreography */
     .reveal {
       opacity: 0;
-      transform: translateY(36px);
-      transition: opacity 0.9s var(--ease-apple), transform 0.9s var(--ease-apple);
+      transform: translateY(40px);
+      transition: opacity 1s var(--ease), transform 1s var(--ease);
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* Hero Section (Apple Dark Flagship Style) */
+    /* Editorial Luxury Hero */
     .hero {
-      background: radial-gradient(circle at 50% 0%, #162922 0%, #000000 62%);
-      color: var(--text-light);
-      padding: 132px 5% 88px;
-      text-align: center;
+      background: linear-gradient(180deg, #0C0D0C 0%, #131B17 100%);
+      color: #fff;
+      padding: 152px 6% 96px;
       position: relative;
     }
-    .hero-eyebrow {
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 14px;
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
     }
-    .hero h1 {
-      font-size: clamp(2.6rem, 6vw, 4.9rem);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.06;
-      max-width: 960px;
-      margin: 0 auto 22px;
-      background: linear-gradient(180deg, #ffffff 30%, #a3b8ae 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p {
-      font-size: clamp(1.08rem, 2vw, 1.32rem);
-      color: var(--text-light-muted);
-      max-width: 680px;
-      margin: 0 auto 36px;
-      font-weight: 400;
-    }
-    .hero-btns {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 48px;
+      align-items: end;
       margin-bottom: 64px;
     }
-    .btn-pill-primary {
+    @media (max-width: 920px) { .hero-top { grid-template-columns: 1fr; gap: 28px; } }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #DFD5C3;
+    }
+    .hero-right p {
+      color: rgba(255,255,255,0.68);
+      font-size: 1rem;
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-light {
       background: #fff;
-      color: #000;
-      padding: 14px 30px;
+      color: #0c0d0c;
+      padding: 13px 28px;
       border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.98rem;
       text-decoration: none;
-      transition: transform 0.3s var(--ease-apple), box-shadow 0.3s;
-    }
-    .btn-pill-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(255,255,255,0.18);
-    }
-    .btn-pill-ghost {
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 14px 30px;
-      border-radius: 999px;
+      font-size: 0.86rem;
       font-weight: 500;
-      font-size: 0.98rem;
+      letter-spacing: 0.03em;
+      transition: transform 0.3s var(--ease), background 0.3s;
+    }
+    .btn-light:hover { background: var(--stone); transform: translateY(-2px); }
+    .btn-outline-light {
+      border: 1px solid rgba(255,255,255,0.26);
+      color: #fff;
+      padding: 13px 28px;
+      border-radius: 999px;
       text-decoration: none;
-      transition: background 0.3s, transform 0.3s var(--ease-apple);
+      font-size: 0.86rem;
+      font-weight: 400;
+      transition: border-color 0.3s, background 0.3s;
     }
-    .btn-pill-ghost:hover { background: rgba(255,255,255,0.16); transform: translateY(-2px); }
+    .btn-outline-light:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
 
-    .hero-stage {
-      max-width: 1180px;
-      margin: 0 auto;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+    .hero-cinema {
       position: relative;
-      box-shadow: 0 40px 90px rgba(0,0,0,0.65);
+      border-radius: 20px;
+      overflow: hidden;
       border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.55);
     }
-    .hero-stage img {
+    .hero-cinema img {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
-      transition: transform 1.2s var(--ease-apple);
+      transition: transform 1.4s var(--ease);
     }
-    .hero-stage:hover img { transform: scale(1.03); }
-    .hero-stage-caption {
+    .hero-cinema:hover img { transform: scale(1.03); }
+    .cinema-bar {
       position: absolute;
-      bottom: 24px; left: 24px; right: 24px;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px 32px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.72) 100%);
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      pointer-events: none;
-    }
-    .glass-pill {
-      background: rgba(15, 15, 18, 0.7);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255,255,255,0.16);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.88);
     }
 
-    /* Animated Metrics Strip */
-    .metrics-bar {
-      background: #09090b;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding: 46px 5%;
+    /* Architectural Metrics Ribbon */
+    .ribbon {
+      background: var(--obsidian);
+      border-top: 1px solid var(--hairline-dark);
+      padding: 44px 6%;
     }
-    .metrics-inner {
-      max-width: 1180px;
+    .ribbon-grid {
+      max-width: 1280px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 28px;
-      text-align: center;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
     }
-    .metric-item strong {
+    @media (max-width: 780px) { .ribbon-grid { grid-template-columns: repeat(2, 1fr); } }
+    .ribbon-item {
+      border-left: 1px solid var(--hairline-dark);
+      padding-left: 22px;
+    }
+    .ribbon-item strong {
       display: block;
-      font-size: clamp(2rem, 3.6vw, 2.9rem);
-      font-weight: 700;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.2vw, 2.8rem);
+      font-weight: 400;
       color: #fff;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 4px;
     }
-    .metric-item span {
-      color: var(--text-light-muted);
-      font-size: 0.92rem;
+    .ribbon-item span {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.56);
+      letter-spacing: 0.04em;
     }
 
-    /* Generic Section Layout */
+    /* Section Architecture */
     .section {
-      padding: 108px 5%;
-      max-width: 1260px;
+      padding: 124px 6%;
+      max-width: 1320px;
       margin: 0 auto;
     }
-    .section-header {
-      margin-bottom: 54px;
-      max-width: 760px;
+    .section-head {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 64px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .section-header.center {
-      margin-left: auto;
-      margin-right: auto;
-      text-align: center;
-    }
-    .kicker {
-      font-size: 0.85rem;
-      font-weight: 700;
+    @media (max-width: 820px) { .section-head { grid-template-columns: 1fr; gap: 18px; } }
+    .section-kicker {
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-bright);
-      margin-bottom: 10px;
+      color: var(--forest);
+      font-weight: 600;
+      margin-bottom: 12px;
     }
-    .section-header h2 {
-      font-size: clamp(2rem, 4.2vw, 3.3rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      margin-bottom: 14px;
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.4vw, 3.7rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
     }
-    .section-header p {
-      font-size: 1.12rem;
-      color: var(--text-dark-muted);
+    .section-head p {
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      font-weight: 300;
     }
 
-    /* Product Cards (Clickable -> Apple Modal) */
-    .product-grid {
+    /* Architectural Product Collection */
+    .arch-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 28px;
     }
-    .product-card {
-      background: var(--bg-white);
-      border-radius: var(--radius-lg);
+    @media (max-width: 960px) { .arch-grid { grid-template-columns: 1fr; } }
+    .arch-card {
+      background: var(--paper);
+      border-radius: 16px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.5s var(--ease-apple), box-shadow 0.5s var(--ease-apple);
-      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+      border: 1px solid var(--hairline);
+      transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease);
       display: flex;
       flex-direction: column;
     }
-    .product-card:hover {
-      transform: translateY(-8px) scale(1.01);
-      box-shadow: 0 28px 60px rgba(0,0,0,0.1);
+    .arch-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 32px 64px rgba(18,19,18,0.08);
     }
-    .product-img-wrap {
-      overflow: hidden;
+    .arch-img {
       aspect-ratio: 4 / 3;
-      background: #e9e7e1;
+      overflow: hidden;
+      background: var(--stone-deep);
       position: relative;
     }
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
+    .arch-img img {
+      width: 100%; height: 100%;
       object-fit: cover;
-      transition: transform 0.8s var(--ease-apple);
+      transition: transform 0.9s var(--ease);
     }
-    .product-card:hover .product-img-wrap img { transform: scale(1.06); }
-    .product-badge {
+    .arch-card:hover .arch-img img { transform: scale(1.06); }
+    .arch-index {
       position: absolute;
-      top: 16px; left: 16px;
-      background: rgba(255,255,255,0.9);
-      backdrop-filter: blur(8px);
-      padding: 5px 12px;
+      top: 18px; left: 18px;
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      background: rgba(255,255,255,0.92);
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent);
+      color: var(--ink);
     }
-    .product-body {
-      padding: 28px;
+    .arch-body {
+      padding: 30px;
       flex: 1;
       display: flex;
       flex-direction: column;
     }
-    .product-body h3 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .arch-body h3 {
+      font-family: var(--serif);
+      font-size: 1.75rem;
+      font-weight: 500;
       margin-bottom: 10px;
+      line-height: 1.15;
     }
-    .product-body p {
-      color: var(--text-dark-muted);
-      font-size: 0.96rem;
-      margin-bottom: 20px;
+    .arch-body p {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      font-weight: 300;
+      margin-bottom: 24px;
       flex: 1;
     }
-    .card-link-row {
+    .arch-foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-top: 16px;
-      border-top: 1px solid #f0f0f2;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--accent-bright);
+      border-top: 1px solid var(--hairline);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--forest);
     }
-    .plus-circle {
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      background: #f2f2f7;
-      color: var(--text-dark);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      transition: background 0.25s, color 0.25s;
-    }
-    .product-card:hover .plus-circle { background: var(--accent); color: #fff; }
 
-    /* Interactive Industry Case Studies Switcher */
-    .scenarios-wrap {
-      background: var(--bg-white);
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      box-shadow: 0 12px 48px rgba(0,0,0,0.05);
+    /* Tactile Material & Craftsmanship Visualizer */
+    .craft-shell {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: stretch;
     }
-    @media (max-width: 720px) { .scenarios-wrap { padding: 24px; } }
-    .tab-bar {
-      display: inline-flex;
+    @media (max-width: 900px) { .craft-shell { grid-template-columns: 1fr; } }
+    .craft-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .craft-btn {
+      text-align: left;
+      background: transparent;
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 22px 26px;
+      cursor: pointer;
+      transition: all 0.35s var(--ease);
+    }
+    .craft-btn:hover { background: rgba(255,255,255,0.6); }
+    .craft-btn.active {
+      background: var(--paper);
+      border-color: var(--forest);
+      box-shadow: 0 12px 32px rgba(25,50,40,0.08);
+    }
+    .craft-btn-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .craft-btn strong {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .craft-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .craft-btn span {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+    }
+    .craft-stage {
+      border-radius: 20px;
+      padding: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      min-height: 360px;
+      transition: background 0.6s var(--ease), color 0.6s var(--ease);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.08);
+    }
+    .craft-swatch-foil {
+      background: radial-gradient(circle at 20% 20%, #26483A 0%, #12231C 100%);
+      color: #fff;
+    }
+    .craft-swatch-emboss {
+      background: linear-gradient(135deg, #FBF9F5 0%, #E7E1D6 100%);
+      color: var(--ink);
+      border: 1px solid rgba(18,19,18,0.08);
+    }
+    .craft-swatch-matte {
+      background: linear-gradient(145deg, #1E1F21 0%, #101112 100%);
+      color: #fff;
+    }
+    .craft-swatch-kraft {
+      background: linear-gradient(145deg, #C7A67D 0%, #A9865D 100%);
+      color: #1A140D;
+    }
+    .craft-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+    .craft-stage h3 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.2vw, 2.8rem);
+      font-weight: 400;
+      margin: 14px 0 12px;
+      line-height: 1.1;
+    }
+    .craft-stage p {
+      font-size: 0.96rem;
+      font-weight: 300;
+      opacity: 0.86;
+      max-width: 480px;
+    }
+    .craft-meta-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid currentColor;
+      border-top-color: rgba(128,128,128,0.28);
+    }
+    .craft-meta-row small { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.68; }
+    .craft-meta-row strong { font-size: 0.92rem; font-weight: 500; }
+
+    /* Scenarios Showcase */
+    .scenario-tabs {
+      display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      background: #f2f2f7;
-      padding: 6px;
-      border-radius: 999px;
+      gap: 10px;
       margin-bottom: 36px;
     }
-    .tab-btn {
-      border: none;
+    .scen-tab {
       background: transparent;
+      border: 1px solid var(--hairline);
       padding: 10px 22px;
       border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-dark-muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-muted);
       cursor: pointer;
-      transition: all 0.3s var(--ease-apple);
+      transition: all 0.3s var(--ease);
     }
-    .tab-btn.active {
-      background: #1d1d1f;
+    .scen-tab.active {
+      background: var(--ink);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+      border-color: var(--ink);
     }
-    .scenario-stage {
+    .scenario-box {
+      background: var(--paper);
+      border-radius: 20px;
+      border: 1px solid var(--hairline);
+      overflow: hidden;
       display: grid;
       grid-template-columns: 1.25fr 1fr;
-      gap: 40px;
-      align-items: center;
-      animation: fadeSlide 0.55s var(--ease-apple);
+      animation: fadeUp 0.55s var(--ease);
     }
-    @media (max-width: 900px) { .scenario-stage { grid-template-columns: 1fr; } }
-    @keyframes fadeSlide {
+    @media (max-width: 920px) { .scenario-box { grid-template-columns: 1fr; } }
+    @keyframes fadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .scenario-media {
-      border-radius: var(--radius-md);
-      overflow: hidden;
+    .scenario-photo {
       aspect-ratio: 16 / 10;
-      background: #eceae4;
+      background: var(--stone-deep);
     }
-    .scenario-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .scenario-tag {
-      display: inline-block;
-      background: #e8f1ed;
-      color: var(--accent);
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .scenario-info h3 {
-      font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      margin-bottom: 14px;
-    }
-    .scenario-info p {
-      color: var(--text-dark-muted);
-      margin-bottom: 24px;
-      font-size: 1rem;
-    }
-    .case-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-    .case-stat-box {
-      background: #f5f5f7;
-      padding: 14px;
-      border-radius: 14px;
-    }
-    .case-stat-box strong {
-      display: block;
-      font-size: 1.25rem;
-      color: var(--accent);
-    }
-    .case-stat-box span {
-      font-size: 0.78rem;
-      color: var(--text-dark-muted);
-    }
-    .btn-dark {
-      display: inline-block;
-      background: #1d1d1f;
-      color: #fff;
-      padding: 12px 24px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.25s var(--ease-apple), background 0.25s;
-    }
-    .btn-dark:hover { background: var(--accent); transform: translateY(-2px); }
-
-    /* Dark Factory Bento Grid (Apple Pro Style) */
-    .factory-section {
-      background: var(--bg-dark);
-      color: var(--text-light);
-      padding: 112px 5%;
-    }
-    .factory-inner {
-      max-width: 1260px;
-      margin: 0 auto;
-    }
-    .factory-section .section-header p { color: var(--text-light-muted); }
-    .bento-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 24px;
-      margin-bottom: 28px;
-    }
-    @media (max-width: 920px) { .bento-grid { grid-template-columns: 1fr; } }
-    .bento-card {
-      background: var(--bg-dark-card);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      position: relative;
+    .scenario-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .scenario-copy {
+      padding: 44px;
       display: flex;
       flex-direction: column;
+      justify-content: center;
     }
-    .bento-media {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
+    @media (max-width: 640px) { .scenario-copy { padding: 28px; } }
+    .scenario-pill {
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+      font-weight: 600;
+      margin-bottom: 14px;
     }
-    .bento-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.9s var(--ease-apple);
+    .scenario-copy h3 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+      font-weight: 400;
+      line-height: 1.12;
+      margin-bottom: 16px;
     }
-    .bento-card:hover .bento-media img { transform: scale(1.05); }
-    .bento-content { padding: 28px; }
-    .bento-content h3 { font-size: 1.45rem; margin-bottom: 8px; letter-spacing: -0.02em; }
-    .bento-content p { color: var(--text-light-muted); font-size: 0.95rem; }
-    .hotspot-chip {
-      position: absolute;
-      bottom: 16px; left: 16px;
-      background: rgba(0,0,0,0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #fff;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 500;
-    }
-
-    /* Interactive 4-Step Production Timeline */
-    .process-panel {
-      background: var(--bg-dark-card);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-    }
-    .process-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+    .scenario-copy p {
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      font-weight: 300;
       margin-bottom: 28px;
     }
-    .step-pill {
-      text-align: left;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      color: var(--text-light-muted);
-      padding: 18px 20px;
-      border-radius: 18px;
+    .scen-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 18px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 26px;
+    }
+    .scen-metrics strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: var(--forest);
+    }
+    .scen-metrics span { font-size: 0.75rem; color: var(--ink-muted); }
+    .btn-ink {
+      align-self: flex-start;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
       cursor: pointer;
-      transition: all 0.3s var(--ease-apple);
+      transition: background 0.3s, transform 0.3s var(--ease);
     }
-    .step-pill strong { display: block; color: #fff; font-size: 1rem; margin-bottom: 4px; }
-    .step-pill span { font-size: 0.82rem; }
-    .step-pill.active {
-      background: linear-gradient(135deg, rgba(46,111,86,0.35), rgba(30,58,47,0.7));
-      border-color: #4ade80;
-      color: #e2f5ea;
+    .btn-ink:hover { background: var(--forest); transform: translateY(-2px); }
+
+    /* Dark Factory Bento Section */
+    .factory-dark {
+      background: var(--obsidian);
+      color: #fff;
+      padding: 124px 6%;
     }
-    .process-detail {
+    .factory-dark .section-head {
+      border-bottom-color: var(--hairline-dark);
+    }
+    .factory-dark .section-head p { color: rgba(255,255,255,0.62); }
+    .factory-wrap { max-width: 1320px; margin: 0 auto; }
+    .bento-2 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 920px) { .bento-2 { grid-template-columns: 1fr; } }
+    .bento-tile {
+      background: var(--obsidian-card);
+      border: 1px solid var(--hairline-dark);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .bento-pic {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      position: relative;
+    }
+    .bento-pic img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease);
+    }
+    .bento-tile:hover .bento-pic img { transform: scale(1.04); }
+    .bento-label {
+      position: absolute;
+      bottom: 18px; left: 18px;
+      background: rgba(12,13,12,0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.16);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+    }
+    .bento-text { padding: 30px; }
+    .bento-text h3 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .bento-text p {
+      color: rgba(255,255,255,0.62);
+      font-size: 0.92rem;
+      font-weight: 300;
+    }
+
+    /* Interactive 4-Step Production Protocol */
+    .protocol-box {
+      background: var(--obsidian-card);
+      border: 1px solid var(--hairline-dark);
+      border-radius: 20px;
+      padding: 34px;
+    }
+    .protocol-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 820px) { .protocol-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .proto-btn {
+      text-align: left;
       background: rgba(255,255,255,0.03);
-      border-radius: 18px;
-      padding: 24px 28px;
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 18px 20px;
+      border-radius: 14px;
+      color: rgba(255,255,255,0.62);
+      cursor: pointer;
+      transition: all 0.3s var(--ease);
+    }
+    .proto-btn strong { display: block; color: #fff; font-size: 0.94rem; font-weight: 500; margin-bottom: 4px; }
+    .proto-btn span { font-size: 0.78rem; }
+    .proto-btn.active {
+      background: rgba(25, 50, 40, 0.7);
+      border-color: var(--gold);
+      color: #e6e1d6;
+    }
+    .protocol-body {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline-dark);
     }
-    .process-detail p { color: #d4d4d8; max-width: 720px; font-size: 1rem; }
-    .process-sla {
-      background: rgba(201,168,106,0.15);
+    .protocol-body p { color: rgba(255,255,255,0.78); max-width: 760px; font-size: 0.96rem; font-weight: 300; }
+    .sla-tag {
+      border: 1px solid rgba(194,162,104,0.45);
       color: var(--gold);
-      border: 1px solid rgba(201,168,106,0.35);
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
     }
 
-    /* Interactive Cost Estimator */
-    .estimator-card {
-      background: var(--bg-white);
-      border-radius: var(--radius-lg);
-      padding: 44px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+    /* Bespoke Spec Configurator (Zero Pricing Risk) */
+    .config-card {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 48px;
       display: grid;
-      grid-template-columns: 1.3fr 0.9fr;
-      gap: 44px;
-      align-items: start;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 48px;
+      box-shadow: 0 24px 64px rgba(18,19,18,0.05);
     }
-    @media (max-width: 900px) { .estimator-card { grid-template-columns: 1fr; padding: 26px; } }
-    .est-group { margin-bottom: 26px; }
-    .est-label {
+    @media (max-width: 920px) { .config-card { grid-template-columns: 1fr; padding: 28px; } }
+    .cfg-group { margin-bottom: 28px; }
+    .cfg-label {
       display: flex;
       justify-content: space-between;
+      font-size: 0.84rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 14px;
     }
-    .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .opt-chip {
-      border: 1.5px solid #d2d2d7;
+    .cfg-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cfg-chip {
+      border: 1px solid #D4D1CA;
       background: #fff;
-      color: var(--text-dark);
+      color: var(--ink);
       padding: 10px 18px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 500;
+      border-radius: 10px;
+      font-size: 0.88rem;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all 0.25s var(--ease);
     }
-    .opt-chip.selected {
-      border-color: var(--accent);
-      background: #edf5f1;
-      color: var(--accent);
-      font-weight: 600;
+    .cfg-chip.selected {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #fff;
     }
     input[type="range"] {
       width: 100%;
-      accent-color: var(--accent);
+      accent-color: var(--forest);
       cursor: pointer;
     }
-    .est-summary {
-      background: #111113;
+    .cfg-summary {
+      background: var(--obsidian);
       color: #fff;
-      border-radius: 22px;
-      padding: 32px;
+      border-radius: 20px;
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .est-summary-kicker { color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-    .est-price {
-      font-size: clamp(2rem, 3.6vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin: 10px 0 4px;
+    .cfg-sum-kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
     }
-    .est-sub { color: var(--text-light-muted); font-size: 0.9rem; margin-bottom: 24px; }
-    .est-breakdown {
-      list-style: none;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 18px 0;
+    .cfg-sum-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .cfg-sum-note {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 300;
       margin-bottom: 24px;
-      font-size: 0.9rem;
     }
-    .est-breakdown li {
+    .cfg-rows {
+      list-style: none;
+      border-top: 1px solid var(--hairline-dark);
+      border-bottom: 1px solid var(--hairline-dark);
+      padding: 18px 0;
+      margin-bottom: 26px;
+    }
+    .cfg-rows li {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 10px;
-      color: #d4d4d8;
+      align-items: center;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+      color: rgba(255,255,255,0.72);
     }
-    .est-breakdown li:last-child { margin-bottom: 0; }
-    .btn-gold {
+    .cfg-rows li:last-child { margin-bottom: 0; }
+    .cfg-rows strong { color: #fff; font-weight: 500; text-align: right; }
+    .btn-gold-full {
       width: 100%;
-      background: #fff;
-      color: #000;
+      background: var(--gold);
+      color: #0c0d0c;
       border: none;
-      padding: 15px;
+      padding: 15px 20px;
       border-radius: 999px;
-      font-size: 0.98rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      letter-spacing: 0.04em;
       cursor: pointer;
-      transition: transform 0.25s var(--ease-apple), background 0.25s;
+      transition: background 0.3s, transform 0.3s var(--ease);
     }
-    .btn-gold:hover { background: #e8f1ed; transform: translateY(-2px); }
+    .btn-gold-full:hover { background: #d6b981; transform: translateY(-2px); }
 
-    /* Quote Form Section */
-    .quote-shell {
-      background: var(--bg-white);
-      border-radius: var(--radius-lg);
-      padding: 48px;
-      max-width: 820px;
+    /* Direct Quote Form */
+    .quote-card {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 52px;
+      max-width: 860px;
       margin: 0 auto;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+      box-shadow: 0 24px 64px rgba(18,19,18,0.05);
     }
-    @media (max-width: 640px) { .quote-shell { padding: 26px; } }
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
+    @media (max-width: 640px) { .quote-card { padding: 28px; } }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 640px) { .form-2col { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 20px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: var(--ink);
     }
-    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-    .form-field { margin-bottom: 18px; }
-    .form-field label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 7px; }
-    .form-field input, .form-field select, .form-field textarea {
+    .field input, .field select, .field textarea {
       width: 100%;
-      padding: 13px 15px;
-      border: 1.5px solid #d2d2d7;
-      border-radius: 12px;
-      font-size: 0.95rem;
+      padding: 13px 16px;
+      border: 1px solid #D4D1CA;
+      border-radius: 10px;
+      background: #FAF9F6;
       font-family: inherit;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      font-size: 0.94rem;
+      color: var(--ink);
+      transition: border-color 0.25s, background 0.25s;
     }
-    .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    .field input:focus, .field select:focus, .field textarea:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(30,58,47,0.1);
+      border-color: var(--forest);
+      background: #fff;
     }
-    .submit-btn {
+    .btn-submit {
       width: 100%;
-      background: var(--accent);
+      background: var(--forest);
       color: #fff;
       border: none;
       padding: 16px;
       border-radius: 999px;
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s, transform 0.25s var(--ease-apple);
+      transition: background 0.3s, transform 0.3s var(--ease);
     }
-    .submit-btn:hover { background: #142820; transform: translateY(-2px); }
+    .btn-submit:hover { background: var(--ink); transform: translateY(-2px); }
 
-    /* Apple Style Modal */
-    .modal-backdrop {
+    /* Modal */
+    .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.68);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(12,13,12,0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       z-index: 2000;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
-    .modal-backdrop.open { display: flex; animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    .modal-card {
-      background: #fff;
-      border-radius: var(--radius-lg);
+    .modal-bg.open { display: flex; }
+    .modal-panel {
+      background: var(--paper);
+      border-radius: 22px;
       max-width: 820px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       position: relative;
-      box-shadow: 0 36px 90px rgba(0,0,0,0.35);
-      animation: modalPop 0.4s var(--ease-apple);
+      box-shadow: 0 40px 90px rgba(0,0,0,0.4);
+      animation: fadeUp 0.4s var(--ease);
     }
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.94) translateY(20px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .modal-close {
+    .modal-x {
       position: absolute;
       top: 18px; right: 18px;
       width: 38px; height: 38px;
@@ -740,611 +898,775 @@
       background: rgba(255,255,255,0.92);
       font-size: 1.3rem;
       cursor: pointer;
-      z-index: 10;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 5;
     }
-    .modal-hero-img {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-    }
-    .modal-content { padding: 34px; }
-    .modal-content h3 { font-size: 1.9rem; margin-bottom: 10px; letter-spacing: -0.025em; }
-    .modal-content p { color: var(--text-dark-muted); margin-bottom: 22px; }
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-    .spec-box {
-      background: #f5f5f7;
-      padding: 14px 16px;
-      border-radius: 14px;
-    }
-    .spec-box small { display: block; color: var(--text-dark-muted); font-size: 0.78rem; margin-bottom: 4px; }
-    .spec-box strong { font-size: 0.95rem; }
+    .modal-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .modal-body { padding: 36px; }
+    .modal-body h3 { font-family: var(--serif); font-size: 2.2rem; font-weight: 400; margin: 8px 0 12px; }
+    .modal-body p { color: var(--ink-muted); font-weight: 300; margin-bottom: 24px; }
+    .spec-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .spec-cell { background: var(--stone); padding: 14px 16px; border-radius: 12px; }
+    .spec-cell small { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 4px; }
+    .spec-cell strong { font-size: 0.9rem; font-weight: 500; }
 
     footer {
-      background: #111113;
-      color: var(--text-light-muted);
-      padding: 56px 5%;
-      text-align: center;
-      font-size: 0.88rem;
+      background: var(--obsidian);
+      color: rgba(255,255,255,0.56);
+      padding: 64px 6%;
+      border-top: 1px solid var(--hairline-dark);
     }
-    footer strong { color: #fff; }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.84rem;
+    }
+    .footer-brand { font-family: var(--serif); font-size: 1.25rem; color: #fff; letter-spacing: 0.12em; text-transform: uppercase; }
   </style>
 </head>
 <body>
 
-  <!-- Frosted Glass Navigation -->
+  <!-- Navigation -->
   <nav>
-    <a href="#top" class="nav-logo"><span class="nav-logo-dot"></span> ApexPaper Studio</a>
+    <a href="#top" class="brand">Atelier <span>Apex</span></a>
     <ul class="nav-links">
-      <li><a href="#products">Box Styles</a></li>
-      <li><a href="#scenarios">Case Studies</a></li>
-      <li><a href="#factory">Our Factory</a></li>
-      <li><a href="#estimator">Price Estimator</a></li>
+      <li><a href="#architectures" data-i18n="nav_arch">Architectures</a></li>
+      <li><a href="#craft" data-i18n="nav_craft">Materials</a></li>
+      <li><a href="#scenarios" data-i18n="nav_cases">Case Studies</a></li>
+      <li><a href="#factory" data-i18n="nav_factory">Production</a></li>
+      <li><a href="#configurator" data-i18n="nav_cfg">Configurator</a></li>
     </ul>
-    <a href="#quote" class="nav-cta">Request Quote</a>
+    <div class="nav-actions">
+      <div class="lang-toggle">
+        <button type="button" class="lang-btn active" id="lang-en" onclick="setLang('en')">EN</button>
+        <button type="button" class="lang-btn" id="lang-zh" onclick="setLang('zh')">中文</button>
+      </div>
+      <a href="#quote" class="nav-cta" data-i18n="nav_cta">Inquire</a>
+    </div>
   </nav>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <header class="hero" id="top">
-    <div class="hero-eyebrow">Factory-Direct Paper Packaging • FSC Certified</div>
-    <h1>Packaging engineered like a flagship product.</h1>
-    <p>Custom corrugated mailers, folding cartons, and luxury rigid gift boxes manufactured directly at our automated print facility — starting from 500 pcs.</p>
-    <div class="hero-btns">
-      <a href="#estimator" class="btn-pill-primary">Estimate Your Box Cost</a>
-      <a href="#scenarios" class="btn-pill-ghost">Explore Real Scenarios</a>
-    </div>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow" data-i18n="hero_eye">Direct Print &amp; Packaging Atelier • FSC Certified</div>
+          <h1 data-i18n-html="hero_h1">Tactile packaging, <em>engineered</em> directly at source.</h1>
+        </div>
+        <div class="hero-right">
+          <p data-i18n="hero_p">Bespoke corrugated mailers, cosmetic folding cartons, and architectural rigid gift boxes crafted at our automated export facility. Flexible 500-unit launches with 7-day physical proofing.</p>
+          <div class="hero-cta-row">
+            <a href="#configurator" class="btn-light" data-i18n="hero_b1">Configure Your Box</a>
+            <a href="#scenarios" class="btn-outline-light" data-i18n="hero_b2">View Industry Work</a>
+          </div>
+        </div>
+      </div>
 
-    <div class="hero-stage reveal">
-      <img src="scene1.jpg" onerror="imgFallback(this,'scene1')" alt="Luxury Skincare Unboxing Rigid Box" />
-      <div class="hero-stage-caption">
-        <span class="glass-pill">Rigid Magnetic Box + Molded Pulp Insert</span>
-        <span class="glass-pill">7-Day Physical Sampling • Worldwide DDP</span>
+      <div class="hero-cinema reveal">
+        <img src="scene1.webp" onerror="imgFallback(this,'scene1')" alt="Skincare Rigid Packaging Showcase" />
+        <div class="cinema-bar">
+          <span data-i18n="hero_cap1">Featured — Matte Forest Rigid Box &amp; Molded Paper Pulp Tray</span>
+          <span data-i18n="hero_cap2">Complimentary CAD Dieline • Worldwide DDP Delivery</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Animated KPI Strip -->
-  <section class="metrics-bar">
-    <div class="metrics-inner">
-      <div class="metric-item"><strong data-count="500" data-suffix="+">500+</strong><span>Flexible Minimum Order (pcs)</span></div>
-      <div class="metric-item"><strong data-count="7" data-suffix=" Days">7 Days</strong><span>Structural Sample Turnaround</span></div>
-      <div class="metric-item"><strong data-count="99.6" data-suffix="%">99.6%</strong><span>QC Inspection Pass Rate</span></div>
-      <div class="metric-item"><strong data-count="38" data-suffix="+">38+</strong><span>Export Markets Served (DDP)</span></div>
+  <!-- Architectural Metrics Ribbon -->
+  <section class="ribbon">
+    <div class="ribbon-grid">
+      <div class="ribbon-item"><strong>500 pcs</strong><span data-i18n="m1">Launch-Friendly Minimum Order</span></div>
+      <div class="ribbon-item"><strong data-i18n="m2_v">5–7 Days</strong><span data-i18n="m2">Physical Proofing Turnaround</span></div>
+      <div class="ribbon-item"><strong>100% FSC</strong><span data-i18n="m3">Certified Paper &amp; Soy-Based Ink</span></div>
+      <div class="ribbon-item"><strong>DDP Global</strong><span data-i18n="m4">Customs-Cleared Doorstep Delivery</span></div>
     </div>
   </section>
 
-  <!-- Clickable Box Styles Section -->
-  <section class="section" id="products">
-    <div class="section-header reveal">
-      <div class="kicker">Core Product Line</div>
-      <h2>Three architectures. Endless customization.</h2>
-      <p>Click any box style to inspect structural specifications, paperboard grades, and surface finishes.</p>
-    </div>
-
-    <div class="product-grid">
-      <article class="product-card reveal" onclick="openProductModal('mailer')">
-        <div class="product-img-wrap">
-          <span class="product-badge">Best for E-Commerce</span>
-          <img src="box1.jpg" onerror="imgFallback(this,'box1')" alt="Custom Corrugated Mailer Boxes" />
-        </div>
-        <div class="product-body">
-          <h3>Custom Mailer Boxes</h3>
-          <p>Crush-resistant E-flute and B-flute corrugated structures designed for unforgettable DTC unboxing and zero transit damage.</p>
-          <div class="card-link-row">
-            <span>Inspect Specs & Finishes</span>
-            <span class="plus-circle">+</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card reveal" onclick="openProductModal('carton')">
-        <div class="product-img-wrap">
-          <span class="product-badge">Retail & Skincare</span>
-          <img src="box2.jpg" onerror="imgFallback(this,'box2')" alt="Folding Cartons" />
-        </div>
-        <div class="product-body">
-          <h3>Folding Cartons</h3>
-          <p>Precision-creased 350gsm–400gsm SBS paperboard cartons with hot foil stamping, blind debossing, and spot UV gloss.</p>
-          <div class="card-link-row">
-            <span>Inspect Specs & Finishes</span>
-            <span class="plus-circle">+</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card reveal" onclick="openProductModal('rigid')">
-        <div class="product-img-wrap">
-          <span class="product-badge">Luxury Flagship</span>
-          <img src="box3.jpg" onerror="imgFallback(this,'box3')" alt="Luxury Rigid Magnetic Box" />
-        </div>
-        <div class="product-body">
-          <h3>Rigid & Magnetic Gift Boxes</h3>
-          <p>1200gsm greyboard wrapped in textured specialty linen paper with hidden neodymium magnets and custom-molded inserts.</p>
-          <div class="card-link-row">
-            <span>Inspect Specs & Finishes</span>
-            <span class="plus-circle">+</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Interactive Industry Case Studies & Usage Scenarios -->
-  <section class="section" id="scenarios" style="padding-top: 20px;">
-    <div class="section-header center reveal">
-      <div class="kicker">Usage Scenarios & Case Studies</div>
-      <h2>Built for how your customers actually unbox.</h2>
-      <p>Switch industries below to see real structural solutions, materials, and unit cost improvements.</p>
-    </div>
-
-    <div class="scenarios-wrap reveal">
-      <div style="text-align:center;">
-        <div class="tab-bar" role="tablist">
-          <button class="tab-btn active" onclick="switchScenario('skincare', this)">Beauty & Skincare</button>
-          <button class="tab-btn" onclick="switchScenario('coffee', this)">Specialty Coffee & Tea</button>
-          <button class="tab-btn" onclick="switchScenario('dtc', this)">DTC Subscription Kits</button>
-          <button class="tab-btn" onclick="switchScenario('luxury', this)">Jewelry & Gifting</button>
-        </div>
-      </div>
-
-      <div id="scenario-container" class="scenario-stage">
-        <!-- Populated dynamically by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Apple Dark Bento Grid: Factory Multi-Angle Showcase -->
-  <section class="factory-section" id="factory">
-    <div class="factory-inner">
-      <div class="section-header reveal">
-        <div class="kicker" style="color: var(--gold);">Direct Manufacturing Transparency</div>
-        <h2 style="color:#fff;">Inside the production floor.</h2>
-        <p>From 6-color Heidelberg offset presses to white-gloved finishing QC — zero middleman markups, full color consistency.</p>
-      </div>
-
-      <div class="bento-grid">
-        <div class="bento-card reveal">
-          <div class="bento-media">
-            <img src="factory1.jpg" onerror="imgFallback(this,'factory1')" alt="Automated Offset Printing Production Line" />
-            <span class="hotspot-chip">Multi-Color Offset Press • Pantone Delta-E &lt; 1.5</span>
-          </div>
-          <div class="bento-content">
-            <h3>Automated High-Precision Print Hall</h3>
-            <p>Climate-controlled workshop running soy-based CMYK and custom Pantone spot inks across FSC-certified virgin & recycled paperboards up to 450gsm.</p>
-          </div>
-        </div>
-
-        <div class="bento-card reveal">
-          <div class="bento-media">
-            <img src="factory2.jpg" onerror="imgFallback(this,'factory2')" alt="White-Gloved Quality Control Inspection" />
-            <span class="hotspot-chip">100% Finishing & Edge QC</span>
-          </div>
-          <div class="bento-content">
-            <h3>White-Glove Detail Verification</h3>
-            <p>Every rigid box batch undergoes strict corner-wrap tension checks, metallic foil registration inspection, and drop-test verification prior to export crating.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Production Workflow -->
-      <div class="process-panel reveal">
-        <div class="process-steps">
-          <button class="step-pill active" onclick="switchProcess(0, this)">
-            <strong>01. Structural CAD</strong>
-            <span>Free 3D mockup & dieline</span>
-          </button>
-          <button class="step-pill" onclick="switchProcess(1, this)">
-            <strong>02. Physical Proofing</strong>
-            <span>Color-calibrated sample</span>
-          </button>
-          <button class="step-pill" onclick="switchProcess(2, this)">
-            <strong>03. Mass Production</strong>
-            <span>Offset, foil & die-cutting</span>
-          </button>
-          <button class="step-pill" onclick="switchProcess(3, this)">
-            <strong>04. QC & DDP Delivery</strong>
-            <span>Door-to-door air or sea</span>
-          </button>
-        </div>
-        <div class="process-detail" id="process-detail">
-          <!-- Populated by JS -->
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Live Packaging Estimator -->
-  <section class="section" id="estimator">
-    <div class="section-header center reveal">
-      <div class="kicker">Interactive Tool</div>
-      <h2>Instant Packaging Estimator</h2>
-      <p>Configure your box style, quantity, and finishes to get a real-time factory-direct reference range.</p>
-    </div>
-
-    <div class="estimator-card reveal">
+  <!-- Box Architectures -->
+  <section class="section" id="architectures">
+    <div class="section-head reveal">
       <div>
-        <div class="est-group">
-          <div class="est-label"><span>1. Select Box Architecture</span></div>
-          <div class="chip-row" id="est-type-chips">
-            <button type="button" class="opt-chip selected" data-type="Custom Mailer Box" data-base="0.95" onclick="selectEstType(this)">Mailer Box</button>
-            <button type="button" class="opt-chip" data-type="Folding Carton" data-base="0.48" onclick="selectEstType(this)">Folding Carton</button>
-            <button type="button" class="opt-chip" data-type="Rigid Magnetic Gift Box" data-base="2.65" onclick="selectEstType(this)">Rigid Gift Box</button>
+        <div class="section-kicker" data-i18n="arch_k">01 / Structural Architectures</div>
+        <h2 data-i18n="arch_h2">Three timeless forms. Infinite brand expression.</h2>
+      </div>
+      <p data-i18n="arch_p">Select any structural architecture to inspect paperboard grades, structural tolerances, and custom insert capabilities.</p>
+    </div>
+
+    <div class="arch-grid">
+      <article class="arch-card reveal" onclick="openModal('mailer')">
+        <div class="arch-img">
+          <span class="arch-index">01</span>
+          <img src="box1.webp" onerror="imgFallback(this,'box1')" alt="Custom Corrugated Mailer Box" />
+        </div>
+        <div class="arch-body">
+          <h3 data-i18n="p1_t">Corrugated Mailer Boxes</h3>
+          <p data-i18n="p1_d">High-crush E-flute &amp; B-flute shipping architectures with double-sided Pantone interior printing for elevated e-commerce unboxing.</p>
+          <div class="arch-foot">
+            <span data-i18n="inspect_specs">Inspect Specifications</span>
+            <span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="arch-card reveal" onclick="openModal('carton')">
+        <div class="arch-img">
+          <span class="arch-index">02</span>
+          <img src="box2.webp" onerror="imgFallback(this,'box2')" alt="Retail Folding Carton" />
+        </div>
+        <div class="arch-body">
+          <h3 data-i18n="p2_t">Editorial Folding Cartons</h3>
+          <p data-i18n="p2_d">Precision-creased 350–400gsm SBS and cotton-blend paperboards designed for skincare bottles, serums, and specialty retail shelves.</p>
+          <div class="arch-foot">
+            <span data-i18n="inspect_specs">Inspect Specifications</span>
+            <span>→</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="arch-card reveal" onclick="openModal('rigid')">
+        <div class="arch-img">
+          <span class="arch-index">03</span>
+          <img src="box3.webp" onerror="imgFallback(this,'box3')" alt="Luxury Rigid Magnetic Box" />
+        </div>
+        <div class="arch-body">
+          <h3 data-i18n="p3_t">Architectural Rigid Boxes</h3>
+          <p data-i18n="p3_d">1200gsm high-density board wrapped in textured linen specialty paper, available in flat-pack collapsible magnetic closures.</p>
+          <div class="arch-foot">
+            <span data-i18n="inspect_specs">Inspect Specifications</span>
+            <span>→</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Tactile Finishes & Material Visualizer -->
+  <section class="section" id="craft" style="padding-top: 20px;">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-kicker" data-i18n="craft_k">02 / Tactile Craftsmanship</div>
+        <h2 data-i18n="craft_h2">Finishes you feel before you open the lid.</h2>
+      </div>
+      <p data-i18n="craft_p">Click through our signature surface treatments and archival paper stocks engineered to elevate perceived product value.</p>
+    </div>
+
+    <div class="craft-shell reveal">
+      <div class="craft-list">
+        <button type="button" class="craft-btn active" id="craft-btn-foil" onclick="selectCraft('foil')">
+          <div class="craft-btn-top">
+            <strong data-i18n="cf_foil_t">Micro-Precision Hot Foil</strong>
+            <span class="craft-dot" style="background:linear-gradient(135deg,#e7cf9d,#9c7b3e);"></span>
+          </div>
+          <span data-i18n="cf_foil_s">Metallic champagne gold, copper &amp; matte black foil stamping.</span>
+        </button>
+
+        <button type="button" class="craft-btn" id="craft-btn-emboss" onclick="selectCraft('emboss')">
+          <div class="craft-btn-top">
+            <strong data-i18n="cf_emb_t">Architectural Blind Emboss</strong>
+            <span class="craft-dot" style="background:#EAE4D9;"></span>
+          </div>
+          <span data-i18n="cf_emb_s">Multi-level sculpted relief on uncoated cotton &amp; ivory boards.</span>
+        </button>
+
+        <button type="button" class="craft-btn" id="craft-btn-matte" onclick="selectCraft('matte')">
+          <div class="craft-btn-top">
+            <strong data-i18n="cf_mat_t">Velvet Soft-Touch Matte</strong>
+            <span class="craft-dot" style="background:#1c1e1f;"></span>
+          </div>
+          <span data-i18n="cf_mat_s">Anti-scuff, fingerprint-resistant velvety lamination for dark tones.</span>
+        </button>
+
+        <button type="button" class="craft-btn" id="craft-btn-kraft" onclick="selectCraft('kraft')">
+          <div class="craft-btn-top">
+            <strong data-i18n="cf_krf_t">Unbleached FSC Botanical Kraft</strong>
+            <span class="craft-dot" style="background:#B59268;"></span>
+          </div>
+          <span data-i18n="cf_krf_s">100% recyclable raw fiber stock printed with vegetable soy inks.</span>
+        </button>
+      </div>
+
+      <div id="craft-stage" class="craft-stage craft-swatch-foil"></div>
+    </div>
+  </section>
+
+  <!-- Industry Case Studies -->
+  <section class="section" id="scenarios" style="padding-top: 20px;">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-kicker" data-i18n="scen_k">03 / Industry Applications</div>
+        <h2 data-i18n="scen_h2">Proven across modern DTC &amp; retail categories.</h2>
+      </div>
+      <p data-i18n="scen_p">Explore how tailored structural engineering protects fragile items and reduces international shipping volume.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="scenario-tabs">
+        <button type="button" class="scen-tab active" id="tab-skincare" onclick="switchScenario('skincare')" data-i18n="tab_skincare">Clean Skincare</button>
+        <button type="button" class="scen-tab" id="tab-coffee" onclick="switchScenario('coffee')" data-i18n="tab_coffee">Specialty Coffee</button>
+        <button type="button" class="scen-tab" id="tab-dtc" onclick="switchScenario('dtc')" data-i18n="tab_dtc">DTC Subscriptions</button>
+        <button type="button" class="scen-tab" id="tab-luxury" onclick="switchScenario('luxury')" data-i18n="tab_luxury">Fragrance &amp; Gifting</button>
+      </div>
+      <div id="scenario-box" class="scenario-box"></div>
+    </div>
+  </section>
+
+  <!-- Dark Factory Showcase -->
+  <section class="factory-dark" id="factory">
+    <div class="factory-wrap">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker" style="color:var(--gold);" data-i18n="fac_k">04 / Direct Source Facility</div>
+          <h2 style="color:#fff;" data-i18n="fac_h2">Zero middlemen. Complete production visibility.</h2>
+        </div>
+        <p data-i18n="fac_p">Your packaging runs directly on automated multi-color offset presses with live photo/video milestones before dispatch.</p>
+      </div>
+
+      <div class="bento-2">
+        <div class="bento-tile reveal">
+          <div class="bento-pic">
+            <img src="factory1.webp" onerror="imgFallback(this,'factory1')" alt="Offset Printing Production Hall" />
+            <span class="bento-label" data-i18n="b1_chip">6-Color Offset Press • Pantone Delta-E &lt; 1.5</span>
+          </div>
+          <div class="bento-text">
+            <h3 data-i18n="b1_t">Automated Print &amp; Die-Cutting Hall</h3>
+            <p data-i18n="b1_p">Climate-controlled printing floor engineered for crisp color accuracy across virgin SBS, recycled greyboard, and fine textured specialty stocks.</p>
           </div>
         </div>
 
-        <div class="est-group">
-          <div class="est-label">
-            <span>2. Estimated Order Quantity</span>
-            <span id="qty-display" style="color:var(--accent-bright);">1,000 pcs</span>
+        <div class="bento-tile reveal">
+          <div class="bento-pic">
+            <img src="factory2.webp" onerror="imgFallback(this,'factory2')" alt="Quality Control Detail Inspection" />
+            <span class="bento-label" data-i18n="b2_chip">100% Corner &amp; Foil Inspection</span>
           </div>
-          <input type="range" id="qty-slider" min="500" max="10000" step="500" value="1000" oninput="updateEstimate()" />
-          <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-dark-muted); margin-top:6px;">
-            <span>500 pcs (MOQ)</span>
-            <span>5,000 pcs</span>
-            <span>10,000+ pcs</span>
-          </div>
-        </div>
-
-        <div class="est-group">
-          <div class="est-label"><span>3. Select Premium Finishes (Multi-Select)</span></div>
-          <div class="chip-row" id="est-finish-chips">
-            <button type="button" class="opt-chip selected" data-add="0.08" onclick="toggleFinish(this)">Matte Anti-Scratch Film</button>
-            <button type="button" class="opt-chip" data-add="0.18" onclick="toggleFinish(this)">Gold / Silver Foil Stamp</button>
-            <button type="button" class="opt-chip" data-add="0.14" onclick="toggleFinish(this)">Embossing / Debossing</button>
-            <button type="button" class="opt-chip" data-add="0.32" onclick="toggleFinish(this)">Custom Molded Paper Insert</button>
-            <button type="button" class="opt-chip selected" data-add="0.05" onclick="toggleFinish(this)">FSC Recycled Eco Paper</button>
+          <div class="bento-text">
+            <h3 data-i18n="b2_t">White-Glove Finishing QC</h3>
+            <p data-i18n="b2_p">Every rigid carton batch undergoes corner tension inspection, foil alignment verification, and export carton drop-testing prior to palletization.</p>
           </div>
         </div>
       </div>
 
-      <div class="est-summary">
-        <div class="est-summary-kicker">Factory-Direct Estimate (EXW)</div>
-        <div class="est-price" id="est-unit-price">$0.92 – $1.18</div>
-        <div class="est-sub">Per unit • Exact quote confirmed within 24h</div>
-        <ul class="est-breakdown">
-          <li><span>Box Style</span><strong id="sum-type">Custom Mailer Box</strong></li>
-          <li><span>Volume Tier</span><strong id="sum-qty">1,000 pcs</strong></li>
-          <li><span>Est. Production Lead Time</span><strong id="sum-lead">10–12 Business Days</strong></li>
-          <li><span>Free Structural Dieline</span><strong style="color:#4ade80;">Included</strong></li>
-        </ul>
-        <button type="button" class="btn-gold" onclick="applyEstimateToForm()">Lock Specs &amp; Request Exact Quote →</button>
+      <div class="protocol-box reveal">
+        <div class="protocol-tabs">
+          <button type="button" class="proto-btn active" id="proto-0" onclick="switchProcess(0)">
+            <strong data-i18n="pr0_t">01. CAD Engineering</strong>
+            <span data-i18n="pr0_s">Free 3D dieline file</span>
+          </button>
+          <button type="button" class="proto-btn" id="proto-1" onclick="switchProcess(1)">
+            <strong data-i18n="pr1_t">02. Physical Proofing</strong>
+            <span data-i18n="pr1_s">DHL sample to your desk</span>
+          </button>
+          <button type="button" class="proto-btn" id="proto-2" onclick="switchProcess(2)">
+            <strong data-i18n="pr2_t">03. Mass Production</strong>
+            <span data-i18n="pr2_s">Live press &amp; QC updates</span>
+          </button>
+          <button type="button" class="proto-btn" id="proto-3" onclick="switchProcess(3)">
+            <strong data-i18n="pr3_t">04. DDP Doorstep</strong>
+            <span data-i18n="pr3_s">Air express or sea freight</span>
+          </button>
+        </div>
+        <div class="protocol-body" id="protocol-body"></div>
       </div>
     </div>
   </section>
 
-  <!-- Direct Quote Form (FormSubmit -> pandaohe10@gmail.com) -->
-  <section class="section" id="quote" style="padding-top: 20px;">
-    <div class="section-header center reveal">
-      <div class="kicker">Start Your Project</div>
-      <h2>Get a 24-hour factory quote &amp; free 3D dieline.</h2>
-      <p>No obligation. Send your target dimensions or let our structural engineers recommend the best fit.</p>
+  <!-- Bespoke Packaging Configurator (Price-Free, Conversion-Focused) -->
+  <section class="section" id="configurator">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-kicker" data-i18n="cfg_k">05 / Bespoke Brief Builder</div>
+        <h2 data-i18n="cfg_h2">Build your packaging brief in 30 seconds.</h2>
+      </div>
+      <p data-i18n="cfg_p">Because exact unit cost depends on dimensions and paper weight, configure your specs below to receive an accurate factory quotation within 24 hours.</p>
     </div>
 
-    <div class="quote-shell reveal">
-      <form action="https://formsubmit.co/pandaohe10@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New Custom Packaging Inquiry — ApexPaper Studio" />
-        <input type="hidden" name="_captcha" value="false" />
-        <div class="form-grid">
-          <div class="form-field">
-            <label>Your Name &amp; Brand *</label>
-            <input type="text" name="name" placeholder="e.g., Claire / Botanical Lab" required />
-          </div>
-          <div class="form-field">
-            <label>Business Email *</label>
-            <input type="email" name="email" placeholder="claire@yourbrand.com" required />
+    <div class="config-card reveal">
+      <div>
+        <div class="cfg-group">
+          <div class="cfg-label"><span data-i18n="cfg_l1">1. Structural Architecture</span></div>
+          <div class="cfg-chips" id="cfg-types">
+            <button type="button" class="cfg-chip selected" data-val="Corrugated Mailer Box" onclick="pickType(this)" data-i18n="t_mailer">Corrugated Mailer</button>
+            <button type="button" class="cfg-chip" data-val="Folding Carton" onclick="pickType(this)" data-i18n="t_carton">Folding Carton</button>
+            <button type="button" class="cfg-chip" data-val="Luxury Rigid Magnetic Box" onclick="pickType(this)" data-i18n="t_rigid">Rigid Magnetic Box</button>
           </div>
         </div>
 
-        <div class="form-grid">
-          <div class="form-field">
-            <label>Box Style</label>
+        <div class="cfg-group">
+          <div class="cfg-label">
+            <span data-i18n="cfg_l2">2. Target Production Volume</span>
+            <span id="qty-text" style="color:var(--forest);">1,000 pcs</span>
+          </div>
+          <input type="range" id="qty-range" min="500" max="10000" step="500" value="1000" oninput="updateConfig()" />
+          <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--ink-muted); margin-top:8px;">
+            <span data-i18n="q_500">500 pcs (MOQ)</span>
+            <span>3,000 pcs</span>
+            <span data-i18n="q_10k">10,000+ pcs</span>
+          </div>
+        </div>
+
+        <div class="cfg-group" style="margin-bottom:0;">
+          <div class="cfg-label"><span data-i18n="cfg_l3">3. Craftsmanship &amp; Inserts (Multi-Select)</span></div>
+          <div class="cfg-chips" id="cfg-finishes">
+            <button type="button" class="cfg-chip selected" onclick="toggleCfgFinish(this)" data-i18n="f_matte">Soft-Touch Matte</button>
+            <button type="button" class="cfg-chip" onclick="toggleCfgFinish(this)" data-i18n="f_foil">Hot Gold/Silver Foil</button>
+            <button type="button" class="cfg-chip" onclick="toggleCfgFinish(this)" data-i18n="f_emboss">Blind Embossing</button>
+            <button type="button" class="cfg-chip" onclick="toggleCfgFinish(this)" data-i18n="f_pulp">Molded Pulp / Paper Insert</button>
+            <button type="button" class="cfg-chip selected" onclick="toggleCfgFinish(this)" data-i18n="f_fsc">100% FSC Eco Paper</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cfg-summary">
+        <div>
+          <div class="cfg-sum-kicker" data-i18n="sum_k">Factory Production Plan</div>
+          <div class="cfg-sum-title" id="sum-headline">Qualified for Direct Production</div>
+          <p class="cfg-sum-note" data-i18n="sum_n">Exact factory-direct pricing calculated from your box dimensions &amp; print coverage within 24 hours.</p>
+          <ul class="cfg-rows">
+            <li><span data-i18n="sr_arch">Architecture</span><strong id="sr-type">Corrugated Mailer</strong></li>
+            <li><span data-i18n="sr_vol">Volume Tier</span><strong id="sr-qty">1,000 pcs</strong></li>
+            <li><span data-i18n="sr_sample">Physical Proofing</span><strong id="sr-sample">5–7 Business Days</strong></li>
+            <li><span data-i18n="sr_prod">Mass Production</span><strong id="sr-lead">10–12 Business Days</strong></li>
+            <li><span data-i18n="sr_ship">Recommended Freight</span><strong id="sr-freight">DDP Air / Fast Sea</strong></li>
+            <li><span data-i18n="sr_cad">3D Structural Dieline</span><strong style="color:var(--gold);" data-i18n="sr_free">Complimentary</strong></li>
+          </ul>
+        </div>
+        <button type="button" class="btn-gold-full" onclick="sendConfigToForm()" data-i18n="sum_btn">Lock Brief &amp; Request Factory Quote →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Form -->
+  <section class="section" id="quote" style="padding-top: 20px;">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-kicker" data-i18n="q_k">06 / Direct Factory Inquiry</div>
+        <h2 data-i18n="q_h2">Request your tailored quote &amp; free dieline.</h2>
+      </div>
+      <p data-i18n="q_p">Share your target dimensions or product link. Our sourcing team responds directly from the production floor within 24 hours.</p>
+    </div>
+
+    <div class="quote-card reveal">
+      <form action="https://formsubmit.co/pandaohe10@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New Bespoke Packaging Brief — Atelier Apex" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="form-2col">
+          <div class="field">
+            <label data-i18n="fl_name">Name &amp; Brand *</label>
+            <input type="text" name="name" id="in-name" placeholder="e.g., Claire / Botanical Lab" required />
+          </div>
+          <div class="field">
+            <label data-i18n="fl_email">Work Email *</label>
+            <input type="email" name="email" id="in-email" placeholder="claire@yourbrand.com" required />
+          </div>
+        </div>
+        <div class="form-2col">
+          <div class="field">
+            <label data-i18n="fl_type">Box Architecture</label>
             <select name="box_type" id="form-box-type">
-              <option value="Custom Mailer Box">Custom Mailer Box (Corrugated)</option>
-              <option value="Folding Carton">Folding Carton (Cosmetics / Retail)</option>
-              <option value="Rigid Magnetic Gift Box">Rigid / Magnetic Gift Box</option>
-              <option value="Custom Multi-SKU Packaging">Custom Multi-SKU Packaging</option>
+              <option value="Corrugated Mailer Box" data-i18n="op_1">Corrugated Mailer Box</option>
+              <option value="Folding Carton" data-i18n="op_2">Editorial Folding Carton</option>
+              <option value="Luxury Rigid Magnetic Box" data-i18n="op_3">Luxury Rigid / Magnetic Box</option>
+              <option value="Multi-SKU Packaging Suite" data-i18n="op_4">Multi-SKU Packaging Suite</option>
             </select>
           </div>
-          <div class="form-field">
-            <label>Destination Country (for DDP Shipping)</label>
-            <input type="text" name="country" placeholder="e.g., United States, UK, Australia" />
+          <div class="field">
+            <label data-i18n="fl_dest">Destination Country (DDP Freight)</label>
+            <input type="text" name="country" id="in-country" placeholder="e.g., United States, UK, EU, Australia" />
           </div>
         </div>
-
-        <div class="form-field">
-          <label>Dimensions (L × W × H), Quantity &amp; Finishing Notes *</label>
-          <textarea name="details" id="form-details" rows="5" placeholder="e.g., 210 × 160 × 75 mm, 1,500 pcs, matte forest green with gold foil logo on lid..." required></textarea>
+        <div class="field">
+          <label data-i18n="fl_det">Dimensions (L × W × H), Quantity &amp; Finishing Notes *</label>
+          <textarea name="details" id="form-details" rows="5" placeholder="e.g., 210 × 150 × 75 mm, 1,000 pcs, deep forest matte finish with champagne gold foil logo..." required></textarea>
         </div>
-
-        <button type="submit" class="submit-btn">Send Direct Factory Inquiry</button>
+        <button type="submit" class="btn-submit" data-i18n="fl_btn">Send Direct Inquiry</button>
       </form>
     </div>
   </section>
 
   <footer>
-    <p><strong>ApexPaper Studio</strong> — Custom Paper Packaging Sourcing &amp; Export Manufacturing</p>
-    <p style="margin-top:8px;">Direct Inquiries: pandaohe10@gmail.com • FSC-Certified Materials • Global DDP Air &amp; Sea Logistics</p>
+    <div class="footer-inner">
+      <div class="footer-brand">Atelier <span style="color:var(--gold);">Apex</span></div>
+      <div data-i18n="ft_txt">Factory-Direct Paper Packaging • FSC Certified • Direct Email: pandaohe10@gmail.com</div>
+    </div>
   </footer>
 
-  <!-- Interactive Product Detail Modal -->
-  <div class="modal-backdrop" id="product-modal" onclick="if(event.target===this) closeProductModal()">
-    <div class="modal-card">
-      <button class="modal-close" onclick="closeProductModal()" aria-label="Close">×</button>
-      <img id="modal-img" class="modal-hero-img" src="" alt="Product Preview" />
-      <div class="modal-content">
-        <span class="scenario-tag" id="modal-tag">Category</span>
-        <h3 id="modal-title">Title</h3>
-        <p id="modal-desc">Description</p>
-        <div class="spec-grid" id="modal-specs"></div>
-        <button class="btn-dark" onclick="jumpFromModal()">Pre-fill Quote with this Box →</button>
+  <!-- Modal -->
+  <div class="modal-bg" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-panel">
+      <button class="modal-x" onclick="closeModal()" aria-label="Close">×</button>
+      <img id="m-img" class="modal-img" src="" alt="Box Architecture" />
+      <div class="modal-body">
+        <span class="scenario-pill" id="m-tag"></span>
+        <h3 id="m-title"></h3>
+        <p id="m-desc"></p>
+        <div class="spec-4" id="m-specs"></div>
+        <button type="button" class="btn-ink" id="m-cta" onclick="jumpFromModal()"></button>
       </div>
     </div>
   </div>
 
   <script>
-    // Auto-fallback for .jpg / .png / .webp so file extensions never break images
+    let lang = 'en';
+    let curCraft = 'foil';
+    let curScen = 'skincare';
+    let curProto = 0;
+    let curModal = 'mailer';
+    let curModalVal = 'Corrugated Mailer Box';
+    let cfgTypeVal = 'Corrugated Mailer Box';
+
     function imgFallback(img, base) {
       const step = Number(img.dataset.step || 0);
-      const exts = ['png', 'webp', 'jpeg'];
+      const exts = ['jpg', 'png', 'jpeg'];
       if (step < exts.length) {
         img.dataset.step = step + 1;
         img.src = base + '.' + exts[step];
       }
     }
 
-    // Scroll Reveal & Animated KPI Counter
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.12 });
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Product Modal Data
+    const dict = {
+      en: {
+        nav_arch: "Architectures", nav_craft: "Materials", nav_cases: "Case Studies", nav_factory: "Production", nav_cfg: "Configurator", nav_cta: "Inquire",
+        hero_eye: "Direct Print & Packaging Atelier • FSC Certified",
+        hero_h1: "Tactile packaging, <em>engineered</em> directly at source.",
+        hero_p: "Bespoke corrugated mailers, cosmetic folding cartons, and architectural rigid gift boxes crafted at our automated export facility. Flexible 500-unit launches with 7-day physical proofing.",
+        hero_b1: "Configure Your Box", hero_b2: "View Industry Work",
+        hero_cap1: "Featured — Matte Forest Rigid Box & Molded Paper Pulp Tray",
+        hero_cap2: "Complimentary CAD Dieline • Worldwide DDP Delivery",
+        m1: "Launch-Friendly Minimum Order", m2_v: "5–7 Days", m2: "Physical Proofing Turnaround", m3: "Certified Paper & Soy-Based Ink", m4: "Customs-Cleared Doorstep Delivery",
+        arch_k: "01 / Structural Architectures", arch_h2: "Three timeless forms. Infinite brand expression.", arch_p: "Select any structural architecture to inspect paperboard grades, structural tolerances, and custom insert capabilities.",
+        p1_t: "Corrugated Mailer Boxes", p1_d: "High-crush E-flute & B-flute shipping architectures with double-sided Pantone interior printing for elevated e-commerce unboxing.",
+        p2_t: "Editorial Folding Cartons", p2_d: "Precision-creased 350–400gsm SBS and cotton-blend paperboards designed for skincare bottles, serums, and specialty retail shelves.",
+        p3_t: "Architectural Rigid Boxes", p3_d: "1200gsm high-density board wrapped in textured linen specialty paper, available in flat-pack collapsible magnetic closures.",
+        inspect_specs: "Inspect Specifications",
+        craft_k: "02 / Tactile Craftsmanship", craft_h2: "Finishes you feel before you open the lid.", craft_p: "Click through our signature surface treatments and archival paper stocks engineered to elevate perceived product value.",
+        cf_foil_t: "Micro-Precision Hot Foil", cf_foil_s: "Metallic champagne gold, copper & matte black foil stamping.",
+        cf_emb_t: "Architectural Blind Emboss", cf_emb_s: "Multi-level sculpted relief on uncoated cotton & ivory boards.",
+        cf_mat_t: "Velvet Soft-Touch Matte", cf_mat_s: "Anti-scuff, fingerprint-resistant velvety lamination for dark tones.",
+        cf_krf_t: "Unbleached FSC Botanical Kraft", cf_krf_s: "100% recyclable raw fiber stock printed with vegetable soy inks.",
+        scen_k: "03 / Industry Applications", scen_h2: "Proven across modern DTC & retail categories.", scen_p: "Explore how tailored structural engineering protects fragile items and reduces international shipping volume.",
+        tab_skincare: "Clean Skincare", tab_coffee: "Specialty Coffee", tab_dtc: "DTC Subscriptions", tab_luxury: "Fragrance & Gifting",
+        fac_k: "04 / Direct Source Facility", fac_h2: "Zero middlemen. Complete production visibility.", fac_p: "Your packaging runs directly on automated multi-color offset presses with live photo/video milestones before dispatch.",
+        b1_chip: "6-Color Offset Press • Pantone Delta-E < 1.5", b1_t: "Automated Print & Die-Cutting Hall", b1_p: "Climate-controlled printing floor engineered for crisp color accuracy across virgin SBS, recycled greyboard, and fine textured specialty stocks.",
+        b2_chip: "100% Corner & Foil Inspection", b2_t: "White-Glove Finishing QC", b2_p: "Every rigid carton batch undergoes corner tension inspection, foil alignment verification, and export carton drop-testing prior to palletization.",
+        pr0_t: "01. CAD Engineering", pr0_s: "Free 3D dieline file", pr1_t: "02. Physical Proofing", pr1_s: "DHL sample to your desk", pr2_t: "03. Mass Production", pr2_s: "Live press & QC updates", pr3_t: "04. DDP Doorstep", pr3_s: "Air express or sea freight",
+        cfg_k: "05 / Bespoke Brief Builder", cfg_h2: "Build your packaging brief in 30 seconds.", cfg_p: "Because exact unit cost depends on dimensions and paper weight, configure your specs below to receive an accurate factory quotation within 24 hours.",
+        cfg_l1: "1. Structural Architecture", t_mailer: "Corrugated Mailer", t_carton: "Folding Carton", t_rigid: "Rigid Magnetic Box",
+        cfg_l2: "2. Target Production Volume", q_500: "500 pcs (MOQ)", q_10k: "10,000+ pcs",
+        cfg_l3: "3. Craftsmanship & Inserts (Multi-Select)", f_matte: "Soft-Touch Matte", f_foil: "Hot Gold/Silver Foil", f_emboss: "Blind Embossing", f_pulp: "Molded Pulp / Paper Insert", f_fsc: "100% FSC Eco Paper",
+        sum_k: "Factory Production Plan", sum_n: "Exact factory-direct pricing calculated from your box dimensions & print coverage within 24 hours.",
+        sr_arch: "Architecture", sr_vol: "Volume Tier", sr_sample: "Physical Proofing", sr_prod: "Mass Production", sr_ship: "Recommended Freight", sr_cad: "3D Structural Dieline", sr_free: "Complimentary",
+        sum_btn: "Lock Brief & Request Factory Quote →",
+        q_k: "06 / Direct Factory Inquiry", q_h2: "Request your tailored quote & free dieline.", q_p: "Share your target dimensions or product link. Our sourcing team responds directly from the production floor within 24 hours.",
+        fl_name: "Name & Brand *", fl_email: "Work Email *", fl_type: "Box Architecture", op_1: "Corrugated Mailer Box", op_2: "Editorial Folding Carton", op_3: "Luxury Rigid / Magnetic Box", op_4: "Multi-SKU Packaging Suite",
+        fl_dest: "Destination Country (DDP Freight)", fl_det: "Dimensions (L × W × H), Quantity & Finishing Notes *", fl_btn: "Send Direct Inquiry",
+        ft_txt: "Factory-Direct Paper Packaging • FSC Certified • Direct Email: pandaohe10@gmail.com",
+        ph_name: "e.g., Claire / Botanical Lab", ph_email: "claire@yourbrand.com", ph_country: "e.g., United States, UK, EU, Australia", ph_det: "e.g., 210 × 150 × 75 mm, 1,000 pcs, deep forest matte finish with champagne gold foil logo...",
+        modal_btn: "Use This Architecture for Quote →", scen_btn: "Request Similar Setup →"
+      },
+      zh: {
+        nav_arch: "核心盒型", nav_craft: "纸张与工艺", nav_cases: "行业案例", nav_factory: "源头车间", nav_cfg: "定制配置器", nav_cta: "获取报价",
+        hero_eye: "源头纸盒印刷工坊 • FSC 国际环保认证",
+        hero_h1: "让高定触感包装，<em>直连</em>源头精密制造。",
+        hero_p: "源头自动化外贸工厂直供定制瓦楞飞机盒、高端美妆卡纸彩盒与建筑感精装磁吸礼盒。支持 500 个低起订量与 7 天实物寄样。",
+        hero_b1: "配置专属包装方案", hero_b2: "浏览行业实战案例",
+        hero_cap1: "精选案例 — 深墨绿哑光磁吸礼盒 + 模塑环保纸浆内托",
+        hero_cap2: "免费出 CAD 3D 刀版图 • 全球 DDP 双清包税直达",
+        m1: "新品牌友好低起订量", m2_v: "5–7 天", m2: "实物打样与全球寄样周期", m3: "国际环保纸张与大豆油墨", m4: "空运 / 海运双清包税到门",
+        arch_k: "01 / 核心盒型结构", arch_h2: "三大经典盒型架构，承载无限品牌表达。", arch_p: "点击任意盒型卡片，查看专业纸张克重、结构公差标准与定制环保内托方案。",
+        p1_t: "高强瓦楞飞机盒", p1_d: "采用抗压 E 瓦与 B 瓦结构，平板运输大幅降本，支持盒内盒外双面潘通专色印刷，打造惊艳跨境开箱体验。",
+        p2_t: "高定美妆卡纸彩盒", p2_d: "精选 350–400g FSC 单铜白卡与棉感特种纸，压痕挺括精准，专为精华瓶、护肤品与精品零售货架打造。",
+        p3_t: "建筑感磁吸精装礼盒", p3_d: "1200g 高密度灰板裱进口纹理布纹纸，可选平铺可折叠磁吸结构，节省高达 65% 的国际海运体积。",
+        inspect_specs: "查看详细结构规格",
+        craft_k: "02 / 触感工艺鉴赏", craft_h2: "未启盒盖，先以指尖质感建立品牌高级感。", craft_p: "点击切换我们擅长的四大核心表面工艺与环保纸材，查看对应的工厂执行标准。",
+        cf_foil_t: "微米级精密热烫金", cf_foil_s: "香槟金、哑光黑、古铜金属箔高精度热压套准。",
+        cf_emb_t: "建筑感多级盲压 / 击凸", cf_emb_s: "在无涂布棉纸与象牙白卡上雕琢立体浮雕光影。",
+        cf_mat_t: "丝绒防刮触感哑膜", cf_mat_s: "抗指纹、防运输刮花的丝滑肤感表面处理，深色盒首选。",
+        cf_krf_t: "FSC 未漂白原生牛皮纸", cf_krf_s: "100% 可循环原生植物纤维，搭配环保大豆油墨印刷。",
+        scen_k: "03 / 行业实战场景", scen_h2: "深入现代 DTC 独立站与高端零售的真实需求。", scen_p: "切换下方不同行业，查看如何通过包装结构设计实现零破损与国际物流降本。",
+        tab_skincare: "纯净美妆护肤", tab_coffee: "精品咖啡茶饮", tab_dtc: "DTC 电商订阅", tab_luxury: "沙龙香氛与礼赠",
+        fac_k: "04 / 源头制造透明化", fac_h2: "去中间商加价，生产全节点实拍可视。", fac_p: "您的每一批订单均在自动化多色胶印线直出，上机印色与出厂品控均提供现场照片视频确认。",
+        b1_chip: "多色高速胶印机 • 潘通专色色差 < 1.5", b1_t: "恒温自动化印刷与模切大厅", b1_p: "稳定驾驭白卡、牛皮纸与高克重特种艺术纸，确保每批返单色彩高度一致。",
+        b2_chip: "100% 边角与烫金人工全检", b2_t: "白手套细节品控工作台", b2_p: "每批精装礼盒出厂前均执行包边张力、烫金对位及防潮跌落测试，守住出口零瑕疵底线。",
+        pr0_t: "01. 免费结构刀版", pr0_s: "24 小时出 3D 刀版", pr1_t: "02. 实物色准打样", pr1_s: "DHL 直寄客户桌面", pr2_t: "03. 自动化大货量产", pr2_s: "印刷与质检实拍同步", pr3_t: "04. 全球 DDP 交付", pr3_s: "空海运双清包税到门",
+        cfg_k: "05 / 定制需求配置器", cfg_h2: "30 秒生成您的专属工厂核价清单。", cfg_p: "定制纸盒精准单价取决于具体长宽高尺寸与印色覆盖率；请在此锁定工艺参数，我们将在 24 小时内为您出具精准源头报价。",
+        cfg_l1: "1. 选择盒子结构类型", t_mailer: "瓦楞飞机盒", t_carton: "卡纸彩盒", t_rigid: "磁吸精装礼盒",
+        cfg_l2: "2. 预计采购批量", q_500: "500 个 (起订量)", q_10k: "10,000+ 个",
+        cfg_l3: "3. 工艺与环保内托 (可多选)", f_matte: "丝绒触感哑膜", f_foil: "烫金 / 烫银工艺", f_emboss: "立体击凸 / 盲压", f_pulp: "环保纸浆 / 卡纸内托", f_fsc: "100% FSC 环保纸材",
+        sum_k: "源头工厂排产建议", sum_n: "提交具体盒型尺寸后，工厂工程师将在 24 小时内核算精确出厂价与 DDP 物流费。",
+        sr_arch: "意向盒型", sr_vol: "数量阶梯", sr_sample: "实物打样周期", sr_prod: "预计大货货期", sr_ship: "推荐国际物流", sr_cad: "3D 结构刀版图", sr_free: "免费赠送",
+        sum_btn: "锁定此配置并获取 24h 精准报价 →",
+        q_k: "06 / 工厂直连询盘", q_h2: "提交尺寸需求，24 小时内获取源头核价。", q_p: "留下您的盒型尺寸或产品链接，我们直接对接车间核算成本并免费附赠结构建议。",
+        fl_name: "您的称呼与品牌 *", fl_email: "联系邮箱 *", fl_type: "意向盒型", op_1: "定制瓦楞飞机盒", op_2: "高端美妆卡纸彩盒", op_3: "高定磁吸精装礼盒", op_4: "多品类组合包装套装",
+        fl_dest: "收货国家 / 地区 (核算 DDP 运费)", fl_det: "目标尺寸 (长×宽×高)、数量与工艺备注 *", fl_btn: "立即发送需求至源头团队",
+        ft_txt: "源头纸盒包装出口制造 • FSC 国际环保认证 • 商务联系邮箱：pandaohe10@gmail.com",
+        ph_name: "例如：林小姐 / 某某护肤品牌", ph_email: "name@yourbrand.com", ph_country: "例如：美国、英国、欧盟、澳大利亚", ph_det: "例如：210 × 150 × 75 mm，数量 1,000 个，深墨绿触感哑膜配香槟金烫金 Logo...",
+        modal_btn: "带此盒型规格去询价 →", scen_btn: "定制同款行业方案 →"
+      }
+    };
+
+    const craftData = {
+      foil: {
+        cls: "craft-swatch-foil",
+        en: { tag: "Thermal Metallic Transfer", title: "Micro-Precision Hot Foil", desc: "Etched brass dies press razor-sharp metallic foil into matte or textured stocks. Captures warm architectural highlights without visual clutter.", m1k: "Compatible Stocks", m1v: "SBS, Linen, Dyed Cotton", m2k: "Line Precision", m2v: "Down to 0.25mm Hairlines" },
+        zh: { tag: "高温金属电化铝转印", title: "微米级精密热烫金", desc: "采用精雕铜版热压工艺，在深色哑膜或特种布纹纸上呈现锐利细腻的香槟金光泽，大幅提升品牌溢价感。", m1k: "适配纸材", m1v: "白卡、布纹纸、色卡特种纸", m2k: "线条精度", m2v: "最细支持 0.25mm 极细字标" }
+      },
+      emboss: {
+        cls: "craft-swatch-emboss",
+        en: { tag: "Sculpted Tactile Relief", title: "Architectural Blind Emboss", desc: "Zero ink required. Custom CNC-milled brass counter-dies raise or recess your emblem directly into thick 400gsm uncoated paperboard for quiet luxury.", m1k: "Recommended Board", m1v: "350–450gsm Uncoated / Cotton", m2k: "Visual Impact", m2v: "Subtle Shadow & Deep Tactility" },
+        zh: { tag: "无油墨立体浮雕工艺", title: "建筑感多级盲压 / 击凸", desc: "无需多余油墨，利用 CNC 精雕凹凸铜模在 400g 厚卡上压出深邃立体轮廓，营造欧美极简静奢质感。", m1k: "推荐纸张", m1v: "350–450g 高松厚棉纸 / 白卡", m2k: "核心质感", m2v: "自然光影层次与强烈触感" }
+      },
+      matte: {
+        cls: "craft-swatch-matte",
+        en: { tag: "Anti-Scuff Surface Shield", title: "Velvet Soft-Touch Matte", desc: "Eliminates harsh glare while imparting a peach-skin velvety touch. Essential for deep forest green, obsidian black, and dark charcoal packaging.", m1k: "Protection", m1v: "Scratch & Fingerprint Resistant", m2k: "Best Pairing", m2v: "Spot UV & Champagne Foil" },
+        zh: { tag: "抗刮花高端表面保护", title: "丝绒防刮触感哑膜", desc: "彻底消除廉价反光，赋予盒身如天鹅绒般细腻的肤感，同时大幅降低长途海运中的深色磨花与指纹残留。", m1k: "防护性能", m1v: "防刮花、防油污、防指纹", m2k: "黄金搭配", m2v: "局部 UV 亮油 / 香槟烫金" }
+      },
+      kraft: {
+        cls: "craft-swatch-kraft",
+        en: { tag: "Circular Sustainability", title: "Unbleached FSC Botanical Kraft", desc: "100% curbside-recyclable raw fiber paperboard paired with soy-based inks. Communicates authentic sustainability for clean beauty and specialty coffee.", m1k: "Certification", m1v: "FSC Mix / 100% Recycled", m2k: "Ink System", m2v: "Vegetable & Soy-Based Inks" },
+        zh: { tag: "循环可持续环保标准", title: "FSC 未漂白原生牛皮纸", desc: "100% 可回收天然纤维原纸搭配植物大豆油墨，精准契合欧美环保消费趋势，深受咖啡与纯净护肤品牌青睐。", m1k: "环保认证", m1v: "FSC 森林认证 / 100% 可降解", m2k: "油墨体系", m2v: "食品级环保大豆油墨" }
+      }
+    };
+
     const productsData = {
       mailer: {
-        tag: "E-Commerce & Subscription",
-        title: "Custom Corrugated Mailer Boxes",
-        imgBase: "box1",
-        desc: "Engineered with high-crush E-flute or B-flute corrugated board. Ships flat to minimize freight cost and locks securely in seconds without tape. Supports double-sided inside & outside CMYK/Pantone printing.",
-        selectVal: "Custom Mailer Box",
-        specs: [
-          { k: "Board Grade", v: "E-Flute / B-Flute Kraft or White" },
-          { k: "Min. Order (MOQ)", v: "500 pcs per size" },
-          { k: "Print Options", v: "Inside + Outside CMYK / Pantone" },
-          { k: "Sample Lead Time", v: "5 Business Days" }
-        ]
+        img: "box1", val: "Corrugated Mailer Box",
+        en: { tag: "E-Commerce & DTC", title: "Corrugated Mailer Boxes", desc: "Crush-resistant E-flute or B-flute corrugated shipping boxes. Ships completely flat to save freight volume and assembles in seconds with zero tape.", specs: [{k:"Flute Grade",v:"E-Flute / B-Flute FSC"},{k:"Min. Order",v:"500 pcs per size"},{k:"Printing",v:"Inside + Outside CMYK / Pantone"},{k:"Proofing",v:"5 Business Days"}] },
+        zh: { tag: "跨境电商与订阅盒", title: "高强瓦楞飞机盒", desc: "采用高强抗压 E 瓦 / B 瓦楞模切，平板发货极大压缩海空运体积，无需胶带一秒扣合，支持内外双面专色印刷。", specs: [{k:"瓦楞规格",v:"E瓦 / B瓦 FSC 环保纸板"},{k:"起订量",v:"单尺寸 500 个起订"},{k:"印刷方案",v:"内外双面四色 / 潘通专色"},{k:"打样周期",v:"5 个工作日出样"}] }
       },
       carton: {
-        tag: "Skincare, Beauty & Retail",
-        title: "Precision Folding Cartons",
-        imgBase: "box2",
-        desc: "Crisp retail cartons crafted from 350gsm–400gsm FSC-certified SBS paperboard. Ideal for glass serums, botanical oils, supplements, and coffee sleeves with tactile blind debossing and metallic foil.",
-        selectVal: "Folding Carton",
-        specs: [
-          { k: "Board Grade", v: "350–400gsm FSC SBS / Ivory Board" },
-          { k: "Min. Order (MOQ)", v: "500 pcs per SKU" },
-          { k: "Finishes", v: "Soft-Touch Matte, Foil, Spot UV" },
-          { k: "Bottom Lock", v: "Auto-Lock / Snap-Lock / Tuck End" }
-        ]
+        img: "box2", val: "Folding Carton",
+        en: { tag: "Skincare & Retail", title: "Editorial Folding Cartons", desc: "Precision-creased 350–400gsm SBS and specialty boards crafted for glass droppers, botanical oils, supplements, and coffee sleeves.", specs: [{k:"Paper Stock",v:"350–400gsm FSC SBS / Cotton"},{k:"Min. Order",v:"500 pcs per SKU"},{k:"Finishes",v:"Soft-Touch, Foil, Blind Emboss"},{k:"Base Lock",v:"Auto-Lock / Snap-Lock / Tuck"}] },
+        zh: { tag: "美妆护肤与零售彩盒", title: "高定美妆卡纸彩盒", desc: "350–400g 挺括白卡与艺术特种纸精准模切压痕，完美适配玻璃精华瓶、精油与咖啡豆外盒。", specs: [{k:"纸张克重",v:"350–400g FSC 白卡 / 特种纸"},{k:"起订量",v:"单款 500 个起订"},{k:"表面工艺",v:"触感膜、烫金、击凸、UV"},{k:"盒底结构",v:"自动扣底 / 防漏锁底 / 插口"}] }
       },
       rigid: {
-        tag: "Flagship Unboxing & Gifting",
-        title: "Luxury Rigid & Magnetic Gift Boxes",
-        imgBase: "box3",
-        desc: "Heavyweight 1200gsm greyboard wrapped in textured specialty paper. Available in flat-pack collapsible magnetic structures to cut international shipping volume by up to 65%.",
-        selectVal: "Rigid Magnetic Gift Box",
-        specs: [
-          { k: "Core Structure", v: "1200gsm Rigid Board + Linen Wrap" },
-          { k: "Insert Options", v: "Molded Pulp, EVA Foam, Paperboard" },
-          { k: "Closure", v: "Hidden Magnets / Ribbon Pull" },
-          { k: "Flat-Pack Option", v: "Yes (Collapsible Design)" }
-        ]
+        img: "box3", val: "Luxury Rigid Magnetic Box",
+        en: { tag: "Flagship Gifting", title: "Architectural Rigid Boxes", desc: "1200gsm rigid greyboard wrapped in textured linen specialty paper. Optional collapsible flat-pack construction slashes international freight volume by up to 65%.", specs: [{k:"Core Board",v:"1200gsm Greyboard + Linen Wrap"},{k:"Inserts",v:"Molded Paper Pulp / Paperboard"},{k:"Closure",v:"Concealed Neodymium Magnets"},{k:"Flat-Pack",v:"Collapsible Option Available"}] },
+        zh: { tag: "高端礼盒与旗舰开箱", title: "建筑感磁吸精装礼盒", desc: "1200g 工业灰板裱糊特种布纹纸，支持可折叠平铺装箱结构，比传统固定礼盒节省高达 65% 国际海运费。", specs: [{k:"核心结构",v:"1200g 灰板 + 特种布纹纸"},{k:"环保内托",v:"模塑纸浆 / 环保卡纸 / EVA"},{k:"闭合方式",v:"隐藏式强磁吸 / 丝带提手"},{k:"运费优化",v:"支持平铺折叠结构"}] }
       }
     };
 
-    let activeModalBox = "Custom Mailer Box";
-    function openProductModal(key) {
-      const p = productsData[key];
-      activeModalBox = p.selectVal;
-      const modalImg = document.getElementById('modal-img');
-      modalImg.dataset.step = 0;
-      modalImg.src = p.imgBase + '.jpg';
-      modalImg.onerror = () => imgFallback(modalImg, p.imgBase);
-      document.getElementById('modal-tag').textContent = p.tag;
-      document.getElementById('modal-title').textContent = p.title;
-      document.getElementById('modal-desc').textContent = p.desc;
-      document.getElementById('modal-specs').innerHTML = p.specs.map(s =>
-        `<div class="spec-box"><small>${s.k}</small><strong>${s.v}</strong></div>`
-      ).join('');
-      document.getElementById('product-modal').classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeProductModal() {
-      document.getElementById('product-modal').classList.remove('open');
-      document.body.style.overflow = '';
-    }
-    function jumpFromModal() {
-      closeProductModal();
-      document.getElementById('form-box-type').value = activeModalBox;
-      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Interactive Scenarios Switcher
-    const scenariosData = {
+    const scenData = {
       skincare: {
-        tag: "Case Study • European Clean Skincare Brand",
-        title: "Plastic-Free Serum Gift Set & Matching Retail Cartons",
-        imgBase: "scene1",
-        desc: "Replaced foam inserts with custom-molded biodegradable paper pulp inside a deep forest-green rigid box. Paired with soft-touch folding cartons for single-bottle SKUs to unify retail and e-commerce unboxing.",
-        stats: [
-          { v: "-21%", l: "Unit Cost Saved" },
-          { v: "0%", l: "Glass Breakage" },
-          { v: "1,500", l: "Launch Batch (pcs)" }
-        ],
-        boxPrefill: "Rigid Magnetic Gift Box"
+        img: "scene1", prefill: "Luxury Rigid Magnetic Box",
+        en: { pill: "European Clean Beauty Brand", title: "Plastic-Free Serum Gift Box with Molded Pulp Insert", desc: "Eliminated foam inserts by engineering a custom-molded biodegradable paper pulp cradle inside a matte forest rigid box, paired with matching retail folding cartons.", stats: [{v:"0%",l:"Transit Breakage"},{v:"100%",l:"Plastic-Free"},{v:"1,500",l:"Launch Run (pcs)"}] },
+        zh: { pill: "欧洲纯净护肤独立站品牌", title: "全纸浆环保内托精华礼盒 + 配套零售单支彩盒", desc: "用定制可降解纸浆模塑内托替代传统塑料泡棉，搭配深墨绿精装礼盒与极简单支彩盒，实现零破损交付与高阶品牌溢价。", stats: [{v:"0%",l:"玻璃瓶运输破损"},{v:"100%",l:"全降解无塑环保"},{v:"1,500",l:"首批试单数量"}] }
       },
       coffee: {
-        tag: "Case Study • Specialty Coffee Roaster (UK & US)",
-        title: "Kraft E-Commerce Mailer + Foil-Accented Bean Cartons",
-        imgBase: "scene2",
-        desc: "Combined raw unbleached kraft corrugated shipping mailers with matte charcoal & forest-green retail cartons finished in minimal geometric gold foil. Ships flat to save warehouse storage space.",
-        stats: [
-          { v: "6 Days", l: "Sample Approved" },
-          { v: "100%", l: "FSC Recyclable" },
-          { v: "3,000", l: "Monthly Reorder" }
-        ],
-        boxPrefill: "Custom Mailer Box"
+        img: "scene2", prefill: "Corrugated Mailer Box",
+        en: { pill: "UK & US Specialty Coffee Roaster", title: "Unbleached Kraft Mailer + Minimal Foil Bean Cartons", desc: "Paired raw kraft corrugated subscription mailers with charcoal and forest-green retail cartons finished in razor-thin metallic gold geometric lines.", stats: [{v:"6 Days",l:"Sample Approved"},{v:"100%",l:"FSC Recyclable"},{v:"3,000",l:"Monthly Reorders"}] },
+        zh: { pill: "英美精品咖啡烘焙品牌", title: "原生牛皮纸订阅飞机盒 + 极简烫金咖啡豆外盒", desc: "原色瓦楞快递盒搭配哑光炭黑与深绿烫金线条卡纸盒，平板发货省仓库面积，6 天完成打样并实现月均 3,000 套稳定返单。", stats: [{v:"6 天",l:"实物打样定稿"},{v:"100%",l:"FSC 可回收纸材"},{v:"3,000",l:"月度稳定返单"}] }
       },
       dtc: {
-        tag: "Case Study • Monthly DTC Lifestyle Subscription",
-        title: "Double-Sided Printed Mailer for High Social Shareability",
-        imgBase: "box1",
-        desc: "Engineered an ultra-clean exterior with high-contrast brand color printing inside the lid. Eliminated extra outer shipping cartons and reduced fulfillment packing time by 35%.",
-        stats: [
-          { v: "-35%", l: "Packing Time" },
-          { v: "500 pcs", l: "Test Run MOQ" },
-          { v: "DDP Air", l: "9-Day Delivery" }
-        ],
-        boxPrefill: "Custom Mailer Box"
+        img: "box1", prefill: "Corrugated Mailer Box",
+        en: { pill: "North American DTC Lifestyle Brand", title: "Double-Sided Printed Mailer Built for Unboxing", desc: "Kept the outer shipping surface understated while delivering a saturated deep-green interior reveal — cutting warehouse packing steps by 35%.", stats: [{v:"-35%",l:"Packing Time"},{v:"500 pcs",l:"Pilot Test MOQ"},{v:"DDP Air",l:"9-Day Delivery"}] },
+        zh: { pill: "北美 DTC 订阅制消费品牌", title: "内外双面专色印刷飞机盒，引爆社媒开箱晒单", desc: "外部保持耐脏极简牛皮质感，开盖瞬间展现饱满品牌专色，无需套外箱直接贴面单发出，海外仓打包效率提升 35%。", stats: [{v:"-35%",l:"仓库打包耗时"},{v:"500 个",l:"低风险试单量"},{v:"DDP 空运",l:"9 天极速到仓"}] }
       },
       luxury: {
-        tag: "Case Study • Boutique Fragrance & Accessories",
-        title: "Collapsible Magnetic Box with Custom Textured Linen Wrap",
-        imgBase: "box3",
-        desc: "Delivered boutique tactile luxury while folding completely flat during sea freight — cutting international shipping volume by 62% compared to traditional assembled rigid boxes.",
-        stats: [
-          { v: "-62%", l: "Freight Volume" },
-          { v: "1200g", l: "Board Rigidity" },
-          { v: "12 Days", l: "Production Time" }
-        ],
-        boxPrefill: "Rigid Magnetic Gift Box"
+        img: "box3", prefill: "Luxury Rigid Magnetic Box",
+        en: { pill: "Boutique Fragrance & Jewelry Studio", title: "Collapsible Linen Magnetic Box for Sea Freight Efficiency", desc: "Delivered boutique tactile weight while folding completely flat in master export cartons — reducing international shipping volume by 62%.", stats: [{v:"-62%",l:"Freight Volume"},{v:"1200g",l:"Board Rigidity"},{v:"12 Days",l:"Production Run"}] },
+        zh: { pill: "独立沙龙香氛与轻奢配饰品牌", title: "可折叠特种布纹磁吸礼盒，大幅压缩国际海运费", desc: "1200g 加厚灰板裱进口布纹纸，出厂完全压平装箱，国际运输体积直降 62%，客户收货 3 秒即可立体成型。", stats: [{v:"-62%",l:"海运体积压缩"},{v:"1200g",l:"加厚硬质灰板"},{v:"12 天",l:"大货稳定交付"}] }
       }
     };
 
-    function switchScenario(key, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      const s = scenariosData[key];
-      const container = document.getElementById('scenario-container');
-      container.style.animation = 'none';
-      container.offsetHeight; // trigger reflow
-      container.style.animation = 'fadeSlide 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
-      container.innerHTML = `
-        <div class="scenario-media">
-          <img src="${s.imgBase}.jpg" onerror="imgFallback(this,'${s.imgBase}')" alt="${s.title}" />
-        </div>
-        <div class="scenario-info">
-          <span class="scenario-tag">${s.tag}</span>
-          <h3>${s.title}</h3>
-          <p>${s.desc}</p>
-          <div class="case-stats">
-            ${s.stats.map(st => `<div class="case-stat-box"><strong>${st.v}</strong><span>${st.l}</span></div>`).join('')}
-          </div>
-          <button class="btn-dark" onclick="prefillScenario('${s.boxPrefill}', '${s.title}')">Build a Similar Solution →</button>
-        </div>
-      `;
-    }
-
-    function prefillScenario(boxType, title) {
-      document.getElementById('form-box-type').value = boxType;
-      document.getElementById('form-details').value = `Interested in a packaging setup similar to: "${title}".\nTarget dimensions & quantity: `;
-      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    // Interactive Factory Process Switcher
-    const processData = [
+    const protoData = [
       {
-        text: "Share your product dimensions or physical item specs. Our structural engineers draft precision CAD dielines (.AI / .PDF) and 3D folding previews within 24 hours so your designer can place artwork effortlessly.",
-        sla: "Turnaround: 24 Hours • Free"
+        en: { text: "Send your product dimensions or physical specs. Our structural engineers deliver precision CAD dielines (.AI / .PDF) and 3D folding visuals within 24 hours at zero cost.", sla: "24 Hours • Complimentary" },
+        zh: { text: "提供您的产品尺寸或包装构想，结构工程师将在 24 小时内免费出具高精度 CAD 刀版图（.AI / .PDF）与 3D 折叠结构参考。", sla: "24 小时出图 • 完全免费" }
       },
       {
-        text: "Before mass production begins, we produce a full physical sample with your exact paper weight, Pantone color calibration, foil stamping, and insert fit — shipped via DHL/FedEx directly to your studio.",
-        sla: "Physical Sample: 5–7 Days"
+        en: { text: "Before committing to volume production, we craft a calibrated 1:1 physical sample using your exact paper weight, Pantone match, foil dies, and custom insert — shipped via DHL/FedEx.", sla: "5–7 Days • Global Express" },
+        zh: { text: "大货前按您的指定克重、潘通专色、烫金版与环保内托制作 1:1 实物样盒，通过 DHL / FedEx 国际快递直寄客户审样。", sla: "5–7 天出样 • 全球直寄" }
       },
       {
-        text: "Your order enters our automated 6-color offset press, lamination, hot-foil, and precision die-cutting lines. We send live factory photo & video checkpoints at printing and assembly milestones.",
-        sla: "Mass Production: 10–14 Days"
+        en: { text: "Upon sample approval, your batch enters our 6-color offset press, lamination, hot-foil, and automated rigid-box lines with photo & video checkpoints at every milestone.", sla: "10–14 Days • Live Updates" },
+        zh: { text: "样盒确认后正式排产，多色胶印、覆膜、烫金及模切全自动流转，关键印色与组装节点均拍摄车间实景同步给您。", sla: "10–14 天量产 • 进度可视" }
       },
       {
-        text: "Every carton passes multi-point visual & structural QC before moisture-proof palletizing. Choose fast DDP Air Express for urgent launches or economical DDP Sea Freight straight to your warehouse.",
-        sla: "Global DDP: Customs Cleared"
+        en: { text: "Following 100% finishing QC and moisture-sealed export palletizing, choose urgent DDP Air Express or economical DDP Sea Freight delivered customs-cleared directly to your door.", sla: "DDP Air & Sea • Customs Cleared" },
+        zh: { text: "成品经全检与防潮加固打托出库，灵活支持新品上市 DDP 空运极速达，或大批量 DDP 海运双清包税直接送货上门。", sla: "全球 DDP • 含清关关税到门" }
       }
     ];
 
-    function switchProcess(idx, btn) {
-      document.querySelectorAll('.step-pill').forEach(b => b.classList.remove('active'));
+    function setLang(l) {
+      lang = l;
+      document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+      document.getElementById('lang-en').classList.toggle('active', l === 'en');
+      document.getElementById('lang-zh').classList.toggle('active', l === 'zh');
+      const d = dict[l];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (d[k]) el.textContent = d[k];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const k = el.getAttribute('data-i18n-html');
+        if (d[k]) el.innerHTML = d[k];
+      });
+      document.getElementById('in-name').placeholder = d.ph_name;
+      document.getElementById('in-email').placeholder = d.ph_email;
+      document.getElementById('in-country').placeholder = d.ph_country;
+      document.getElementById('form-details').placeholder = d.ph_det;
+      selectCraft(curCraft);
+      switchScenario(curScen);
+      switchProcess(curProto);
+      updateConfig();
+      if (document.getElementById('modal').classList.contains('open')) renderModal(curModal);
+    }
+
+    function selectCraft(k) {
+      curCraft = k;
+      document.querySelectorAll('.craft-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('craft-btn-' + k);
       if (btn) btn.classList.add('active');
-      const d = processData[idx];
-      document.getElementById('process-detail').innerHTML = `
-        <p>${d.text}</p>
-        <span class="process-sla">${d.sla}</span>
+      const c = craftData[k];
+      const t = c[lang];
+      const stage = document.getElementById('craft-stage');
+      stage.className = 'craft-stage ' + c.cls;
+      stage.innerHTML = `
+        <div>
+          <div class="craft-tag">${t.tag}</div>
+          <h3>${t.title}</h3>
+          <p>${t.desc}</p>
+        </div>
+        <div class="craft-meta-row">
+          <div><small>${t.m1k}</small><strong>${t.m1v}</strong></div>
+          <div><small>${t.m2k}</small><strong>${t.m2v}</strong></div>
+        </div>
       `;
     }
 
-    // Live Packaging Estimator Engine
-    let estState = { type: "Custom Mailer Box", base: 0.95 };
-    function selectEstType(btn) {
-      document.querySelectorAll('#est-type-chips .opt-chip').forEach(c => c.classList.remove('selected'));
+    function switchScenario(k) {
+      curScen = k;
+      document.querySelectorAll('.scen-tab').forEach(b => b.classList.remove('active'));
+      const tb = document.getElementById('tab-' + k);
+      if (tb) tb.classList.add('active');
+      const item = scenData[k];
+      const s = item[lang];
+      const box = document.getElementById('scenario-box');
+      box.style.animation = 'none';
+      box.offsetHeight;
+      box.style.animation = 'fadeUp 0.55s cubic-bezier(0.16,1,0.3,1)';
+      box.innerHTML = `
+        <div class="scenario-photo">
+          <img src="${item.img}.webp" onerror="imgFallback(this,'${item.img}')" alt="${s.title}" />
+        </div>
+        <div class="scenario-copy">
+          <div class="scenario-pill">${s.pill}</div>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+          <div class="scen-metrics">
+            ${s.stats.map(st => `<div><strong>${st.v}</strong><span>${st.l}</span></div>`).join('')}
+          </div>
+          <button type="button" class="btn-ink" onclick="prefillScen('${item.prefill}','${s.title.replace(/'/g,"\\'")}')">${dict[lang].scen_btn}</button>
+        </div>
+      `;
+    }
+
+    function prefillScen(typeVal, title) {
+      document.getElementById('form-box-type').value = typeVal;
+      document.getElementById('form-details').value = lang === 'zh'
+        ? `希望定制类似案例「${title}」的包装方案。\n目标尺寸 (长×宽×高) 与数量：`
+        : `Interested in a structural packaging solution similar to: "${title}".\nTarget dimensions (L × W × H) & quantity: `;
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function switchProcess(idx) {
+      curProto = idx;
+      document.querySelectorAll('.proto-btn').forEach(b => b.classList.remove('active'));
+      const btn = document.getElementById('proto-' + idx);
+      if (btn) btn.classList.add('active');
+      const d = protoData[idx][lang];
+      document.getElementById('protocol-body').innerHTML = `<p>${d.text}</p><span class="sla-tag">${d.sla}</span>`;
+    }
+
+    function openModal(k) {
+      curModal = k;
+      renderModal(k);
+      document.getElementById('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function renderModal(k) {
+      const p = productsData[k];
+      const t = p[lang];
+      curModalVal = p.val;
+      const img = document.getElementById('m-img');
+      img.dataset.step = 0;
+      img.src = p.img + '.webp';
+      img.onerror = () => imgFallback(img, p.img);
+      document.getElementById('m-tag').textContent = t.tag;
+      document.getElementById('m-title').textContent = t.title;
+      document.getElementById('m-desc').textContent = t.desc;
+      document.getElementById('m-specs').innerHTML = t.specs.map(s => `<div class="spec-cell"><small>${s.k}</small><strong>${s.v}</strong></div>`).join('');
+      document.getElementById('m-cta').textContent = dict[lang].modal_btn;
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function jumpFromModal() {
+      closeModal();
+      document.getElementById('form-box-type').value = curModalVal;
+      document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function pickType(btn) {
+      document.querySelectorAll('#cfg-types .cfg-chip').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      estState.type = btn.dataset.type;
-      estState.base = parseFloat(btn.dataset.base);
-      updateEstimate();
+      cfgTypeVal = btn.dataset.val;
+      updateConfig();
     }
-    function toggleFinish(btn) {
+    function toggleCfgFinish(btn) {
       btn.classList.toggle('selected');
-      updateEstimate();
+      updateConfig();
     }
-    function updateEstimate() {
-      const qty = parseInt(document.getElementById('qty-slider').value, 10);
-      document.getElementById('qty-display').textContent = qty.toLocaleString() + ' pcs';
-      document.getElementById('sum-qty').textContent = qty.toLocaleString() + ' pcs';
-      document.getElementById('sum-type').textContent = estState.type;
+    function updateConfig() {
+      const qty = parseInt(document.getElementById('qty-range').value, 10);
+      const selType = document.querySelector('#cfg-types .cfg-chip.selected');
+      const isZh = lang === 'zh';
 
-      // Volume discount multiplier
-      let mult = 1.0;
-      if (qty >= 5000) mult = 0.64;
-      else if (qty >= 2500) mult = 0.74;
-      else if (qty >= 1000) mult = 0.85;
+      document.getElementById('qty-text').textContent = qty.toLocaleString() + (isZh ? ' 个' : ' pcs');
+      document.getElementById('sr-type').textContent = selType ? selType.textContent : cfgTypeVal;
+      document.getElementById('sr-qty').textContent = qty.toLocaleString() + (isZh ? ' 个' : ' pcs');
 
-      let finishAdd = 0;
-      document.querySelectorAll('#est-finish-chips .opt-chip.selected').forEach(c => {
-        finishAdd += parseFloat(c.dataset.add);
-      });
-
-      const low = ((estState.base + finishAdd) * mult * 0.9).toFixed(2);
-      const high = ((estState.base + finishAdd) * mult * 1.15).toFixed(2);
-      document.getElementById('est-unit-price').textContent = `$${low} – $${high}`;
-      document.getElementById('sum-lead').textContent = qty >= 5000 ? "12–16 Business Days" : "9–12 Business Days";
+      if (qty >= 5000) {
+        document.getElementById('sum-headline').textContent = isZh ? '大宗阶梯直供档位 ✓' : 'Volume Tier Pricing Qualified ✓';
+        document.getElementById('sr-lead').textContent = isZh ? '12–15 个工作日' : '12–15 Business Days';
+        document.getElementById('sr-freight').textContent = isZh ? 'DDP 经济海运专线' : 'DDP Sea Freight (Best Value)';
+      } else if (qty >= 2000) {
+        document.getElementById('sum-headline').textContent = isZh ? '标准商业量产档位 ✓' : 'Standard Commercial Run ✓';
+        document.getElementById('sr-lead').textContent = isZh ? '10–12 个工作日' : '10–12 Business Days';
+        document.getElementById('sr-freight').textContent = isZh ? 'DDP 快船海运 / 空运' : 'DDP Fast Sea / Air';
+      } else {
+        document.getElementById('sum-headline').textContent = isZh ? '灵活低起订量试单 ✓' : 'Flexible Launch Run Qualified ✓';
+        document.getElementById('sr-lead').textContent = isZh ? '8–10 个工作日' : '8–10 Business Days';
+        document.getElementById('sr-freight').textContent = isZh ? 'DDP 国际空运直达' : 'DDP Air Express (Fastest)';
+      }
+      document.getElementById('sr-sample').textContent = isZh ? '5–7 个工作日' : '5–7 Business Days';
     }
-    function applyEstimateToForm() {
-      const qty = parseInt(document.getElementById('qty-slider').value, 10).toLocaleString();
-      const finishes = Array.from(document.querySelectorAll('#est-finish-chips .opt-chip.selected')).map(c => c.textContent).join(', ');
-      const range = document.getElementById('est-unit-price').textContent;
-      document.getElementById('form-box-type').value = estState.type;
-      document.getElementById('form-details').value =
-        `[Configured via Instant Estimator]\n` +
-        `• Box Style: ${estState.type}\n` +
-        `• Quantity: ${qty} pcs\n` +
-        `• Selected Finishes: ${finishes || 'Standard CMYK'}\n` +
-        `• Reference Estimate: ${range}/pc\n` +
-        `• My Target Dimensions (L × W × H): `;
+
+    function sendConfigToForm() {
+      const qty = parseInt(document.getElementById('qty-range').value, 10).toLocaleString();
+      const finishes = Array.from(document.querySelectorAll('#cfg-finishes .cfg-chip.selected')).map(c => c.textContent).join(', ');
+      const freight = document.getElementById('sr-freight').textContent;
+      document.getElementById('form-box-type').value = cfgTypeVal;
+      document.getElementById('form-details').value = lang === 'zh'
+        ? `[定制配置器已锁定需求]\n• 盒型结构：${document.getElementById('sr-type').textContent}\n• 预计数量：${qty} 个\n• 已选工艺：${finishes || '常规四色印刷'}\n• 推荐物流：${freight}\n• 目标尺寸 (长×宽×高)：`
+        : `[Bespoke Packaging Brief]\n• Box Architecture: ${cfgTypeVal}\n• Target Volume: ${qty} pcs\n• Selected Finishes: ${finishes || 'Standard CMYK'}\n• Recommended Freight: ${freight}\n• Target Dimensions (L × W × H): `;
       document.getElementById('quote').scrollIntoView({ behavior: 'smooth' });
       document.getElementById('form-details').focus();
     }
 
-    // Initialize defaults
-    switchScenario('skincare', document.querySelector('.tab-btn.active'));
-    switchProcess(0, document.querySelector('.step-pill.active'));
-    updateEstimate();
+    selectCraft('foil');
+    switchScenario('skincare');
+    switchProcess(0);
+    updateConfig();
   </script>
 </body>
 </html>
