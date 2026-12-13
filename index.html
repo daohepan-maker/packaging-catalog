@@ -1281,10 +1281,7 @@
     </div>
 
     <div class="quote-card reveal">
-      <form id="inquiry-form" action="https://formsubmit.co/ajax/pandaohe10@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New Bespoke Packaging Brief — Atelier Apex" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_template" value="table" />
+      <form id="inquiry-form" action="https://script.google.com/macros/s/AKfycbxoNAZQsErlK7YSdQBQGh2UTN6W5yI-Y0Sjh3wtRooUm3suvYp7zDns7Sc-vhTwdbUTmw/exec" method="POST">
         <div class="form-2col">
           <div class="field">
             <label data-i18n="fl_name">Name &amp; Brand *</label>
@@ -1298,7 +1295,7 @@
         <div class="form-2col">
           <div class="field">
             <label data-i18n="fl_type">Box Architecture</label>
-            <select name="box_type" id="form-box-type">
+            <select name="boxType" id="form-box-type">
               <option value="Corrugated Mailer Box" data-i18n="op_1">Corrugated Mailer Box</option>
               <option value="Folding Carton" data-i18n="op_2">Editorial Folding Carton</option>
               <option value="Luxury Rigid Magnetic Box" data-i18n="op_3">Luxury Rigid / Magnetic Box</option>
@@ -1581,25 +1578,27 @@
       const timeoutId = window.setTimeout(() => inquiryController.abort(), 10000);
 
       try {
-        const payload = Object.fromEntries(new FormData(inquiryForm).entries());
-        payload._captcha = 'false';
-        payload._template = 'table';
-        payload._replyto = payload.email;
+        const formData = new FormData(inquiryForm);
+        const payload = {
+          name: formData.get('name') || '',
+          email: formData.get('email') || '',
+          boxType: formData.get('boxType') || '',
+          country: formData.get('country') || '',
+          details: formData.get('details') || ''
+        };
 
         const response = await fetch(inquiryForm.action, {
           method: 'POST',
           headers: {
-            'Accept': 'application/json',
-            'Content-Type': 'application/json'
+            'Content-Type': 'text/plain;charset=utf-8'
           },
           body: JSON.stringify(payload),
-          signal: inquiryController.signal,
-          cache: 'no-store'
+          signal: inquiryController.signal
         });
 
         let result = {};
         try { result = await response.json(); } catch (parseError) {}
-        const accepted = result.success === true || result.success === 'true';
+        const accepted = result.status === 'success';
         if (!response.ok || !accepted) throw new Error(result.message || `HTTP ${response.status}`);
 
         inquiryStatusState = 'success';
