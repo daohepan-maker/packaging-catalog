@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>ATELIER APEX — Architectural Paper Packaging & Direct Manufacturing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1303,7 +1304,18 @@
     .cfg-rows li span { font-size:0.75rem; }
     .cfg-rows li strong { color:var(--ink); font-size:0.75rem; }
     .btn-gold-full { font-size:0.68rem; }
+    :root { --gold-ink:#765B32; }
+    .eyebrow,.section-kicker,.arch-index,.scenario-pill,.cfg-sum-kicker { color:var(--gold-ink); }
+    .cfg-rows [data-i18n="sr_free"] { color:var(--gold-ink) !important; }
+    .field label,.cfg-label { font-size:0.68rem; }
+    .cfg-chip,.dossier-ref,.scenario-pill { font-size:0.66rem; }
+    .scen-tab,.proto-btn strong,.scen-metrics span { font-size:0.68rem; }
+    .proto-btn span { font-size:0.7rem; }
+    .bento-label { font-size:0.64rem; }
+    .btn-submit,.btn-ink,.btn-gold-full { font-size:0.72rem; }
+    .field input::placeholder,.field textarea::placeholder { color:rgba(82,91,85,0.72); }
   </style>
+  <noscript><style>.reveal { opacity:1; transform:none; }</style></noscript>
 </head>
 <body>
 
@@ -1688,10 +1700,10 @@
   </footer>
 
   <!-- Modal -->
-  <div class="modal-bg" id="modal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-bg" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" onclick="if(event.target===this) closeModal()">
     <div class="modal-panel">
       <button class="modal-x" onclick="closeModal()" aria-label="Close">×</button>
-      <img id="m-img" class="modal-img" src="" alt="Box Architecture" />
+      <img id="m-img" class="modal-img" alt="Box Architecture" />
       <div class="modal-body">
         <span class="scenario-pill" id="m-tag"></span>
         <h3 id="m-title"></h3>
@@ -2171,6 +2183,9 @@
       }
     }, { passive: true });
     syncNav();
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && document.getElementById('modal').classList.contains('open')) closeModal();
+    });
   </script>
 </body>
 </html>
