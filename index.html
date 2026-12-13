@@ -6,7 +6,7 @@
   <title>ATELIER APEX — Architectural Paper Packaging & Direct Manufacturing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;500;600&amp;display=swap" rel="stylesheet" />
   <style>
     :root {
       --stone: #F6F4EF;
@@ -958,9 +958,354 @@
       font-size: 0.84rem;
     }
     .footer-brand { font-family: var(--serif); font-size: 1.25rem; color: #fff; letter-spacing: 0.12em; text-transform: uppercase; }
+    /* Editorial rebuild: paper, architecture and production archives */
+    :root { --stone:#F2EFE9; --paper:#F2EFE9; --stone-deep:#E4DED3; --ink:#111E17; --ink-muted:#525B55; --obsidian:#111E17; --obsidian-card:#18271F; --forest:#111E17; --forest-light:#263A30; --gold:#B08D57; --hairline:rgba(17,30,23,0.14); --hairline-dark:rgba(242,239,233,0.18); --serif:"Cormorant Garamond","Noto Serif SC",Georgia,serif; --sans:"Inter","Noto Serif SC",sans-serif; --mono:"JetBrains Mono",monospace; --ease:cubic-bezier(0.22,1,0.36,1); }
+    html { scroll-padding-top:88px; }
+    body { background:var(--stone); color:var(--ink); }
+    body,button,input,select,textarea { letter-spacing:0; }
+    ::selection { background:var(--gold); color:var(--ink); }
+    .paper-grain { position:fixed; inset:0; width:100%; height:100%; opacity:0.035; pointer-events:none; z-index:5000; mix-blend-mode:multiply; }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity 0.75s var(--ease),transform 0.75s var(--ease); }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    nav { height:84px; padding:0 5.5%; background:rgba(242,239,233,0.88); border-bottom:1px solid var(--hairline); transition:height 0.35s var(--ease),background 0.35s var(--ease); }
+    body.nav-condensed nav { height:62px; background:rgba(242,239,233,0.96); }
+    .brand { color:var(--ink); font-size:1.28rem; letter-spacing:0; }
+    .brand span { color:var(--gold); }
+    .nav-links { gap:28px; }
+    .nav-links a { color:var(--ink-muted); font-size:0.7rem; letter-spacing:0; }
+    .nav-links a:hover { color:var(--ink); }
+    .nav-actions { gap:20px; }
+    .lang-toggle { border:0; border-radius:0; padding:0; background:transparent; gap:0; }
+    .lang-btn { position:relative; border-radius:0; padding:7px 9px; color:var(--ink-muted); font-family:var(--mono); font-size:0.66rem; }
+    .lang-btn + .lang-btn::before { content:"|"; position:absolute; left:-3px; color:var(--hairline); }
+    .lang-btn.active { background:transparent; color:var(--ink); box-shadow:inset 0 -1px var(--gold); }
+    .nav-cta { border:1px solid var(--ink); border-radius:0; background:transparent; color:var(--ink); padding:9px 18px; font-family:var(--mono); font-size:0.66rem; letter-spacing:0; }
+    .nav-cta:hover { background:var(--ink); color:var(--paper); transform:none; }
+    .hero { background:var(--stone); color:var(--ink); padding:84px 0 0; }
+    .hero-inner { max-width:none; margin:0; display:grid; grid-template-columns:minmax(0,0.94fr) minmax(0,1.06fr); height:calc(100svh - 142px); min-height:650px; max-height:830px; border-bottom:1px solid var(--hairline); }
+    .hero-top { display:flex; flex-direction:column; justify-content:space-between; align-items:stretch; gap:48px; margin:0; padding:64px 5vw 34px 5.5vw; min-width:0; }
+    .eyebrow { color:var(--gold); font-family:var(--mono); font-size:0.65rem; letter-spacing:0; margin-bottom:32px; }
+    .eyebrow::before { width:42px; }
+    .hero h1 { max-width:680px; font-size:92px; font-weight:400; line-height:0.92; letter-spacing:0; color:var(--ink); }
+    .hero h1 em { color:var(--forest-light); font-weight:400; }
+    .hero-right { max-width:540px; }
+    .hero-right p { color:var(--ink-muted); font-size:0.94rem; line-height:1.85; font-weight:300; }
+    .hero-cta-row { margin-top:30px; gap:24px; }
+    .btn-light,.btn-outline-light { border-radius:0; padding:13px 0; font-family:var(--mono); font-size:0.66rem; letter-spacing:0; }
+    .btn-light { background:var(--ink); color:var(--paper); padding:14px 22px; }
+    .btn-light:hover { background:var(--forest-light); transform:none; }
+    .btn-outline-light { color:var(--ink); border:0; border-bottom:1px solid var(--ink); }
+    .btn-outline-light:hover { color:var(--gold); border-color:var(--gold); background:transparent; }
+    .hero-register { display:grid; grid-template-columns:1.4fr 1fr; margin-top:44px; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); font-family:var(--mono); font-size:0.56rem; line-height:1.6; color:var(--ink-muted); }
+    .hero-register span { padding:12px 12px 12px 0; }
+    .hero-register span:nth-child(2) { border-left:1px solid var(--hairline); padding-left:12px; }
+    .hero-register span:last-child { grid-column:1 / -1; border-top:1px solid var(--hairline); }
+    .hero-cinema { position:relative; overflow:hidden; margin:0; border-left:1px solid var(--hairline); aspect-ratio:auto; min-height:0; background:var(--stone-deep); }
+    .hero-cinema > img { width:100%; height:100%; object-fit:cover; display:block; animation:hero-breathe 18s ease-in-out infinite alternate; }
+    @keyframes hero-breathe { from { transform:scale(1); } to { transform:scale(1.035); } }
+    .fig-label { position:absolute; right:0; bottom:68px; padding:11px 16px; background:var(--paper); color:var(--ink); border-top:1px solid var(--hairline); border-left:1px solid var(--hairline); font-family:var(--mono); font-size:0.59rem; }
+    .cinema-bar { position:absolute; left:0; right:0; bottom:0; padding:16px 20px; display:flex; justify-content:space-between; gap:24px; background:rgba(242,239,233,0.92); color:var(--ink-muted); border-top:1px solid var(--hairline); font-family:var(--mono); font-size:0.56rem; letter-spacing:0; text-transform:uppercase; }
+    .ribbon { background:#E8E3DA; padding:0 5.5%; border-bottom:1px solid var(--hairline); }
+    .ribbon-grid { max-width:none; }
+    .ribbon-item { padding:24px 26px; border-left:1px solid var(--hairline); }
+    .ribbon-item:first-child { border-left:0; padding-left:0; }
+    .ribbon-item strong { color:var(--ink); font-family:var(--mono); font-size:0.75rem; font-weight:500; letter-spacing:0; }
+    .ribbon-item span { color:var(--ink-muted); font-size:0.65rem; letter-spacing:0; }
+    .section { max-width:1600px; padding:128px 5.5%; }
+    .section-head { grid-template-columns:1.35fr 0.65fr; gap:64px; align-items:end; margin-bottom:72px; }
+    .section-kicker { color:var(--gold); font-family:var(--mono); font-size:0.66rem; letter-spacing:0; margin-bottom:24px; }
+    .section-head h2 { font-size:56px; line-height:1.02; font-weight:400; letter-spacing:0; }
+    .section-head p { color:var(--ink-muted); font-size:0.87rem; line-height:1.85; }
+    html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-CN"] .cfg-sum-title { font-family:"Noto Serif SC",serif; }
+    .arch-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:64px 28px; align-items:start; }
+    .arch-card { background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible; }
+    .arch-card:nth-child(1) { grid-column:1 / span 7; }
+    .arch-card:nth-child(2) { grid-column:9 / span 4; margin-top:132px; }
+    .arch-card:nth-child(3) { grid-column:3 / span 8; }
+    .arch-card:nth-child(1) .arch-img { aspect-ratio:1.34 / 1; }
+    .arch-card:nth-child(2) .arch-img { aspect-ratio:0.88 / 1; }
+    .arch-card:nth-child(3) .arch-img { aspect-ratio:1.7 / 1; }
+    .arch-img { position:relative; overflow:hidden; border:1px solid var(--hairline); background:var(--stone-deep); }
+    .arch-img img { width:100%; height:100%; object-fit:cover; transition:transform 1s var(--ease); }
+    .arch-card:hover .arch-img img { transform:scale(1.04); }
+    .arch-index { top:0; left:0; padding:10px 13px; background:var(--paper); color:var(--gold); border-right:1px solid var(--hairline); border-bottom:1px solid var(--hairline); font-family:var(--mono); font-size:0.64rem; }
+    .arch-body { padding:22px 0 0; }
+    .arch-body h3 { font-size:36px; font-weight:400; line-height:1.08; letter-spacing:0; }
+    .arch-body p { margin-top:14px; color:var(--ink-muted); font-size:0.83rem; line-height:1.8; }
+    .arch-foot { margin-top:24px; padding-top:12px; border-top:1px solid var(--hairline); font-family:var(--mono); font-size:0.62rem; letter-spacing:0; }
+    .craft-shell { display:grid; grid-template-columns:0.78fr 1.22fr; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); border-radius:0; background:transparent; box-shadow:none; overflow:visible; }
+    .craft-list { border-right:1px solid var(--hairline); }
+    .craft-btn { border:0; border-left:2px solid transparent; border-bottom:1px solid var(--hairline); border-radius:0; background:transparent; padding:26px 28px; text-align:left; }
+    .craft-btn:last-child { border-bottom:0; }
+    .craft-btn.active { background:rgba(176,141,87,0.07); border-left-color:var(--gold); }
+    .craft-btn strong { font-family:var(--serif); font-size:1.45rem; font-weight:500; letter-spacing:0; }
+    .craft-btn > span { color:var(--ink-muted); font-size:0.72rem; line-height:1.65; }
+    .craft-dot { width:12px; height:12px; border:1px solid var(--hairline); }
+    .craft-stage { position:relative; min-height:610px; padding:56px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; border-radius:0; isolation:isolate; transition:background 0.5s var(--ease),color 0.5s var(--ease); }
+    .craft-stage > div { position:relative; z-index:2; }
+    .craft-tag { font-family:var(--mono); font-size:0.62rem; letter-spacing:0; }
+    .craft-stage h3 { max-width:600px; margin-top:24px; font-size:58px; line-height:0.98; font-weight:400; letter-spacing:0; }
+    .craft-stage p { max-width:550px; margin-top:26px; font-size:0.85rem; line-height:1.8; }
+    .craft-meta-row { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid currentColor; padding-top:22px; gap:24px; }
+    .craft-meta-row small { font-family:var(--mono); font-size:0.58rem; letter-spacing:0; opacity:0.68; }
+    .craft-meta-row strong { font-family:var(--mono); font-size:0.68rem; font-weight:400; letter-spacing:0; }
+    .craft-stage::after { position:absolute; z-index:1; right:42px; top:40%; font-family:var(--serif); font-size:230px; line-height:1; pointer-events:none; }
+    .craft-stage::before { content:""; position:absolute; z-index:3; top:-40%; bottom:-40%; left:-35%; width:24%; pointer-events:none; transform:translateX(-220%) rotate(18deg); transition:transform 1.1s var(--ease); }
+    .craft-stage:hover::before { transform:translateX(720%) rotate(18deg); }
+    .craft-swatch-foil { background:#111E17; color:var(--paper); }
+    .craft-swatch-foil::after { content:"Aa"; color:var(--gold); opacity:0.32; font-style:italic; }
+    .craft-swatch-foil::before { background:linear-gradient(90deg,transparent,rgba(233,207,155,0.42),transparent); }
+    .craft-swatch-emboss { background:#E8E1D6; color:var(--ink); }
+    .craft-swatch-emboss::after { content:"Aa"; color:#E8E1D6; text-shadow:-2px -2px 2px rgba(255,255,255,0.85),3px 3px 4px rgba(17,30,23,0.22); transition:text-shadow 0.5s var(--ease),transform 0.5s var(--ease); }
+    .craft-swatch-emboss:hover::after { text-shadow:-3px -3px 3px rgba(255,255,255,0.95),4px 4px 5px rgba(17,30,23,0.26); transform:translateY(-2px); }
+    .craft-swatch-emboss::before { background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent); }
+    .craft-swatch-matte { background:#101B16; color:var(--paper); }
+    .craft-swatch-matte::after { content:"UV"; font-family:var(--mono); font-size:180px; color:transparent; background:linear-gradient(115deg,#101B16 25%,#718078 42%,#F2EFE9 48%,#263A30 56%,#101B16 72%); background-clip:text; -webkit-background-clip:text; opacity:0.62; }
+    .craft-swatch-matte::before { width:40%; background:linear-gradient(90deg,transparent,rgba(242,239,233,0.15),transparent); }
+    .craft-swatch-kraft { background-color:#C8B394; background-image:repeating-linear-gradient(8deg,transparent 0,transparent 7px,rgba(17,30,23,0.025) 8px),repeating-linear-gradient(96deg,transparent 0,transparent 13px,rgba(242,239,233,0.08) 14px); color:var(--ink); }
+    .craft-swatch-kraft::after { content:"FSC"; font-family:var(--mono); font-size:130px; color:var(--ink); opacity:0.09; }
+    .craft-swatch-kraft::before { background:linear-gradient(90deg,transparent,rgba(242,239,233,0.22),transparent); }
+    .scenario-tabs { border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); gap:0; }
+    .scen-tab { flex:1; border:0; border-right:1px solid var(--hairline); border-radius:0; background:transparent; color:var(--ink-muted); padding:18px 20px; font-family:var(--mono); font-size:0.62rem; letter-spacing:0; }
+    .scen-tab:last-child { border-right:0; }
+    .scen-tab.active { background:transparent; color:var(--ink); box-shadow:inset 0 -2px var(--gold); }
+    .scenario-box { display:grid; grid-template-columns:1.25fr 0.75fr; margin-top:40px; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); background:transparent; border-radius:0; box-shadow:none; overflow:visible; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    .scenario-photo { min-height:610px; overflow:hidden; border-right:1px solid var(--hairline); }
+    .scenario-photo img { width:100%; height:100%; object-fit:cover; transition:transform 1s var(--ease); }
+    .scenario-photo:hover img { transform:scale(1.04); }
+    .scenario-copy { padding:52px 0 52px 48px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+    .scenario-pill { background:transparent; color:var(--gold); border-radius:0; padding:0; font-family:var(--mono); font-size:0.6rem; letter-spacing:0; text-transform:uppercase; }
+    .scenario-copy h3 { margin-top:24px; font-size:48px; line-height:1.03; font-weight:400; letter-spacing:0; }
+    .scenario-copy > p { margin-top:24px; color:var(--ink-muted); font-size:0.85rem; line-height:1.85; }
+    .scen-metrics { width:100%; grid-template-columns:repeat(3,1fr); gap:0; margin:36px 0; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
+    .scen-metrics > div { padding:20px 14px; border-right:1px solid var(--hairline); }
+    .scen-metrics > div:first-child { padding-left:0; }
+    .scen-metrics > div:last-child { border-right:0; }
+    .scen-metrics strong { font-family:var(--mono); font-size:0.84rem; font-weight:500; letter-spacing:0; }
+    .scen-metrics span { color:var(--ink-muted); font-size:0.6rem; letter-spacing:0; }
+    .btn-ink { border-radius:0; background:var(--ink); color:var(--paper); padding:14px 20px; font-family:var(--mono); font-size:0.62rem; letter-spacing:0; }
+    .btn-ink:hover { background:var(--forest-light); transform:none; }
+    .factory-dark { background:var(--ink); color:var(--paper); padding:128px 5.5%; }
+    .factory-wrap { max-width:1440px; }
+    .factory-dark .section-head p { color:rgba(242,239,233,0.62); }
+    .bento-2 { display:grid; grid-template-columns:1.25fr 0.75fr; gap:36px; align-items:start; }
+    .bento-tile { background:transparent; border:0; border-radius:0; box-shadow:none; overflow:visible; }
+    .bento-tile:nth-child(2) { margin-top:90px; }
+    .bento-pic { position:relative; aspect-ratio:1.45 / 1; overflow:hidden; border:1px solid var(--hairline-dark); }
+    .bento-tile:nth-child(2) .bento-pic { aspect-ratio:0.95 / 1; }
+    .bento-pic img { width:100%; height:100%; object-fit:cover; transition:transform 1s var(--ease); }
+    .bento-tile:hover .bento-pic img { transform:scale(1.04); }
+    .bento-label { left:0; bottom:0; max-width:calc(100% - 24px); background:var(--paper); color:var(--ink); border-radius:0; padding:11px 14px; font-family:var(--mono); font-size:0.56rem; letter-spacing:0; }
+    .bento-text { padding:24px 0; border-top:1px solid var(--hairline-dark); }
+    .bento-text h3 { color:var(--paper); font-size:34px; font-weight:400; letter-spacing:0; }
+    .bento-text p { margin-top:14px; color:rgba(242,239,233,0.58); font-size:0.8rem; line-height:1.8; }
+    .protocol-box { margin-top:100px; background:transparent; border:1px solid var(--hairline-dark); border-radius:0; }
+    .protocol-tabs { display:grid; grid-template-columns:repeat(4,1fr); }
+    .proto-btn { background:transparent; color:rgba(242,239,233,0.5); border:0; border-right:1px solid var(--hairline-dark); border-radius:0; padding:24px; text-align:left; }
+    .proto-btn:last-child { border-right:0; }
+    .proto-btn.active { background:rgba(242,239,233,0.04); color:var(--paper); box-shadow:inset 0 2px var(--gold); }
+    .proto-btn strong { font-family:var(--mono); font-size:0.65rem; font-weight:400; letter-spacing:0; }
+    .proto-btn span { font-size:0.64rem; letter-spacing:0; }
+    .protocol-body { padding:40px; display:flex; align-items:center; justify-content:space-between; gap:40px; border-top:1px solid var(--hairline-dark); }
+    .protocol-body p { max-width:780px; color:rgba(242,239,233,0.72); font-size:0.86rem; line-height:1.85; }
+    .sla-tag { border:1px solid var(--hairline-dark); border-radius:0; padding:10px 12px; color:var(--gold); font-family:var(--mono); font-size:0.58rem; white-space:nowrap; }
+    .commission-shell { display:grid; grid-template-columns:1.08fr 0.92fr; border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
+    .commission-panel { min-width:0; padding:112px 5%; }
+    .commission-spec { padding-left:5.5vw; }
+    .commission-inquiry { border-left:1px solid var(--hairline); padding-right:5.5vw; }
+    .commission-panel .section-head { display:block; margin-bottom:52px; }
+    .commission-panel .section-head h2 { font-size:48px; }
+    .commission-panel .section-head p { margin-top:24px; max-width:580px; }
+    .config-card { display:block; background:transparent; border:0; border-radius:0; box-shadow:none; padding:0; }
+    .cfg-group { margin-bottom:42px; }
+    .cfg-label { font-family:var(--mono); font-size:0.64rem; letter-spacing:0; color:var(--ink); }
+    .cfg-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+    .cfg-chip { border:1px solid var(--hairline); border-radius:0; background:transparent; color:var(--ink-muted); padding:11px 13px; font-family:var(--mono); font-size:0.59rem; letter-spacing:0; }
+    .cfg-chip.selected { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+    #qty-range { height:22px; margin-top:20px; background:transparent; }
+    #qty-range::-webkit-slider-runnable-track { height:1px; background:var(--hairline); }
+    #qty-range::-webkit-slider-thumb { width:14px; height:14px; margin-top:-6px; border-radius:0; background:var(--gold); border:0; }
+    #qty-range::-moz-range-track { height:1px; background:var(--hairline); }
+    #qty-range::-moz-range-thumb { width:14px; height:14px; border-radius:0; background:var(--gold); border:0; }
+    .cfg-summary { margin-top:64px; padding:30px; border:1px solid var(--hairline); border-radius:0; background:#E8E3DA; box-shadow:none; }
+    .dossier-ref { display:flex; justify-content:space-between; gap:16px; padding-bottom:16px; margin-bottom:26px; border-bottom:1px dashed rgba(17,30,23,0.25); font-family:var(--mono); font-size:0.57rem; color:var(--ink-muted); }
+    .dossier-ref strong { color:var(--ink); font-weight:500; }
+    .cfg-sum-kicker { color:var(--gold); font-family:var(--mono); font-size:0.6rem; letter-spacing:0; }
+    .cfg-sum-title { margin-top:12px; font-family:var(--serif); font-size:31px; line-height:1.08; font-weight:500; letter-spacing:0; }
+    .cfg-sum-note { color:var(--ink-muted); font-size:0.73rem; line-height:1.75; }
+    .cfg-rows { margin:26px 0; }
+    .cfg-rows li { padding:12px 0; border-bottom:1px dotted rgba(17,30,23,0.22); gap:24px; }
+    .cfg-rows li span { color:var(--ink-muted); font-family:var(--mono); font-size:0.57rem; letter-spacing:0; }
+    .cfg-rows li strong { max-width:62%; text-align:right; font-family:var(--mono); font-size:0.61rem; font-weight:500; letter-spacing:0; overflow-wrap:anywhere; }
+    .btn-gold-full { border-radius:0; background:var(--ink); color:var(--paper); padding:15px 20px; font-family:var(--mono); font-size:0.61rem; letter-spacing:0; }
+    .btn-gold-full:hover { background:var(--forest-light); transform:none; }
+    .quote-card { max-width:none; margin:0; padding:0; background:transparent; border:0; border-radius:0; box-shadow:none; }
+    .form-2col { gap:28px; }
+    .field { margin-bottom:34px; }
+    .field label { margin-bottom:10px; color:var(--ink-muted); font-family:var(--mono); font-size:0.58rem; font-weight:400; letter-spacing:0; }
+    .field input,.field select,.field textarea { width:100%; padding:12px 0; border:0; border-bottom:1px solid rgba(17,30,23,0.3); border-radius:0; background:transparent; color:var(--ink); font-family:var(--sans); font-size:0.86rem; box-shadow:none; transition:border-color 0.3s var(--ease); }
+    .field textarea { resize:vertical; min-height:132px; }
+    .field select { appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%); background-position:calc(100% - 10px) 50%,calc(100% - 5px) 50%; background-size:5px 5px,5px 5px; background-repeat:no-repeat; }
+    .field select option { background:var(--paper); color:var(--ink); }
+    .field input::placeholder,.field textarea::placeholder { color:rgba(82,91,85,0.5); }
+    .field input:focus,.field select:focus,.field textarea:focus { outline:none; border-bottom-color:var(--gold); background:transparent; box-shadow:none; }
+    .btn-submit { border-radius:0; background:var(--ink); color:var(--paper); padding:17px; font-family:var(--mono); font-size:0.65rem; letter-spacing:0; }
+    .btn-submit:hover { background:var(--forest-light); transform:none; }
+    .btn-submit:disabled { background:var(--ink-muted); transform:none; }
+    .form-status { border-radius:0; background:transparent; font-size:0.76rem; }
+    footer { background:var(--stone); color:var(--ink-muted); padding:44px 5.5%; border-top:1px solid var(--hairline); }
+    .footer-inner { max-width:none; font-family:var(--mono); font-size:0.58rem; letter-spacing:0; }
+    .footer-brand { color:var(--ink); font-size:1.2rem; letter-spacing:0; }
+    .modal-panel { border-radius:0; border:1px solid var(--hairline); box-shadow:none; background:var(--paper); }
+    .modal-x { border-radius:0; background:var(--paper); color:var(--ink); border:1px solid var(--hairline); }
+    .modal-body { padding:40px; }
+    .modal-body h3 { font-size:42px; letter-spacing:0; }
+    .spec-4 { gap:0; border-top:1px solid var(--hairline); border-left:1px solid var(--hairline); }
+    .spec-cell { background:transparent; border-radius:0; border-right:1px solid var(--hairline); border-bottom:1px solid var(--hairline); }
+    .spec-cell small { font-family:var(--mono); letter-spacing:0; }
+    .spec-cell strong { font-family:var(--mono); font-size:0.68rem; letter-spacing:0; }
+    @media (max-width:1200px) {
+      .nav-links { display:none; }
+      .hero h1 { font-size:72px; }
+      .section,.factory-dark { padding-top:100px; padding-bottom:100px; }
+      .section-head h2 { font-size:48px; }
+      .craft-stage h3 { font-size:48px; }
+      .scenario-copy h3 { font-size:40px; }
+      .commission-panel .section-head h2 { font-size:42px; }
+    }
+    @media (max-width:900px) {
+      html { scroll-padding-top:74px; }
+      nav { height:72px; padding:0 24px; }
+      body.nav-condensed nav { height:60px; }
+      .hero { padding-top:72px; }
+      .hero-inner { grid-template-columns:1fr; height:auto; min-height:0; max-height:none; }
+      .hero-top { padding:64px 6% 40px; }
+      .hero h1 { max-width:760px; font-size:68px; }
+      .hero-right { max-width:650px; }
+      .hero-cinema { height:58svh; min-height:480px; border-left:0; border-top:1px solid var(--hairline); }
+      .ribbon { padding:0 6%; }
+      .ribbon-grid { grid-template-columns:1fr 1fr; }
+      .ribbon-item:nth-child(3) { border-left:0; }
+      .ribbon-item { border-bottom:1px solid var(--hairline); }
+      .section { padding:92px 6%; }
+      .section-head { grid-template-columns:1fr; gap:24px; margin-bottom:52px; }
+      .section-head p { max-width:620px; }
+      .arch-card:nth-child(n) { grid-column:1 / -1; margin-top:0; }
+      .arch-card:nth-child(n) .arch-img { aspect-ratio:1.5 / 1; }
+      .craft-shell { grid-template-columns:1fr; }
+      .craft-list { border-right:0; border-bottom:1px solid var(--hairline); }
+      .craft-stage { min-height:560px; }
+      .scenario-box { grid-template-columns:1fr; }
+      .scenario-photo { min-height:480px; border-right:0; border-bottom:1px solid var(--hairline); }
+      .scenario-copy { padding:42px 0; }
+      .factory-dark { padding:92px 6%; }
+      .bento-2 { grid-template-columns:1fr; }
+      .bento-tile:nth-child(2) { margin-top:24px; }
+      .bento-tile:nth-child(n) .bento-pic { aspect-ratio:1.5 / 1; }
+      .protocol-tabs { grid-template-columns:1fr 1fr; }
+      .proto-btn:nth-child(2) { border-right:0; }
+      .proto-btn:nth-child(-n+2) { border-bottom:1px solid var(--hairline-dark); }
+      .commission-shell { grid-template-columns:1fr; }
+      .commission-panel { padding:88px 6%; }
+      .commission-inquiry { border-left:0; border-top:1px solid var(--hairline); }
+    }
+    @media (max-width:640px) {
+      nav { padding:0 18px; }
+      .brand { font-size:1.08rem; }
+      .nav-actions { gap:8px; }
+      .nav-cta { display:none; }
+      .hero-top { padding:48px 22px 30px; gap:38px; }
+      .eyebrow { font-size:0.56rem; margin-bottom:24px; }
+      .hero h1 { font-size:52px; line-height:0.96; }
+      .hero-right p { font-size:0.85rem; }
+      .hero-cta-row { align-items:flex-start; flex-direction:column; gap:10px; }
+      .hero-register { font-size:0.5rem; margin-top:32px; }
+      .hero-cinema { height:48svh; min-height:350px; }
+      .fig-label { bottom:48px; font-size:0.52rem; }
+      .cinema-bar { padding:13px; font-size:0.49rem; }
+      .cinema-bar span:last-child { display:none; }
+      .ribbon { padding:0 22px; }
+      .ribbon-item { padding:18px 12px; }
+      .ribbon-item strong { font-size:0.65rem; }
+      .ribbon-item span { font-size:0.56rem; }
+      .section,.factory-dark { padding:78px 22px; }
+      .section-head h2 { font-size:42px; }
+      .arch-grid { gap:52px; }
+      .arch-card:nth-child(n) .arch-img { aspect-ratio:1.12 / 1; }
+      .arch-body h3 { font-size:32px; }
+      .craft-btn { padding:22px 18px; }
+      .craft-btn strong { font-size:1.25rem; }
+      .craft-stage { min-height:500px; padding:30px 24px; }
+      .craft-stage h3 { font-size:42px; }
+      .craft-stage::after { right:18px; font-size:150px; }
+      .craft-swatch-matte::after { font-size:120px; }
+      .craft-swatch-kraft::after { font-size:92px; }
+      .craft-meta-row { grid-template-columns:1fr; }
+      .scenario-tabs { display:grid; grid-template-columns:1fr 1fr; }
+      .scen-tab { padding:15px 10px; border-bottom:1px solid var(--hairline); }
+      .scen-tab:nth-child(2) { border-right:0; }
+      .scenario-photo { min-height:330px; }
+      .scenario-copy h3 { font-size:38px; }
+      .scen-metrics { grid-template-columns:1fr; }
+      .scen-metrics > div { border-right:0; border-bottom:1px solid var(--hairline); padding-left:0; }
+      .scen-metrics > div:last-child { border-bottom:0; }
+      .protocol-tabs { grid-template-columns:1fr; }
+      .proto-btn { border-right:0; border-bottom:1px solid var(--hairline-dark); }
+      .protocol-body { padding:26px; flex-direction:column; align-items:flex-start; }
+      .commission-panel { padding:76px 22px; }
+      .commission-panel .section-head h2 { font-size:39px; }
+      .cfg-chips { display:grid; grid-template-columns:1fr; }
+      .cfg-chip { text-align:left; }
+      .cfg-summary { padding:22px; }
+      .dossier-ref { flex-direction:column; gap:8px; }
+      .cfg-rows li { align-items:flex-start; }
+      .cfg-rows li strong { max-width:58%; }
+      .form-2col { grid-template-columns:1fr; gap:0; }
+      .footer-inner { align-items:flex-start; flex-direction:column; line-height:1.8; }
+      .modal-body { padding:28px 22px; }
+      .modal-body h3 { font-size:34px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      *,*::before,*::after { animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+    .hero-cinema,.arch-index { border-radius:0; }
+    .arch-card,.arch-img,.arch-body,.scenario-photo,.scenario-copy { min-width:0; }
+    .arch-card { width:100%; }
+    @media (max-width:900px) {
+      .arch-grid { display:flex; flex-direction:column; }
+      .arch-card { flex:none; }
+      .scenario-photo { width:100%; height:480px; min-height:0; aspect-ratio:auto; }
+    }
+    @media (max-width:640px) {
+      .scenario-photo { height:330px; }
+    }
+    .scenario-photo { width:100%; height:610px; min-height:0; aspect-ratio:auto; }
+    html[lang="zh-CN"] .hero h1 { font-size:78px; line-height:1.08; }
+    @media (max-width:1200px) { html[lang="zh-CN"] .hero h1 { font-size:64px; } }
+    @media (max-width:900px) {
+      html[lang="zh-CN"] .hero h1 { font-size:58px; }
+      .scenario-photo { height:480px; }
+    }
+    @media (max-width:640px) {
+      html[lang="zh-CN"] .hero h1 { font-size:38px; line-height:1.18; }
+      .scenario-photo { height:330px; }
+    }
+    .hero h1 em { white-space:nowrap; }
+    html[lang="zh-CN"] h1,html[lang="zh-CN"] h2 { text-wrap:balance; }
   </style>
 </head>
 <body>
+
+  <svg class="paper-grain" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <filter id="paper-fibres">
+      <feTurbulence type="fractalNoise" baseFrequency="0.74" numOctaves="4" seed="17" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paper-fibres)" />
+  </svg>
 
   <!-- Navigation -->
   <nav>
@@ -995,16 +1340,22 @@
             <a href="#configurator" class="btn-light" data-i18n="hero_b1">Configure Your Box</a>
             <a href="#scenarios" class="btn-outline-light" data-i18n="hero_b2">View Industry Work</a>
           </div>
+          <div class="hero-register" aria-hidden="true">
+            <span>ATELIER APEX / PACKAGING ARCHIVE</span>
+            <span>SPEC. 0500—10000 PCS</span>
+            <span>REF. 1200GSM / E-FLUTE / SBS</span>
+          </div>
         </div>
       </div>
 
-      <div class="hero-cinema reveal">
+      <figure class="hero-cinema">
         <img src="scene1.webp" onerror="imgFallback(this,'scene1')" alt="Skincare Rigid Packaging Showcase" />
+        <span class="fig-label">FIG. 01 / SKINCARE EDITION</span>
         <div class="cinema-bar">
           <span data-i18n="hero_cap1">Featured — Matte Forest Rigid Box &amp; Molded Paper Pulp Tray</span>
           <span data-i18n="hero_cap2">Complimentary CAD Dieline • Worldwide DDP Delivery</span>
         </div>
-      </div>
+      </figure>
     </div>
   </header>
 
@@ -1077,7 +1428,7 @@
   </section>
 
   <!-- Tactile Finishes & Material Visualizer -->
-  <section class="section" id="craft" style="padding-top: 20px;">
+  <section class="section" id="craft">
     <div class="section-head reveal">
       <div>
         <div class="section-kicker" data-i18n="craft_k">02 / Tactile Craftsmanship</div>
@@ -1106,10 +1457,10 @@
 
         <button type="button" class="craft-btn" id="craft-btn-matte" onclick="selectCraft('matte')">
           <div class="craft-btn-top">
-            <strong data-i18n="cf_mat_t">Velvet Soft-Touch Matte</strong>
+            <strong data-i18n="cf_mat_t">Precision Spot UV</strong>
             <span class="craft-dot" style="background:#1c1e1f;"></span>
           </div>
-          <span data-i18n="cf_mat_s">Anti-scuff, fingerprint-resistant velvety lamination for dark tones.</span>
+            <span data-i18n="cf_mat_s">Mirror-gloss detailing over a velvet matte forest ground.</span>
         </button>
 
         <button type="button" class="craft-btn" id="craft-btn-kraft" onclick="selectCraft('kraft')">
@@ -1126,7 +1477,7 @@
   </section>
 
   <!-- Industry Case Studies -->
-  <section class="section" id="scenarios" style="padding-top: 20px;">
+  <section class="section" id="scenarios">
     <div class="section-head reveal">
       <div>
         <div class="section-kicker" data-i18n="scen_k">03 / Industry Applications</div>
@@ -1205,8 +1556,9 @@
     </div>
   </section>
 
-  <!-- Bespoke Packaging Configurator (Price-Free, Conversion-Focused) -->
-  <section class="section" id="configurator">
+  <!-- Bespoke Commission Dossier -->
+  <div class="commission-shell">
+  <section class="commission-panel commission-spec" id="configurator">
     <div class="section-head reveal">
       <div>
         <div class="section-kicker" data-i18n="cfg_k">05 / Bespoke Brief Builder</div>
@@ -1253,11 +1605,13 @@
 
       <div class="cfg-summary">
         <div>
+          <div class="dossier-ref"><span>Bespoke Commission Dossier</span><strong id="brief-id">AA-CM-01000</strong></div>
           <div class="cfg-sum-kicker" data-i18n="sum_k">Factory Production Plan</div>
           <div class="cfg-sum-title" id="sum-headline">Qualified for Direct Production</div>
           <p class="cfg-sum-note" data-i18n="sum_n">Exact factory-direct pricing calculated from your box dimensions &amp; print coverage within 24 hours.</p>
           <ul class="cfg-rows">
             <li><span data-i18n="sr_arch">Architecture</span><strong id="sr-type">Corrugated Mailer</strong></li>
+            <li><span data-i18n="sr_finish">Selected Finishes</span><strong id="sr-finishes">Soft-Touch Matte, 100% FSC Eco Paper</strong></li>
             <li><span data-i18n="sr_vol">Volume Tier</span><strong id="sr-qty">1,000 pcs</strong></li>
             <li><span data-i18n="sr_sample">Physical Proofing</span><strong id="sr-sample">5–7 Business Days</strong></li>
             <li><span data-i18n="sr_prod">Mass Production</span><strong id="sr-lead">10–12 Business Days</strong></li>
@@ -1271,7 +1625,7 @@
   </section>
 
   <!-- Quote Form -->
-  <section class="section" id="quote" style="padding-top: 20px;">
+  <section class="commission-panel commission-inquiry" id="quote">
     <div class="section-head reveal">
       <div>
         <div class="section-kicker" data-i18n="q_k">06 / Direct Factory Inquiry</div>
@@ -1316,6 +1670,7 @@
       </form>
     </div>
   </section>
+  </div>
 
   <footer>
     <div class="footer-inner">
@@ -1358,7 +1713,12 @@
     }
 
     const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
@@ -1380,7 +1740,7 @@
         craft_k: "02 / Tactile Craftsmanship", craft_h2: "Finishes you feel before you open the lid.", craft_p: "Click through our signature surface treatments and archival paper stocks engineered to elevate perceived product value.",
         cf_foil_t: "Micro-Precision Hot Foil", cf_foil_s: "Metallic champagne gold, copper & matte black foil stamping.",
         cf_emb_t: "Architectural Blind Emboss", cf_emb_s: "Multi-level sculpted relief on uncoated cotton & ivory boards.",
-        cf_mat_t: "Velvet Soft-Touch Matte", cf_mat_s: "Anti-scuff, fingerprint-resistant velvety lamination for dark tones.",
+        cf_mat_t: "Precision Spot UV", cf_mat_s: "Mirror-gloss detailing over a velvet matte forest ground.",
         cf_krf_t: "Unbleached FSC Botanical Kraft", cf_krf_s: "100% recyclable raw fiber stock printed with vegetable soy inks.",
         scen_k: "03 / Industry Applications", scen_h2: "Proven across modern DTC & retail categories.", scen_p: "Explore how tailored structural engineering protects fragile items and reduces international shipping volume.",
         tab_skincare: "Clean Skincare", tab_coffee: "Specialty Coffee", tab_dtc: "DTC Subscriptions", tab_luxury: "Fragrance & Gifting",
@@ -1393,7 +1753,7 @@
         cfg_l2: "2. Target Production Volume", q_500: "500 pcs (MOQ)", q_10k: "10,000+ pcs",
         cfg_l3: "3. Craftsmanship & Inserts (Multi-Select)", f_matte: "Soft-Touch Matte", f_foil: "Hot Gold/Silver Foil", f_emboss: "Blind Embossing", f_pulp: "Molded Pulp / Paper Insert", f_fsc: "100% FSC Eco Paper",
         sum_k: "Factory Production Plan", sum_n: "Exact factory-direct pricing calculated from your box dimensions & print coverage within 24 hours.",
-        sr_arch: "Architecture", sr_vol: "Volume Tier", sr_sample: "Physical Proofing", sr_prod: "Mass Production", sr_ship: "Recommended Freight", sr_cad: "3D Structural Dieline", sr_free: "Complimentary",
+        sr_arch: "Architecture", sr_finish: "Selected Finishes", sr_vol: "Volume Tier", sr_sample: "Physical Proofing", sr_prod: "Mass Production", sr_ship: "Recommended Freight", sr_cad: "3D Structural Dieline", sr_free: "Complimentary",
         sum_btn: "Lock Brief & Request Factory Quote →",
         q_k: "06 / Direct Factory Inquiry", q_h2: "Request your tailored quote & free dieline.", q_p: "Share your target dimensions or product link. Our sourcing team responds directly from the production floor within 24 hours.",
         fl_name: "Name & Brand *", fl_email: "Work Email *", fl_type: "Box Architecture", op_1: "Corrugated Mailer Box", op_2: "Editorial Folding Carton", op_3: "Luxury Rigid / Magnetic Box", op_4: "Multi-SKU Packaging Suite",
@@ -1420,7 +1780,7 @@
         craft_k: "02 / 触感工艺鉴赏", craft_h2: "未启盒盖，先以指尖质感建立品牌高级感。", craft_p: "点击切换我们擅长的四大核心表面工艺与环保纸材，查看对应的工厂执行标准。",
         cf_foil_t: "微米级精密热烫金", cf_foil_s: "香槟金、哑光黑、古铜金属箔高精度热压套准。",
         cf_emb_t: "建筑感多级盲压 / 击凸", cf_emb_s: "在无涂布棉纸与象牙白卡上雕琢立体浮雕光影。",
-        cf_mat_t: "丝绒防刮触感哑膜", cf_mat_s: "抗指纹、防运输刮花的丝滑肤感表面处理，深色盒首选。",
+        cf_mat_t: "高精度局部 UV 亮光", cf_mat_s: "在深墨绿丝绒哑面上叠加镜面光泽，形成克制明暗层次。",
         cf_krf_t: "FSC 未漂白原生牛皮纸", cf_krf_s: "100% 可循环原生植物纤维，搭配环保大豆油墨印刷。",
         scen_k: "03 / 行业实战场景", scen_h2: "深入现代 DTC 独立站与高端零售的真实需求。", scen_p: "切换下方不同行业，查看如何通过包装结构设计实现零破损与国际物流降本。",
         tab_skincare: "纯净美妆护肤", tab_coffee: "精品咖啡茶饮", tab_dtc: "DTC 电商订阅", tab_luxury: "沙龙香氛与礼赠",
@@ -1433,7 +1793,7 @@
         cfg_l2: "2. 预计采购批量", q_500: "500 个 (起订量)", q_10k: "10,000+ 个",
         cfg_l3: "3. 工艺与环保内托 (可多选)", f_matte: "丝绒触感哑膜", f_foil: "烫金 / 烫银工艺", f_emboss: "立体击凸 / 盲压", f_pulp: "环保纸浆 / 卡纸内托", f_fsc: "100% FSC 环保纸材",
         sum_k: "源头工厂排产建议", sum_n: "提交具体盒型尺寸后，工厂工程师将在 24 小时内核算精确出厂价与 DDP 物流费。",
-        sr_arch: "意向盒型", sr_vol: "数量阶梯", sr_sample: "实物打样周期", sr_prod: "预计大货货期", sr_ship: "推荐国际物流", sr_cad: "3D 结构刀版图", sr_free: "免费赠送",
+        sr_arch: "意向盒型", sr_finish: "已选工艺与内托", sr_vol: "数量阶梯", sr_sample: "实物打样周期", sr_prod: "预计大货货期", sr_ship: "推荐国际物流", sr_cad: "3D 结构刀版图", sr_free: "免费赠送",
         sum_btn: "锁定此配置并获取 24h 精准报价 →",
         q_k: "06 / 工厂直连询盘", q_h2: "提交尺寸需求，24 小时内获取源头核价。", q_p: "留下您的盒型尺寸或产品链接，我们直接对接车间核算成本并免费附赠结构建议。",
         fl_name: "您的称呼与品牌 *", fl_email: "联系邮箱 *", fl_type: "意向盒型", op_1: "定制瓦楞飞机盒", op_2: "高端美妆卡纸彩盒", op_3: "高定磁吸精装礼盒", op_4: "多品类组合包装套装",
@@ -1458,8 +1818,8 @@
       },
       matte: {
         cls: "craft-swatch-matte",
-        en: { tag: "Anti-Scuff Surface Shield", title: "Velvet Soft-Touch Matte", desc: "Eliminates harsh glare while imparting a peach-skin velvety touch. Essential for deep forest green, obsidian black, and dark charcoal packaging.", m1k: "Protection", m1v: "Scratch & Fingerprint Resistant", m2k: "Best Pairing", m2v: "Spot UV & Champagne Foil" },
-        zh: { tag: "抗刮花高端表面保护", title: "丝绒防刮触感哑膜", desc: "彻底消除廉价反光，赋予盒身如天鹅绒般细腻的肤感，同时大幅降低长途海运中的深色磨花与指纹残留。", m1k: "防护性能", m1v: "防刮花、防油污、防指纹", m2k: "黄金搭配", m2v: "局部 UV 亮油 / 香槟烫金" }
+        en: { tag: "Registered Gloss / Matte Contrast", title: "Precision Spot UV", desc: "A mirror-gloss raised coating is registered only where light should catch, over a scuff-resistant velvet matte forest ground.", m1k: "Registration", m1v: "Fine Lines & Logotypes", m2k: "Best Pairing", m2v: "Soft-Touch Matte & Champagne Foil" },
+        zh: { tag: "局部亮光与哑面套准", title: "高精度局部 UV 亮光", desc: "在深墨绿防刮丝绒哑面上，仅对 Logo 与精细线条叠加镜面亮光涂层，让光泽随视角克制显现。", m1k: "套准细节", m1v: "精细线条与品牌字标", m2k: "黄金搭配", m2v: "触感哑膜 / 香槟烫金" }
       },
       kraft: {
         cls: "craft-swatch-kraft",
@@ -1751,13 +2111,17 @@
       const qty = parseInt(document.getElementById('qty-range').value, 10);
       const selType = document.querySelector('#cfg-types .cfg-chip.selected');
       const isZh = lang === 'zh';
+      const selectedFinishes = Array.from(document.querySelectorAll('#cfg-finishes .cfg-chip.selected')).map(c => c.textContent.trim());
+      const typeCode = { 'Corrugated Mailer Box': 'CM', 'Folding Carton': 'FC', 'Luxury Rigid Magnetic Box': 'RB' }[cfgTypeVal] || 'BX';
 
       document.getElementById('qty-text').textContent = qty.toLocaleString() + (isZh ? ' 个' : ' pcs');
       document.getElementById('sr-type').textContent = selType ? selType.textContent : cfgTypeVal;
+      document.getElementById('sr-finishes').textContent = selectedFinishes.join(isZh ? '、' : ', ') || (isZh ? '常规四色印刷' : 'Standard CMYK');
       document.getElementById('sr-qty').textContent = qty.toLocaleString() + (isZh ? ' 个' : ' pcs');
+      document.getElementById('brief-id').textContent = `AA-${typeCode}-${String(qty).padStart(5, '0')}`;
 
       if (qty >= 5000) {
-        document.getElementById('sum-headline').textContent = isZh ? '大宗阶梯直供档位 ✓' : 'Volume Tier Pricing Qualified ✓';
+        document.getElementById('sum-headline').textContent = isZh ? '大宗阶梯直供档位 ✓' : 'Volume Production Qualified ✓';
         document.getElementById('sr-lead').textContent = isZh ? '12–15 个工作日' : '12–15 Business Days';
         document.getElementById('sr-freight').textContent = isZh ? 'DDP 经济海运专线' : 'DDP Sea Freight (Best Value)';
       } else if (qty >= 2000) {
@@ -1788,6 +2152,19 @@
     switchScenario('skincare');
     switchProcess(0);
     updateConfig();
+
+    let navTicking = false;
+    function syncNav() {
+      document.body.classList.toggle('nav-condensed', window.scrollY > 24);
+      navTicking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!navTicking) {
+        navTicking = true;
+        window.requestAnimationFrame(syncNav);
+      }
+    }, { passive: true });
+    syncNav();
   </script>
 </body>
 </html>
