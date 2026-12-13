@@ -1295,6 +1295,14 @@
     }
     .hero h1 em { white-space:nowrap; }
     html[lang="zh-CN"] h1,html[lang="zh-CN"] h2 { text-wrap:balance; }
+    .cfg-summary { color:var(--ink); }
+    .dossier-ref { font-size:0.64rem; }
+    .cfg-sum-kicker { font-size:0.68rem; }
+    .cfg-sum-title { color:var(--ink); }
+    .cfg-sum-note { font-size:0.82rem; }
+    .cfg-rows li span { font-size:0.75rem; }
+    .cfg-rows li strong { color:var(--ink); font-size:0.75rem; }
+    .btn-gold-full { font-size:0.68rem; }
   </style>
 </head>
 <body>
@@ -1704,12 +1712,10 @@
     let cfgTypeVal = 'Corrugated Mailer Box';
 
     function imgFallback(img, base) {
-      const step = Number(img.dataset.step || 0);
-      const exts = ['jpg', 'png', 'jpeg'];
-      if (step < exts.length) {
-        img.dataset.step = step + 1;
-        img.src = base + '.' + exts[step];
-      }
+      const fallbackUrl = `https://daohepan-maker.github.io/packaging-catalog/${base}.webp`;
+      if (img.dataset.fallbackApplied === 'true' || img.src === fallbackUrl) return;
+      img.dataset.fallbackApplied = 'true';
+      img.src = fallbackUrl;
     }
 
     const observer = new IntersectionObserver(entries => {
@@ -2078,7 +2084,7 @@
       const t = p[lang];
       curModalVal = p.val;
       const img = document.getElementById('m-img');
-      img.dataset.step = 0;
+      delete img.dataset.fallbackApplied;
       img.src = p.img + '.webp';
       img.onerror = () => imgFallback(img, p.img);
       document.getElementById('m-tag').textContent = t.tag;
