@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATELIER APEX — Architectural Paper Packaging Studio</title>
-  <meta name="description" content="Source-direct FSC-certified architectural paper packaging. Corrugated mailer boxes, luxury folding cartons, and flat-pack magnetic rigid boxes from 500 pcs MOQ with global DDP delivery." />
+  <title>ATELIER APEX — Bespoke Packaging, Metal Plaques &amp; Tarot Editions</title>
+  <meta name="description" content="Source-direct atelier for collapsible magnetic rigid boxes (300–500 MOQ), custom brushed metal labels for perfume &amp; candle vessels (100 MOQ), and indie tarot/oracle deck rigid sets with global DDP delivery." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -20,6 +20,7 @@
       --ink-light: #F4F1EA;
       --ink-light-muted: #9FA9A2;
       --gold: #C6A468;
+      --gold-bright: #E2C58B;
       --gold-dark: #9B783D;
       --line-light: rgba(244, 241, 234, 0.14);
       --line-dark: rgba(17, 26, 21, 0.13);
@@ -40,7 +41,7 @@
       overflow-x: hidden;
     }
 
-    /* Subtle paper grain overlay */
+    /* Subtle tactile cotton paper grain overlay */
     body::after {
       content: "";
       position: fixed;
@@ -98,15 +99,15 @@
       padding: 1.15rem 0;
       transition: background 0.4s var(--ease), padding 0.4s var(--ease), border-color 0.4s var(--ease);
       border-bottom: 1px solid rgba(244, 241, 234, 0.08);
-      background: rgba(14, 21, 17, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(14, 21, 17, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       color: var(--ink-light);
     }
     .nav.scrolled {
       padding: 0.85rem 0;
-      background: rgba(14, 21, 17, 0.92);
-      border-bottom-color: rgba(198, 164, 104, 0.22);
+      background: rgba(14, 21, 17, 0.94);
+      border-bottom-color: rgba(198, 164, 104, 0.24);
     }
     .nav-inner {
       display: flex;
@@ -123,7 +124,7 @@
     }
     .brand-main {
       font-family: var(--serif);
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 600;
       color: var(--ink-light);
     }
@@ -136,7 +137,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2.2rem;
+      gap: 2.1rem;
       font-size: 0.82rem;
       letter-spacing: 0.06em;
       color: var(--ink-light-muted);
@@ -204,19 +205,29 @@
     .hero {
       background: var(--bg-dark);
       color: var(--ink-light);
-      padding: 8.5rem 0 0;
+      padding: 8.4rem 0 0;
       position: relative;
       overflow: hidden;
     }
     .hero::before {
       content: "";
       position: absolute;
-      top: -20%; right: -10%;
-      width: 60vw; height: 60vw;
-      background: radial-gradient(circle, rgba(198, 164, 104, 0.11) 0%, rgba(14, 21, 17, 0) 65%);
+      top: -18%; right: -8%;
+      width: 62vw; height: 62vw;
+      background: radial-gradient(circle, rgba(198, 164, 104, 0.12) 0%, rgba(14, 21, 17, 0) 66%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: 8%; left: -12%;
+      width: 42vw; height: 42vw;
+      background: radial-gradient(circle, rgba(35, 68, 49, 0.22) 0%, rgba(14, 21, 17, 0) 68%);
       pointer-events: none;
     }
     .hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
       gap: clamp(2rem, 5vw, 4.5rem);
@@ -224,10 +235,10 @@
       padding-bottom: 4.5rem;
     }
     .hero-title {
-      font-size: clamp(3rem, 5.8vw, 5.2rem);
-      line-height: 1.02;
+      font-size: clamp(2.85rem, 5.4vw, 4.95rem);
+      line-height: 1.03;
       letter-spacing: -0.025em;
-      margin: 1.35rem 0 1.6rem;
+      margin: 1.25rem 0 1.45rem;
     }
     .hero-title em {
       font-style: italic;
@@ -235,11 +246,34 @@
       font-weight: 400;
     }
     .hero-desc {
-      font-size: 1.03rem;
+      font-size: 1.01rem;
       color: var(--ink-light-muted);
-      max-width: 52ch;
+      max-width: 54ch;
       font-weight: 300;
-      margin-bottom: 2.3rem;
+      margin-bottom: 1.85rem;
+    }
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.2rem;
+    }
+    .hero-pillar {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      border: 1px solid rgba(198, 164, 104, 0.34);
+      background: rgba(198, 164, 104, 0.06);
+      padding: 0.42rem 0.78rem;
+      cursor: pointer;
+      transition: all 0.28s var(--ease);
+    }
+    .hero-pillar:hover, .hero-pillar.active {
+      background: rgba(198, 164, 104, 0.2);
+      border-color: var(--gold);
+      color: var(--gold-bright);
     }
     .hero-ctas {
       display: flex;
@@ -288,54 +322,84 @@
       color: var(--gold);
     }
 
-    .hero-visual {
-      position: relative;
-    }
+    /* Hero Editorial Showcase Frame */
+    .hero-visual { position: relative; }
     .hero-frame {
       position: relative;
-      aspect-ratio: 4 / 4.6;
+      aspect-ratio: 4 / 4.45;
       overflow: hidden;
-      border: 1px solid rgba(198, 164, 104, 0.28);
+      border: 1px solid rgba(198, 164, 104, 0.32);
       background: var(--bg-dark-elevated);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.42);
     }
-    .hero-frame img {
+    .hero-slide-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: opacity 0.45s var(--ease), transform 0.9s var(--ease);
       transform: scale(1.03);
-      animation: subtleZoom 16s ease-in-out infinite alternate;
     }
-    @keyframes subtleZoom {
-      from { transform: scale(1.02); }
-      to { transform: scale(1.09); }
+    .hero-frame.switching .hero-slide-img {
+      opacity: 0.18;
+      transform: scale(1.07);
     }
     .hero-badge {
       position: absolute;
-      bottom: 1.25rem;
-      left: 1.25rem;
-      right: 1.25rem;
-      background: rgba(14, 21, 17, 0.82);
-      backdrop-filter: blur(12px);
+      bottom: 1.15rem;
+      left: 1.15rem;
+      right: 1.15rem;
+      background: rgba(14, 21, 17, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(244, 241, 234, 0.14);
-      padding: 0.9rem 1.15rem;
+      padding: 0.9rem 1.1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
     }
+    .hero-badge-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
     .hero-badge-code {
       font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
+      font-size: 0.66rem;
+      letter-spacing: 0.15em;
       color: var(--gold);
     }
     .hero-badge-text {
       font-size: 0.8rem;
       color: var(--ink-light);
     }
+    .hero-dots {
+      display: inline-flex;
+      gap: 0.4rem;
+      flex-shrink: 0;
+    }
+    .hero-dot {
+      width: 22px;
+      height: 22px;
+      border: 1px solid rgba(244, 241, 234, 0.25);
+      background: transparent;
+      color: var(--ink-light-muted);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .hero-dot.active, .hero-dot:hover {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--bg-dark);
+      font-weight: 600;
+    }
 
     /* Hero Bottom Spec Strip */
     .spec-strip {
+      position: relative;
+      z-index: 2;
       border-top: 1px solid var(--line-light);
       background: rgba(255, 255, 255, 0.02);
     }
@@ -382,13 +446,13 @@
     }
     .dark-section .section-header { border-bottom-color: var(--line-light); }
     .section-lead {
-      max-width: 44ch;
+      max-width: 46ch;
       color: var(--ink-muted);
       font-size: 0.95rem;
     }
     .dark-section .section-lead { color: var(--ink-light-muted); }
 
-    /* Section 01: Core Architectures */
+    /* Section 01: Three Flagship Craft Lines */
     .arch-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -399,15 +463,16 @@
       flex-direction: column;
       border: 1px solid var(--line-dark);
       background: #FAF8F3;
-      transition: transform 0.45s var(--ease), border-color 0.35s ease;
+      transition: transform 0.45s var(--ease), border-color 0.35s ease, box-shadow 0.45s var(--ease);
     }
     .arch-card:hover {
       transform: translateY(-6px);
       border-color: var(--gold-dark);
+      box-shadow: 0 22px 46px rgba(17, 26, 21, 0.08);
     }
     .arch-media {
       position: relative;
-      aspect-ratio: 4 / 3.2;
+      aspect-ratio: 4 / 3.1;
       overflow: hidden;
       background: var(--bg-stone);
       border-bottom: 1px solid var(--line-dark);
@@ -416,18 +481,30 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.7s var(--ease);
+      transition: transform 0.75s var(--ease);
     }
     .arch-card:hover .arch-media img { transform: scale(1.06); }
     .arch-index {
       position: absolute;
       top: 1rem; left: 1rem;
-      background: rgba(14, 21, 17, 0.84);
+      background: rgba(14, 21, 17, 0.86);
       color: var(--gold);
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       letter-spacing: 0.14em;
       padding: 0.32rem 0.65rem;
+    }
+    .arch-moq-pill {
+      position: absolute;
+      bottom: 0.9rem; right: 0.9rem;
+      background: rgba(245, 242, 235, 0.94);
+      color: var(--ink-dark);
+      border: 1px solid rgba(17, 26, 21, 0.14);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      padding: 0.28rem 0.58rem;
+      font-weight: 500;
     }
     .arch-body {
       padding: 1.85rem;
@@ -443,7 +520,7 @@
       color: var(--gold-dark);
     }
     .arch-title {
-      font-size: 1.75rem;
+      font-size: 1.72rem;
       margin: 0.45rem 0 0.75rem;
       line-height: 1.15;
     }
@@ -459,18 +536,20 @@
       padding-top: 1rem;
       margin-bottom: 1.4rem;
       display: grid;
-      gap: 0.45rem;
+      gap: 0.48rem;
       font-size: 0.82rem;
       color: var(--ink-dark);
     }
     .arch-specs li {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.55rem;
+      line-height: 1.45;
     }
     .arch-specs li::before {
       content: "";
       width: 5px; height: 5px;
+      margin-top: 0.45rem;
       background: var(--gold-dark);
       flex-shrink: 0;
     }
@@ -479,7 +558,7 @@
       background: transparent;
       border: 1px solid var(--ink-dark);
       color: var(--ink-dark);
-      padding: 0.8rem 1rem;
+      padding: 0.82rem 1rem;
       font-size: 0.76rem;
       font-weight: 500;
       letter-spacing: 0.12em;
@@ -495,23 +574,93 @@
       color: var(--gold);
     }
 
+    /* Supporting Outer Packaging Strip */
+    .supporting-strip {
+      margin-top: 2.25rem;
+      border: 1px solid var(--line-dark);
+      background: #FAF8F3;
+      padding: 1.5rem 1.85rem;
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .supporting-copy-k {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+    .supporting-copy-t {
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      margin: 0.3rem 0 0.35rem;
+    }
+    .supporting-copy-p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+    .supporting-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .support-mini {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 0.9rem;
+      align-items: center;
+      border: 1px solid var(--line-dark);
+      padding: 0.65rem 0.9rem 0.65rem 0.65rem;
+      background: var(--bg-paper);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .support-mini:hover {
+      border-color: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+    .support-mini img {
+      width: 78px;
+      height: 58px;
+      object-fit: cover;
+    }
+    .support-mini-name {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+    }
+    .support-mini-sub {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      color: var(--ink-muted);
+      margin-top: 0.18rem;
+    }
+    .support-mini-arrow {
+      font-family: var(--mono);
+      color: var(--gold-dark);
+      font-size: 0.9rem;
+    }
+
     /* Section 02: Tactile Finishes Lab (Dark) */
     .finish-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
     }
     .swatch-card {
       position: relative;
       border: 1px solid var(--line-light);
       background: var(--bg-dark-elevated);
-      padding: 1.75rem;
+      padding: 1.65rem;
       cursor: pointer;
       overflow: hidden;
       transition: border-color 0.35s ease, transform 0.35s var(--ease);
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.2rem;
     }
     .swatch-card:hover, .swatch-card.active {
       border-color: var(--gold);
@@ -526,7 +675,7 @@
       justify-content: center;
       border: 1px solid rgba(255,255,255,0.08);
     }
-    /* Foil shimmer plate */
+    /* 1. Foil shimmer plate */
     .plate-foil {
       background: linear-gradient(135deg, #17231C 0%, #0D1410 100%);
     }
@@ -550,7 +699,69 @@
       -webkit-text-fill-color: transparent;
       font-weight: 600;
     }
-    /* Blind deboss plate */
+    /* 2. Brushed Brass Metal Plaque */
+    .plate-metal {
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.04) 0, rgba(255,255,255,0.04) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #8F6D34 0%, #DFC082 42%, #B68F4A 68%, #7E5E2A 100%);
+    }
+    .plate-metal::after {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: linear-gradient(115deg, transparent 38%, rgba(255, 250, 232, 0.55) 50%, transparent 62%);
+      transform: translateX(-70%);
+      transition: transform 0.85s var(--ease);
+    }
+    .swatch-card:hover .plate-metal::after, .swatch-card.active .plate-metal::after {
+      transform: translateX(70%);
+    }
+    .plate-metal-badge {
+      border: 1px solid rgba(40, 28, 10, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 245, 215, 0.55), 0 1px 0 rgba(255, 245, 215, 0.35);
+      padding: 0.55rem 1.35rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      color: #2A1D0B;
+      font-weight: 600;
+    }
+    /* 3. Gilded Tarot Edge & Black-Core */
+    .plate-gilded {
+      background: linear-gradient(135deg, #101A14 0%, #1B2C22 100%);
+    }
+    .plate-gilded-deck {
+      width: 146px;
+      height: 76px;
+      background: #132119;
+      border: 1px solid var(--gold);
+      box-shadow:
+        0 3px 0 #C6A468,
+        0 5px 0 #8F6D34,
+        0 7px 0 #E5C98E,
+        0 10px 18px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.45s var(--ease);
+    }
+    .swatch-card:hover .plate-gilded-deck, .swatch-card.active .plate-gilded-deck {
+      transform: translateY(-4px);
+    }
+    .plate-gilded-deck::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(198, 164, 104, 0.45);
+    }
+    .plate-gilded-mark {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-bright);
+    }
+    /* 4. Blind deboss plate */
     .plate-deboss {
       background: #E7E1D5;
     }
@@ -562,7 +773,7 @@
       text-shadow: -1px -1px 1px rgba(68, 60, 48, 0.42), 1px 1px 1px rgba(255, 255, 255, 0.85);
       font-weight: 600;
     }
-    /* Spot UV plate */
+    /* 5. Spot UV plate */
     .plate-uv {
       background: #101914;
     }
@@ -578,14 +789,14 @@
     .swatch-card:hover .plate-uv::before { transform: translate(75px, 45px); }
     .plate-uv-mark {
       font-family: var(--mono);
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       letter-spacing: 0.28em;
-      color: rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.18);
       text-shadow: 0 0 18px rgba(255,255,255,0.28);
       border: 1px solid rgba(255,255,255,0.18);
       padding: 0.45rem 1rem;
     }
-    /* Linen & Molded Pulp plate */
+    /* 6. Linen & Molded Pulp plate */
     .plate-linen {
       background-color: #203127;
       background-image:
@@ -609,7 +820,7 @@
       color: var(--gold);
     }
     .swatch-title {
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       margin: 0.25rem 0 0.5rem;
     }
     .swatch-desc {
@@ -652,7 +863,7 @@
     }
     .case-image-wrap {
       position: relative;
-      min-height: 440px;
+      min-height: 450px;
       overflow: hidden;
       background: var(--bg-dark);
     }
@@ -816,11 +1027,17 @@
       color: var(--ink-muted);
     }
 
-    /* Box selector cards */
+    /* Product Line selector cards */
     .box-options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.9rem;
+      gap: 0.85rem;
+    }
+    .box-options-secondary {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.85rem;
     }
     .box-option {
       border: 1px solid var(--line-dark);
@@ -848,13 +1065,13 @@
     .box-option-name {
       font-size: 0.85rem;
       font-weight: 500;
-      line-height: 1.25;
+      line-height: 1.28;
     }
     .box-option-sub {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       color: var(--ink-muted);
-      margin-top: 0.2rem;
+      margin-top: 0.22rem;
     }
     .box-option.active .box-option-sub { color: var(--gold); }
 
@@ -1191,7 +1408,7 @@
     }
     .footer-meta {
       font-size: 0.84rem;
-      max-width: 44ch;
+      max-width: 50ch;
       margin-top: 0.5rem;
     }
     .footer-contact a {
@@ -1225,7 +1442,7 @@
 
     /* Responsive */
     @media (max-width: 1080px) {
-      .hero-grid, .workbench, .case-stage, .factory-layout {
+      .hero-grid, .workbench, .case-stage, .factory-layout, .supporting-strip {
         grid-template-columns: 1fr;
       }
       .arch-grid { grid-template-columns: 1fr; }
@@ -1236,13 +1453,13 @@
       .process-step { border-bottom: 1px solid var(--line-dark); }
       .dossier-sticky { position: static; }
       .case-info { border-left: none; border-top: 1px solid var(--line-dark); }
-      .case-image-wrap { min-height: 300px; }
+      .case-image-wrap { min-height: 310px; }
       .factory-photo.tall { aspect-ratio: 16 / 10; }
     }
     @media (max-width: 720px) {
       .nav-links, .brand-sub { display: none; }
       .section-header { flex-direction: column; align-items: flex-start; }
-      .box-options, .finish-grid, .form-grid, .process-row { grid-template-columns: 1fr; }
+      .box-options, .box-options-secondary, .finish-grid, .form-grid, .process-row, .supporting-items { grid-template-columns: 1fr; }
       .process-step { border-right: none; }
       .hero { padding-top: 6.5rem; }
       .hero-frame { aspect-ratio: 4 / 3.8; }
@@ -1256,11 +1473,11 @@
     <div class="container nav-inner">
       <a href="#top" class="brand">
         <span class="brand-main">ATELIER APEX</span>
-        <span class="brand-sub">APEXPAPER STUDIO</span>
+        <span class="brand-sub">BESPOKE CRAFT STUDIO</span>
       </a>
       <div class="nav-links">
-        <a href="#architectures" data-i18n="nav_arch">Architectures</a>
-        <a href="#finishes" data-i18n="nav_finishes">Finishes</a>
+        <a href="#architectures" data-i18n="nav_arch">Craft Lines</a>
+        <a href="#finishes" data-i18n="nav_finishes">Finishes Lab</a>
         <a href="#cases" data-i18n="nav_cases">Case Studies</a>
         <a href="#atelier" data-i18n="nav_atelier">Source Atelier</a>
         <a href="#studio" data-i18n="nav_studio">Bespoke Studio</a>
@@ -1279,25 +1496,37 @@
   <header class="hero dark-section" id="top">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow" data-i18n="hero_eyebrow">Source-Direct Packaging Atelier</div>
-        <h1 class="hero-title" data-i18n-html="hero_title">Architectural <em>Paper</em><br/>Crafted for Brands.</h1>
+        <div class="eyebrow" data-i18n="hero_eyebrow">Source-Direct Packaging &amp; Editions Atelier</div>
+        <h1 class="hero-title" data-i18n-html="hero_title">Tactile <em>Craft</em><br/>for Independent Brands.</h1>
         <p class="hero-desc" data-i18n="hero_desc">
-          Direct from our ISO-grade packaging presses to your doorstep. We engineer FSC-certified mailers, embossed folding cartons, and collapsible rigid gift boxes—starting at 500 pcs with 5–7 day physical sampling and global DDP delivery.
+          Direct from our source presses and metal-etching benches to your studio. We craft flat-pack magnetic rigid boxes, curved brushed metal labels for perfume &amp; candle vessels, and indie tarot &amp; oracle rigid sets—with agile low MOQs and global DDP delivery.
         </p>
+        <div class="hero-pillars" role="tablist" aria-label="Hero showcase switcher">
+          <button type="button" class="hero-pillar active" data-hero-slide="0" data-i18n="hp_1">01 · Collapsible Rigid Boxes</button>
+          <button type="button" class="hero-pillar" data-hero-slide="1" data-i18n="hp_2">02 · Custom Metal Labels</button>
+          <button type="button" class="hero-pillar" data-hero-slide="2" data-i18n="hp_3">03 · Tarot &amp; Oracle Sets</button>
+        </div>
         <div class="hero-ctas">
           <a href="#studio" class="btn-primary">
             <span data-i18n="hero_cta_primary">Configure Your Brief</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
-          <a href="#architectures" class="btn-ghost" data-i18n="hero_cta_secondary">Explore Structures</a>
+          <a href="#architectures" class="btn-ghost" data-i18n="hero_cta_secondary">Explore Three Lines</a>
         </div>
       </div>
       <div class="hero-visual">
-        <div class="hero-frame">
-          <img src="scene1.webp" alt="Luxury skincare architectural unboxing packaging by Atelier Apex" />
+        <div class="hero-frame" id="heroFrame">
+          <img src="scene1.webp" id="heroImg" class="hero-slide-img" alt="Atelier Apex bespoke rigid packaging, custom metal labels, and tarot editions" />
           <div class="hero-badge">
-            <span class="hero-badge-code">FIG. 01 — BOTANICAL RIGID</span>
-            <span class="hero-badge-text" data-i18n="hero_badge">FSC® Textured Stock · Custom Molded Pulp</span>
+            <div class="hero-badge-copy">
+              <span class="hero-badge-code" id="heroBadgeCode">FIG. 01 — COLLAPSIBLE RIGID</span>
+              <span class="hero-badge-text" id="heroBadgeText">FSC® Linen Stock · 65% Freight Volume Saved</span>
+            </div>
+            <div class="hero-dots">
+              <button type="button" class="hero-dot active" data-hero-slide="0">01</button>
+              <button type="button" class="hero-dot" data-hero-slide="1">02</button>
+              <button type="button" class="hero-dot" data-hero-slide="2">03</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1305,16 +1534,16 @@
     <div class="spec-strip">
       <div class="container spec-strip-grid">
         <div class="spec-cell">
-          <div class="spec-num" data-i18n="stat1_num">500 pcs</div>
-          <div class="spec-label" data-i18n="stat1_label">Flexible Low MOQ</div>
+          <div class="spec-num" data-i18n="stat1_num">100–500</div>
+          <div class="spec-label" data-i18n="stat1_label">Agile Pilot MOQ (Labels &amp; Sets)</div>
         </div>
         <div class="spec-cell">
           <div class="spec-num" data-i18n="stat2_num">5–7 Days</div>
           <div class="spec-label" data-i18n="stat2_label">Physical Press Sample</div>
         </div>
         <div class="spec-cell">
-          <div class="spec-num">100% FSC</div>
-          <div class="spec-label" data-i18n="stat3_label">Certified Sustainable Stock</div>
+          <div class="spec-num" data-i18n="stat3_num">Up to 70%</div>
+          <div class="spec-label" data-i18n="stat3_label">Flat-Pack Freight Volume Saved</div>
         </div>
         <div class="spec-cell">
           <div class="spec-num" data-i18n="stat4_num">Global DDP</div>
@@ -1324,85 +1553,115 @@
     </div>
   </header>
 
-  <!-- Section 01: Three Core Architectures -->
+  <!-- Section 01: Three Flagship Craft Lines -->
   <section id="architectures">
     <div class="container">
       <div class="section-header reveal">
         <div>
-          <div class="eyebrow" data-i18n="arch_eyebrow">01 / Structural Systems</div>
-          <h2 class="section-title" data-i18n-html="arch_title">Three Core <em>Architectures</em></h2>
+          <div class="eyebrow" data-i18n="arch_eyebrow">01 / Signature Craft Lines</div>
+          <h2 class="section-title" data-i18n-html="arch_title">Three Flagship <em>Specialties</em></h2>
         </div>
         <p class="section-lead" data-i18n="arch_lead">
-          Every box is engineered around your exact product tolerances—never off-the-shelf templates. Select any architecture below to pre-load it into our Bespoke Studio.
+          Engineered for emerging niche brands, independent perfumers, and tarot creators who demand museum-grade details without factory-scale minimums. Select any line to load its live configurator.
         </p>
       </div>
 
       <div class="arch-grid">
-        <!-- Box 1 -->
+        <!-- Flagship 1: Collapsible Magnetic Rigid Boxes -->
         <article class="arch-card reveal">
           <div class="arch-media">
-            <img src="box1.webp" alt="Corrugated Mailer Boxes in kraft and forest green" loading="lazy" />
-            <span class="arch-index">01 / E-FLUTE &amp; B-FLUTE</span>
+            <img src="box3.webp" alt="Collapsible magnetic rigid gift box in forest green linen with champagne pull ribbon" loading="lazy" />
+            <span class="arch-index">01 / 1200GSM FLAT-PACK</span>
+            <span class="arch-moq-pill" data-i18n="p1_moq">MOQ 300–500 PCS</span>
           </div>
           <div class="arch-body">
-            <div class="arch-tag" data-i18n="b1_tag">DTC &amp; Subscription Commerce</div>
-            <h3 class="arch-title" data-i18n="b1_title">Corrugated Mailer Boxes</h3>
-            <p class="arch-desc" data-i18n="b1_desc">High-crush E-flute and B-flute boards engineered for brutal transit without outer cartons. Supports rich double-sided Pantone and CMYK interior unboxing reveals.</p>
+            <div class="arch-tag" data-i18n="b1_tag">Flagship Gifting &amp; Skincare Sets</div>
+            <h3 class="arch-title" data-i18n="b1_title">Collapsible Magnetic Boxes</h3>
+            <p class="arch-desc" data-i18n="b1_desc">1200g rigid greyboard wrapped in stock dyed specialty linen with concealed neodymium magnets. Ships completely flat and pops upright in 3 seconds—slashing volumetric air &amp; sea freight by 65–70%.</p>
             <ul class="arch-specs">
-              <li data-i18n="b1_s1">Double-sided inside &amp; outside precision print</li>
-              <li data-i18n="b1_s2">Self-locking dust flaps, zero tape required</li>
-              <li data-i18n="b1_s3">Natural kraft, matte white, or dyed forest board</li>
-            </ul>
-            <button type="button" class="arch-cta" data-select-box="mailer">
-              <span data-i18n="configure_this">Configure This Structure</span>
-              <span>&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- Box 2 -->
-        <article class="arch-card reveal">
-          <div class="arch-media">
-            <img src="box2.webp" alt="Luxury embossed folding cartons for skincare" loading="lazy" />
-            <span class="arch-index">02 / 350–400GSM FSC</span>
-          </div>
-          <div class="arch-body">
-            <div class="arch-tag" data-i18n="b2_tag">Skincare, Serum &amp; Specialty Coffee</div>
-            <h3 class="arch-title" data-i18n="b2_title">Luxury Folding Cartons</h3>
-            <p class="arch-desc" data-i18n="b2_desc">Crisp retail shelf presence crafted from 350g–400g FSC ivory and tactile specialty paperboards, elevated with micro-embossing, hot foil, and pinpoint spot UV.</p>
-            <ul class="arch-specs">
-              <li data-i18n="b2_s1">Tight-register hot foil &amp; multi-level blind emboss</li>
-              <li data-i18n="b2_s2">Auto-lock bottom or protective bottle neck collar</li>
-              <li data-i18n="b2_s3">Ships completely flat for ultra-low air freight</li>
-            </ul>
-            <button type="button" class="arch-cta" data-select-box="carton">
-              <span data-i18n="configure_this">Configure This Structure</span>
-              <span>&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- Box 3 -->
-        <article class="arch-card reveal">
-          <div class="arch-media">
-            <img src="box3.webp" alt="Collapsible magnetic rigid gift box with molded pulp insert" loading="lazy" />
-            <span class="arch-index">03 / 1200GSM FLAT-PACK</span>
-          </div>
-          <div class="arch-body">
-            <div class="arch-tag" data-i18n="b3_tag">Flagship Sets &amp; Luxury Gifting</div>
-            <h3 class="arch-title" data-i18n="b3_title">Architectural Rigid Boxes</h3>
-            <p class="arch-desc" data-i18n="b3_desc">1200g greyboard wrapped in woven specialty linen with concealed neodymium magnets. Engineered to ship flat—cutting international ocean freight volume by up to 65%.</p>
-            <ul class="arch-specs">
-              <li data-i18n="b3_s1">Collapsible flat-pack saves 65% freight volume</li>
-              <li data-i18n="b3_s2">100% plastic-free molded pulp or kraft inserts</li>
-              <li data-i18n="b3_s3">Zero-bubble 90° V-grooved architectural edges</li>
+              <li data-i18n="b1_s1">Public die-lines eliminate costly new offset setup fees</li>
+              <li data-i18n="b1_s2">Stock textured paper + crisp one-color foil or blind deboss</li>
+              <li data-i18n="b1_s3">Plastic-free molded pulp or precision kraft paper cradles</li>
             </ul>
             <button type="button" class="arch-cta" data-select-box="rigid">
-              <span data-i18n="configure_this">Configure This Structure</span>
+              <span data-i18n="configure_this">Configure This Line</span>
               <span>&rarr;</span>
             </button>
           </div>
         </article>
+
+        <!-- Flagship 2: Custom Metal Labels for Perfume & Candle -->
+        <article class="arch-card reveal">
+          <div class="arch-media">
+            <img src="metal-label.webp" alt="Custom brushed champagne brass metal labels adhered to amber perfume bottle and forest green ceramic candle vessel" loading="lazy" />
+            <span class="arch-index">02 / ETCHED &amp; BRUSHED METAL</span>
+            <span class="arch-moq-pill" data-i18n="p2_moq">MOQ 100–300 PCS</span>
+          </div>
+          <div class="arch-body">
+            <div class="arch-tag" data-i18n="b2_tag">Niche Fragrance &amp; Scented Candles</div>
+            <h3 class="arch-title" data-i18n="b2_title">Custom Metal Vessel Labels</h3>
+            <p class="arch-desc" data-i18n="b2_desc">Precision-etched and embossed aluminum, satin brass, or antique bronze plaques tailored for glass perfume bottles and ceramic candle jars. Ultra-lightweight for effortless air courier delivery.</p>
+            <ul class="arch-specs">
+              <li data-i18n="b2_s1">Pre-curved profile available for seamless cylindrical fit</li>
+              <li data-i18n="b2_s2">Heat-resistant &amp; fragrance-oil-proof 3M industrial backing</li>
+              <li data-i18n="b2_s3">Brushed satin, mirror gold, pewter, or debossed enamel fill</li>
+            </ul>
+            <button type="button" class="arch-cta" data-select-box="metal_label">
+              <span data-i18n="configure_this">Configure This Line</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Flagship 3: Custom Tarot / Oracle Decks + Rigid Box Sets -->
+        <article class="arch-card reveal">
+          <div class="arch-media">
+            <img src="tarot-set.webp" alt="Custom indie tarot deck with gilded gold edges inside deep forest green linen two-piece rigid lid-and-base box" loading="lazy" />
+            <span class="arch-index">03 / 350GSM BLACK-CORE</span>
+            <span class="arch-moq-pill" data-i18n="p3_moq">MOQ 300–500 SETS</span>
+          </div>
+          <div class="arch-body">
+            <div class="arch-tag" data-i18n="b3_tag">Indie Creators &amp; Kickstarter Editions</div>
+            <h3 class="arch-title" data-i18n="b3_title">Tarot &amp; Oracle Rigid Sets</h3>
+            <p class="arch-desc" data-i18n="b3_desc">Complete collector editions printed and assembled under one roof: snappy 350gsm black-core cards with velvet lamination and gilded edges, nestled inside a bespoke two-piece rigid lid-and-base box.</p>
+            <ul class="arch-specs">
+              <li data-i18n="b3_s1">350gsm German/import black-core stock with zero light bleed</li>
+              <li data-i18n="b3_s2">Satin gold, matte black, or holographic gilded card edges</li>
+              <li data-i18n="b3_s3">Snug two-piece rigid box, satin ribbon pull &amp; stitched guidebook</li>
+            </ul>
+            <button type="button" class="arch-cta" data-select-box="tarot_set">
+              <span data-i18n="configure_this">Configure This Line</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Supporting Outer Packaging Capabilities -->
+      <div class="supporting-strip reveal">
+        <div>
+          <div class="supporting-copy-k" data-i18n="sup_k">COMPLEMENTARY OUTER PACKAGING</div>
+          <h3 class="supporting-copy-t" data-i18n="sup_t">Need Retail Cartons or Transit Mailers Too?</h3>
+          <p class="supporting-copy-p" data-i18n="sup_p">We also run FSC folding cartons and E-flute mailers so your vessel labels, rigid boxes, or tarot editions ship in matching branded outer cartons.</p>
+        </div>
+        <div class="supporting-items">
+          <button type="button" class="support-mini" data-select-box="carton">
+            <img src="box2.webp" alt="Luxury embossed folding carton" loading="lazy" />
+            <div>
+              <div class="support-mini-name" data-i18n="opt_carton">Luxury Folding Carton</div>
+              <div class="support-mini-sub">350–400gsm FSC · 500 MOQ</div>
+            </div>
+            <span class="support-mini-arrow">&rarr;</span>
+          </button>
+          <button type="button" class="support-mini" data-select-box="mailer">
+            <img src="box1.webp" alt="Corrugated mailer box" loading="lazy" />
+            <div>
+              <div class="support-mini-name" data-i18n="opt_mailer">Corrugated Mailer</div>
+              <div class="support-mini-sub">E / B-Flute · 500 MOQ</div>
+            </div>
+            <span class="support-mini-arrow">&rarr;</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -1412,11 +1671,11 @@
     <div class="container">
       <div class="section-header reveal">
         <div>
-          <div class="eyebrow" data-i18n="fin_eyebrow">02 / Material &amp; Finish Lab</div>
-          <h2 class="section-title" data-i18n-html="fin_title">Tactile <em>Surface Craft</em></h2>
+          <div class="eyebrow" data-i18n="fin_eyebrow">02 / Material &amp; Surface Craft Lab</div>
+          <h2 class="section-title" data-i18n-html="fin_title">Tactile <em>Details</em> That Close the Sale</h2>
         </div>
         <p class="section-lead" data-i18n="fin_lead">
-          Hover or tap each swatch to inspect optical behavior. Every finish is executed in-house with calibrated dies for repeatable batch consistency.
+          Hover or tap any swatch to preview surface sheen and automatically attach it to your Bespoke Brief below.
         </p>
       </div>
 
@@ -1426,9 +1685,33 @@
             <span class="plate-foil-mark">APEX</span>
           </div>
           <div>
-            <div class="swatch-code">FINISH 01 / METALLIC</div>
+            <div class="swatch-code">CRAFT 01 / METALLIC FOIL</div>
             <h3 class="swatch-title" data-i18n="f1_title">Hot Foil Stamping</h3>
-            <p class="swatch-desc" data-i18n="f1_desc">Brass-die stamped satin champagne gold, copper, or matte silver foils with razor-sharp hairlines down to 0.25mm.</p>
+            <p class="swatch-desc" data-i18n="f1_desc">Brass-die stamped satin champagne gold, copper, or matte silver foils on paperboards and tarot backs with hairlines down to 0.25mm.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card reveal" data-toggle-finish="metal_etch">
+          <div class="swatch-plate plate-metal">
+            <span class="plate-metal-badge">BRUSHED BRASS</span>
+          </div>
+          <div>
+            <div class="swatch-code">CRAFT 02 / VESSEL PLAQUES</div>
+            <h3 class="swatch-title" data-i18n="f5_title">Metal Etching &amp; Brushing</h3>
+            <p class="swatch-desc" data-i18n="f5_desc">Micro-etched hairline grain and recessed emblem relief in aluminum or brass—pre-curved to hug glass perfume bottles and candle jars.</p>
+          </div>
+        </div>
+
+        <div class="swatch-card reveal" data-toggle-finish="gilded_edge">
+          <div class="swatch-plate plate-gilded">
+            <div class="plate-gilded-deck">
+              <span class="plate-gilded-mark">GILDED 350G</span>
+            </div>
+          </div>
+          <div>
+            <div class="swatch-code">CRAFT 03 / CARD EDITIONS</div>
+            <h3 class="swatch-title" data-i18n="f6_title">Gilded Edges &amp; Black-Core</h3>
+            <p class="swatch-desc" data-i18n="f6_desc">Smooth-shuffle 350gsm opaque black-core card stock sealed with anti-scratch matte velvet film and shimmering metallic gilded edges.</p>
           </div>
         </div>
 
@@ -1437,7 +1720,7 @@
             <span class="plate-deboss-mark">APEX</span>
           </div>
           <div>
-            <div class="swatch-code">FINISH 02 / RELIEF</div>
+            <div class="swatch-code">CRAFT 04 / SCULPTED RELIEF</div>
             <h3 class="swatch-title" data-i18n="f2_title">Blind Debossing</h3>
             <p class="swatch-desc" data-i18n="f2_desc">Deep sculpted relief pressed directly into cotton or uncoated specialty board—quiet luxury felt immediately in hand.</p>
           </div>
@@ -1448,9 +1731,9 @@
             <span class="plate-uv-mark">SPOT UV</span>
           </div>
           <div>
-            <div class="swatch-code">FINISH 03 / CONTRAST</div>
+            <div class="swatch-code">CRAFT 05 / LIGHT CONTRAST</div>
             <h3 class="swatch-title" data-i18n="f3_title">Soft-Touch &amp; Spot UV</h3>
-            <p class="swatch-desc" data-i18n="f3_desc">Velvet matte lamination paired with raised high-gloss UV accents that catch light only on your emblem and typography.</p>
+            <p class="swatch-desc" data-i18n="f3_desc">Velvet matte lamination paired with raised high-gloss UV accents that catch light selectively across emblems and linework.</p>
           </div>
         </div>
 
@@ -1459,7 +1742,7 @@
             <span class="plate-linen-mark">100% FSC PULP</span>
           </div>
           <div>
-            <div class="swatch-code">FINISH 04 / SUSTAINABLE</div>
+            <div class="swatch-code">CRAFT 06 / ECO FITMENTS</div>
             <h3 class="swatch-title" data-i18n="f4_title">Linen &amp; Molded Pulp</h3>
             <p class="swatch-desc" data-i18n="f4_desc">Dyed-through woven specialty wraps matched with custom-tooled biodegradable bagasse and paper pulp shock trays.</p>
           </div>
@@ -1477,42 +1760,42 @@
           <h2 class="section-title" data-i18n-html="case_title">Engineered by <em>Category</em></h2>
         </div>
         <p class="section-lead" data-i18n="case_lead">
-          Each category carries distinct fragility, moisture, and unboxing dynamics. Inspect how we tailor board grades and inserts across four core niches.
+          Each niche demands exact tolerances—from heat-safe candle adhesives to zero-warp card shuffling and flat-pack shipping economics. Explore four signature benchmarks.
         </p>
       </div>
 
       <div class="case-tabs reveal" role="tablist">
-        <button type="button" class="case-tab active" data-case="skincare" data-i18n="tab_skincare">Clean Skincare</button>
-        <button type="button" class="case-tab" data-case="coffee" data-i18n="tab_coffee">Specialty Coffee</button>
-        <button type="button" class="case-tab" data-case="dtc" data-i18n="tab_dtc">DTC Subscription</button>
-        <button type="button" class="case-tab" data-case="gifting" data-i18n="tab_gifting">Luxury Gifting</button>
+        <button type="button" class="case-tab active" data-case="fragrance" data-i18n="tab_fragrance">Perfume &amp; Candles</button>
+        <button type="button" class="case-tab" data-case="tarot" data-i18n="tab_tarot">Tarot &amp; Oracle Decks</button>
+        <button type="button" class="case-tab" data-case="skincare" data-i18n="tab_skincare">Botanical Skincare</button>
+        <button type="button" class="case-tab" data-case="gifting" data-i18n="tab_gifting">Collapsible Gift Sets</button>
       </div>
 
       <div class="case-stage reveal">
         <div class="case-image-wrap" id="caseImageWrap">
-          <img src="scene1.webp" id="caseImg" alt="Packaging case study" />
+          <img src="metal-label.webp" id="caseImg" alt="Packaging case study" />
         </div>
         <div class="case-info">
           <div>
-            <div class="case-cat" id="caseCat">BOTANICAL SKINCARE / RIGID &amp; CARTON</div>
-            <h3 class="case-title" id="caseTitle">Glass Dropper Protection Meets Quiet Luxury</h3>
-            <p class="case-summary" id="caseSummary">Heavy amber glass serum bottles demand zero-rattle shock absorption without plastic foam. We paired 400gsm uncoated cotton-touch cartons with precision molded pulp cradles.</p>
+            <div class="case-cat" id="caseCat">NICHE FRAGRANCE &amp; CANDLE / METAL PLAQUES</div>
+            <h3 class="case-title" id="caseTitle">Curved Brushed Brass Plaques for Glass &amp; Ceramic Vessels</h3>
+            <p class="case-summary" id="caseSummary">Paper stickers peel under candle heat and perfume mist. We produce pre-curved 0.4mm brushed brass and aluminum plaques with heat-resistant 3M adhesive—shipping lightweight from 100 pieces per SKU.</p>
             <div class="case-metrics">
               <div>
-                <div class="case-metric-k" data-i18n="cm_board">Board Spec</div>
-                <div class="case-metric-v" id="caseBoard">400gsm FSC Tactile Board</div>
+                <div class="case-metric-k" data-i18n="cm_board">Material Spec</div>
+                <div class="case-metric-v" id="caseBoard">0.4mm Brushed Brass / Aluminum</div>
               </div>
               <div>
-                <div class="case-metric-k" data-i18n="cm_finish">Key Finish</div>
-                <div class="case-metric-v" id="caseFinish">Champagne Foil + Blind Deboss</div>
+                <div class="case-metric-k" data-i18n="cm_finish">Key Craft</div>
+                <div class="case-metric-v" id="caseFinish">Micro-Etched Border + Pre-Curved Fit</div>
               </div>
               <div>
-                <div class="case-metric-k" data-i18n="cm_insert">Inner Fitment</div>
-                <div class="case-metric-v" id="caseInsert">Biodegradable Molded Pulp</div>
+                <div class="case-metric-k" data-i18n="cm_insert">Adhesive / Fitment</div>
+                <div class="case-metric-v" id="caseInsert">Heat-Proof 3M 467MP / 468MP</div>
               </div>
               <div>
                 <div class="case-metric-k" data-i18n="cm_moq">Pilot Volume</div>
-                <div class="case-metric-v" id="caseMoq">From 500 pcs · 7-Day Sample</div>
+                <div class="case-metric-v" id="caseMoq">From 100 pcs · Air-Light Shipping</div>
               </div>
             </div>
           </div>
@@ -1531,10 +1814,10 @@
       <div class="section-header reveal">
         <div>
           <div class="eyebrow" data-i18n="fac_eyebrow">04 / Source Workshop &amp; QC</div>
-          <h2 class="section-title" data-i18n-html="fac_title">Direct Press, <em>White-Glove</em> QC</h2>
+          <h2 class="section-title" data-i18n-html="fac_title">Direct Presses, <em>White-Glove</em> QC</h2>
         </div>
         <p class="section-lead" data-i18n="fac_lead">
-          No blind brokering. Every production run is color-calibrated on multi-color offset presses and inspected edge-by-edge prior to export packing.
+          No blind brokering. From multi-color offset card presses and rigid box mounting to metal plaque curvature audits, every batch passes piece-level inspection before export packing.
         </p>
       </div>
 
@@ -1543,14 +1826,14 @@
           <img src="factory1.webp" alt="High-speed multi-color offset printing press floor" loading="lazy" />
           <div class="factory-caption">
             <span>PRESS FLOOR 01</span>
-            <span data-i18n="fac_cap1">Multi-Color High-Speed Offset &amp; Pantone Calibration</span>
+            <span data-i18n="fac_cap1">Multi-Color Offset Presses &amp; Pantone Calibration</span>
           </div>
         </div>
         <div class="factory-photo tall">
           <img src="factory2.webp" alt="White-glove inspector verifying gold foil and embossed corners" loading="lazy" />
           <div class="factory-caption">
             <span>QC BENCH 02</span>
-            <span data-i18n="fac_cap2">100% Manual Foil Alignment &amp; Corner Glue Audit</span>
+            <span data-i18n="fac_cap2">100% Manual Foil, Gilded Edge &amp; Metal Plaque Audit</span>
           </div>
         </div>
       </div>
@@ -1558,23 +1841,23 @@
       <div class="process-row reveal">
         <div class="process-step">
           <div class="process-num">STEP 01</div>
-          <h3 class="process-title" data-i18n="p1_title">Free 3D Dieline</h3>
-          <p class="process-desc" data-i18n="p1_desc">Send your bottle or product dimensions; our structural engineers return an exact CAD dieline within 24 hours.</p>
+          <h3 class="process-title" data-i18n="p1_title">Free CAD Dieline</h3>
+          <p class="process-desc" data-i18n="p1_desc">Share your bottle diameter, card count, or box size; our engineers send exact print-ready dielines within 24 hours.</p>
         </div>
         <div class="process-step">
           <div class="process-num">STEP 02</div>
-          <h3 class="process-title" data-i18n="p2_title">5–7 Day Physical Sample</h3>
-          <p class="process-desc" data-i18n="p2_desc">Approve paper weight, magnetic snap, and color fidelity in your own hands before committing to mass production.</p>
+          <h3 class="process-title" data-i18n="p2_title">5–7 Day Physical Proof</h3>
+          <p class="process-desc" data-i18n="p2_desc">Test metal curve adhesion, card shuffle snap, and magnetic fold precision in your own hands prior to mass runs.</p>
         </div>
         <div class="process-step">
           <div class="process-num">STEP 03</div>
-          <h3 class="process-title" data-i18n="p3_title">Press &amp; Edge QC</h3>
-          <p class="process-desc" data-i18n="p3_desc">Dedicated production scheduling from 500 pcs upward, with photo/video QC reports sent prior to sealing cartons.</p>
+          <h3 class="process-title" data-i18n="p3_title">Small-Batch Press QC</h3>
+          <p class="process-desc" data-i18n="p3_desc">Dedicated production runs from 100 labels or 300 boxes/decks upward, backed by pre-shipment photo &amp; video QC.</p>
         </div>
         <div class="process-step">
           <div class="process-num">STEP 04</div>
           <h3 class="process-title" data-i18n="p4_title">Global DDP Delivery</h3>
-          <p class="process-desc" data-i18n="p4_desc">Delivered Duty Paid straight to your US, UK, EU, or AU studio or 3PL warehouse—customs clearance handled end to end.</p>
+          <p class="process-desc" data-i18n="p4_desc">Delivered Duty Paid straight to your US, UK, EU, or AU studio or Kickstarter fulfillment center—customs cleared end to end.</p>
         </div>
       </div>
     </div>
@@ -1589,34 +1872,46 @@
           <h2 class="section-title" data-i18n-html="stu_title">Configure &amp; Request <em>Source Quote</em></h2>
         </div>
         <p class="section-lead" data-i18n="stu_lead">
-          Custom paper engineering varies tightly by millimeter dimensions, board gsm, and ink coverage. Configure your brief on the left—your live specification dossier syncs automatically on the right for a 24-hour factory quote.
+          Select your product line, pilot quantity, and surface crafts on the left—your live technical dossier updates automatically on the right for an exact 24-hour DDP factory quote.
         </p>
       </div>
 
       <div class="workbench">
         <!-- Left: Interactive Configuration -->
         <div class="config-panel reveal">
-          <!-- Step 1: Structure -->
+          <!-- Step 1: Product Line -->
           <div class="config-block">
             <div class="config-heading">
-              <span class="config-label" data-i18n="cfg_s1">01. Box Architecture</span>
-              <span class="config-hint" data-i18n="cfg_s1_hint">Live-syncs preview</span>
+              <span class="config-label" data-i18n="cfg_s1">01. Select Craft Line</span>
+              <span class="config-hint" data-i18n="cfg_s1_hint">Auto-adjusts MOQ &amp; preview</span>
             </div>
-            <div class="box-options" id="boxOptions">
-              <button type="button" class="box-option active" data-box="mailer">
-                <div class="box-option-thumb"><img src="box1.webp" alt="Corrugated Mailer Box" /></div>
-                <div class="box-option-name" data-i18n="opt_mailer">Corrugated Mailer</div>
-                <div class="box-option-sub">E / B-Flute</div>
+            <div class="box-options" id="boxOptionsPrimary">
+              <button type="button" class="box-option active" data-box="rigid">
+                <div class="box-option-thumb"><img src="box3.webp" alt="Collapsible Magnetic Rigid Box" /></div>
+                <div class="box-option-name" data-i18n="opt_rigid">Collapsible Rigid Box</div>
+                <div class="box-option-sub">300–500 MOQ · Flat-Pack</div>
               </button>
+              <button type="button" class="box-option" data-box="metal_label">
+                <div class="box-option-thumb"><img src="metal-label.webp" alt="Custom Metal Perfume and Candle Label" /></div>
+                <div class="box-option-name" data-i18n="opt_metal">Custom Metal Label</div>
+                <div class="box-option-sub">100–300 MOQ · Bottle/Jar</div>
+              </button>
+              <button type="button" class="box-option" data-box="tarot_set">
+                <div class="box-option-thumb"><img src="tarot-set.webp" alt="Custom Tarot Deck and Rigid Box Set" /></div>
+                <div class="box-option-name" data-i18n="opt_tarot">Tarot &amp; Oracle Set</div>
+                <div class="box-option-sub">300–500 MOQ · Deck + Box</div>
+              </button>
+            </div>
+            <div class="box-options-secondary" id="boxOptionsSecondary">
               <button type="button" class="box-option" data-box="carton">
                 <div class="box-option-thumb"><img src="box2.webp" alt="Luxury Folding Carton" /></div>
-                <div class="box-option-name" data-i18n="opt_carton">Folding Carton</div>
-                <div class="box-option-sub">350–400gsm FSC</div>
+                <div class="box-option-name" data-i18n="opt_carton">Luxury Folding Carton</div>
+                <div class="box-option-sub">350–400gsm FSC · 500 MOQ</div>
               </button>
-              <button type="button" class="box-option" data-box="rigid">
-                <div class="box-option-thumb"><img src="box3.webp" alt="Architectural Rigid Box" /></div>
-                <div class="box-option-name" data-i18n="opt_rigid">Magnetic Rigid Box</div>
-                <div class="box-option-sub">1200g Flat-Pack</div>
+              <button type="button" class="box-option" data-box="mailer">
+                <div class="box-option-thumb"><img src="box1.webp" alt="Corrugated Mailer Box" /></div>
+                <div class="box-option-name" data-i18n="opt_mailer">Corrugated Mailer</div>
+                <div class="box-option-sub">E / B-Flute · 500 MOQ</div>
               </button>
             </div>
           </div>
@@ -1625,15 +1920,15 @@
           <div class="config-block">
             <div class="config-heading">
               <span class="config-label" data-i18n="cfg_s2">02. Estimated Quantity</span>
-              <span class="qty-value" id="qtyDisplay">500 pcs</span>
+              <span class="qty-value" id="qtyDisplay">300 pcs</span>
             </div>
             <div class="range-wrap">
               <input type="range" id="qtySlider" min="0" max="5" step="1" value="0" aria-label="Estimated quantity" />
-              <div class="qty-ticks">
-                <span data-i18n="tick_500">500 (MOQ)</span>
-                <span data-i18n="tick_2000">2,000</span>
-                <span data-i18n="tick_5000">5,000</span>
-                <span data-i18n="tick_10000">10,000+</span>
+              <div class="qty-ticks" id="qtyTicks">
+                <span>300 (MOQ)</span>
+                <span>1,000</span>
+                <span>5,000</span>
+                <span>10,000+</span>
               </div>
             </div>
           </div>
@@ -1641,12 +1936,14 @@
           <!-- Step 3: Finishes -->
           <div class="config-block">
             <div class="config-heading">
-              <span class="config-label" data-i18n="cfg_s3">03. Finishes &amp; Eco Fitments</span>
+              <span class="config-label" data-i18n="cfg_s3">03. Finishes &amp; Specialty Details</span>
               <span class="config-hint" data-i18n="cfg_s3_hint">Multi-select</span>
             </div>
             <div class="finish-chips" id="finishChips">
               <button type="button" class="finish-chip active" data-finish="fsc"><span class="dot"></span><span data-i18n="ch_fsc">100% FSC Paper</span></button>
               <button type="button" class="finish-chip" data-finish="foil"><span class="dot"></span><span data-i18n="ch_foil">Hot Foil Stamping</span></button>
+              <button type="button" class="finish-chip" data-finish="metal_etch"><span class="dot"></span><span data-i18n="ch_metal">Metal Etching + 3M Adhesive</span></button>
+              <button type="button" class="finish-chip" data-finish="gilded_edge"><span class="dot"></span><span data-i18n="ch_gilded">350g Black-Core + Gilded Edge</span></button>
               <button type="button" class="finish-chip" data-finish="emboss"><span class="dot"></span><span data-i18n="ch_emboss">Blind Deboss / Emboss</span></button>
               <button type="button" class="finish-chip" data-finish="uv"><span class="dot"></span><span data-i18n="ch_uv">Soft-Touch + Spot UV</span></button>
               <button type="button" class="finish-chip" data-finish="pulp"><span class="dot"></span><span data-i18n="ch_pulp">Molded Pulp / Paper Insert</span></button>
@@ -1669,7 +1966,7 @@
                 <span>W · mm</span>
               </div>
               <div class="dim-field">
-                <input type="number" id="dimH" min="10" max="2000" data-i18n-placeholder="ph_hei" placeholder="Height" />
+                <input type="number" id="dimH" min="1" max="2000" data-i18n-placeholder="ph_hei" placeholder="Height / Dia" />
                 <span>H · mm</span>
               </div>
             </div>
@@ -1680,15 +1977,15 @@
         <aside class="dossier-sticky reveal">
           <div class="dossier-top">
             <div class="dossier-head">
-              <span class="dossier-id" id="dossierId">BRIEF REF · AX-ML-0500</span>
+              <span class="dossier-id" id="dossierId">BRIEF REF · AX-RB-0300</span>
               <span class="dossier-status" id="dossierStatus">Low-MOQ Pilot Ready</span>
             </div>
             <div class="dossier-preview">
               <div class="dossier-thumb">
-                <img src="box1.webp" id="dossierImg" alt="Selected box preview" />
+                <img src="box3.webp" id="dossierImg" alt="Selected product preview" />
               </div>
               <div>
-                <div class="dossier-box-name" id="dossierBoxName">Corrugated Mailer Box</div>
+                <div class="dossier-box-name" id="dossierBoxName">Collapsible Magnetic Rigid Box</div>
                 <div class="dossier-finishes-line" id="dossierFinishes">100% FSC Paper</div>
               </div>
             </div>
@@ -1699,14 +1996,14 @@
               </div>
               <div>
                 <div class="d-spec-k" data-i18n="ds_bulk">Bulk Lead Time</div>
-                <div class="d-spec-v" id="dsBulk">8–10 Business Days</div>
+                <div class="d-spec-v" id="dsBulk">10–12 Business Days</div>
               </div>
               <div>
                 <div class="d-spec-k" data-i18n="ds_ship">Recommended Route</div>
-                <div class="d-spec-v" id="dsShip">DDP Express Air</div>
+                <div class="d-spec-v" id="dsShip">DDP Flat-Pack Air / Sea</div>
               </div>
               <div>
-                <div class="d-spec-k" data-i18n="ds_dieline">3D Structural Dieline</div>
+                <div class="d-spec-k" data-i18n="ds_dieline">CAD Dieline / Spec</div>
                 <div class="d-spec-v gold" data-i18n="ds_complimentary">Complimentary</div>
               </div>
             </div>
@@ -1721,7 +2018,7 @@
             <div class="form-grid">
               <div class="field">
                 <label for="inputName" data-i18n="f_name">Name &amp; Brand *</label>
-                <input type="text" id="inputName" name="name" required data-i18n-placeholder="ph_name" placeholder="e.g. Elena / Solis Botanicals" />
+                <input type="text" id="inputName" name="name" required data-i18n-placeholder="ph_name" placeholder="e.g. Elena / Solis Fragrance" />
               </div>
               <div class="field">
                 <label for="inputEmail" data-i18n="f_email">Work Email *</label>
@@ -1732,8 +2029,8 @@
                 <input type="text" id="inputCountry" name="country" data-i18n-placeholder="ph_country" placeholder="e.g. United States (90210), UK, Germany, Australia" />
               </div>
               <div class="field full">
-                <label for="inputNotes" data-i18n="f_notes">Product Link or Notes (Optional)</label>
-                <textarea id="inputNotes" name="notes" rows="1" data-i18n-placeholder="ph_notes" placeholder="Share a product URL, artwork readiness, or target launch date..."></textarea>
+                <label for="inputNotes" data-i18n="f_notes">Product Link, Card Count or Vessel Notes (Optional)</label>
+                <textarea id="inputNotes" name="notes" rows="1" data-i18n-placeholder="ph_notes" placeholder="Share a bottle diameter, card count (e.g. 78 cards + guidebook), or target launch date..."></textarea>
               </div>
             </div>
 
@@ -1756,7 +2053,7 @@
         <div>
           <div class="footer-brand">ATELIER APEX</div>
           <p class="footer-meta" data-i18n="footer_desc">
-            ApexPaper Studio — Source-direct custom paper packaging partner for independent skincare, specialty coffee, fragrance, and lifestyle brands worldwide.
+            Atelier Apex Studio — Source-direct collapsible magnetic rigid boxes, custom fragrance &amp; candle metal plaques, and indie tarot &amp; oracle rigid deck sets for independent brands worldwide.
           </p>
         </div>
         <div class="footer-contact">
@@ -1765,8 +2062,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 ATELIER APEX / APEXPAPER STUDIO</span>
-        <span data-i18n="footer_cert">FSC® CERTIFIED STOCK · 500 PCS MOQ · GLOBAL DDP</span>
+        <span>&copy; 2026 ATELIER APEX STUDIO</span>
+        <span data-i18n="footer_cert">LOW MOQ 100–500 · 5–7 DAY SAMPLES · GLOBAL DDP</span>
       </div>
     </div>
   </footer>
@@ -1774,114 +2071,145 @@
   <script>
     (function () {
       const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxoNAZQSerlK7YSdQBQGh2UTN6W5yl-Y0Sjh3wtRooUm3suvYp7zDns7Sc-vhTwdbUTmw/exec';
-      const QTY_TIERS = [500, 1000, 2000, 3000, 5000, 10000];
+
+      const HERO_SLIDES = [
+        {
+          img: 'scene1.webp',
+          en: { code: 'FIG. 01 — COLLAPSIBLE RIGID', text: 'FSC® Linen Stock · 65–70% Freight Volume Saved' },
+          zh: { code: 'FIG. 01 — 折叠磁吸精装礼盒', text: 'FSC® 特种布纹纸 · 平铺运输省 65–70% 运费' }
+        },
+        {
+          img: 'metal-label.webp',
+          en: { code: 'FIG. 02 — BESPOKE METAL PLAQUES', text: 'Pre-Curved Brushed Brass · From 100 pcs MOQ' },
+          zh: { code: 'FIG. 02 — 香水与蜡烛金属标牌', text: '预弯弧面拉丝黄铜 · 100 枚起轻量化空运' }
+        },
+        {
+          img: 'scene-tarot.webp',
+          en: { code: 'FIG. 03 — TAROT & ORACLE EDITIONS', text: '350g Black-Core · Gilded Edges & Rigid Box' },
+          zh: { code: 'FIG. 03 — 塔罗 / 神谕卡精装套装', text: '350g 进口黑芯纸 · 烫金边 + 亚麻天地盖硬盒' }
+        }
+      ];
 
       const state = {
         lang: 'en',
-        box: 'mailer',
+        box: 'rigid',
         qtyIndex: 0,
+        heroIndex: 0,
         finishes: new Set(['fsc']),
-        activeCase: 'skincare',
+        activeCase: 'fragrance',
         isSubmitting: false
       };
 
       const I18N = {
         en: {
-          doc_title: 'ATELIER APEX — Architectural Paper Packaging Studio',
-          nav_arch: 'Architectures',
-          nav_finishes: 'Finishes',
+          doc_title: 'ATELIER APEX — Bespoke Packaging, Metal Plaques & Tarot Editions',
+          nav_arch: 'Craft Lines',
+          nav_finishes: 'Finishes Lab',
           nav_cases: 'Case Studies',
           nav_atelier: 'Source Atelier',
           nav_studio: 'Bespoke Studio',
           nav_quote: 'Request Brief',
-          hero_eyebrow: 'Source-Direct Packaging Atelier',
-          hero_title: 'Architectural <em>Paper</em><br/>Crafted for Brands.',
-          hero_desc: 'Direct from our ISO-grade packaging presses to your doorstep. We engineer FSC-certified mailers, embossed folding cartons, and collapsible rigid gift boxes—starting at 500 pcs with 5–7 day physical sampling and global DDP delivery.',
+          hero_eyebrow: 'Source-Direct Packaging & Editions Atelier',
+          hero_title: 'Tactile <em>Craft</em><br/>for Independent Brands.',
+          hero_desc: 'Direct from our source presses and metal-etching benches to your studio. We craft flat-pack magnetic rigid boxes, curved brushed metal labels for perfume & candle vessels, and indie tarot & oracle rigid sets—with agile low MOQs and global DDP delivery.',
+          hp_1: '01 · Collapsible Rigid Boxes',
+          hp_2: '02 · Custom Metal Labels',
+          hp_3: '03 · Tarot & Oracle Sets',
           hero_cta_primary: 'Configure Your Brief',
-          hero_cta_secondary: 'Explore Structures',
-          hero_badge: 'FSC® Textured Stock · Custom Molded Pulp',
-          stat1_num: '500 pcs',
-          stat1_label: 'Flexible Low MOQ',
+          hero_cta_secondary: 'Explore Three Lines',
+          stat1_num: '100–500',
+          stat1_label: 'Agile Pilot MOQ (Labels & Sets)',
           stat2_num: '5–7 Days',
           stat2_label: 'Physical Press Sample',
-          stat3_label: 'Certified Sustainable Stock',
+          stat3_num: 'Up to 70%',
+          stat3_label: 'Flat-Pack Freight Volume Saved',
           stat4_num: 'Global DDP',
           stat4_label: 'Customs-Cleared Door Delivery',
-          arch_eyebrow: '01 / Structural Systems',
-          arch_title: 'Three Core <em>Architectures</em>',
-          arch_lead: 'Every box is engineered around your exact product tolerances—never off-the-shelf templates. Select any architecture below to pre-load it into our Bespoke Studio.',
-          b1_tag: 'DTC & Subscription Commerce',
-          b1_title: 'Corrugated Mailer Boxes',
-          b1_desc: 'High-crush E-flute and B-flute boards engineered for brutal transit without outer cartons. Supports rich double-sided Pantone and CMYK interior unboxing reveals.',
-          b1_s1: 'Double-sided inside & outside precision print',
-          b1_s2: 'Self-locking dust flaps, zero tape required',
-          b1_s3: 'Natural kraft, matte white, or dyed forest board',
-          b2_tag: 'Skincare, Serum & Specialty Coffee',
-          b2_title: 'Luxury Folding Cartons',
-          b2_desc: 'Crisp retail shelf presence crafted from 350g–400g FSC ivory and tactile specialty paperboards, elevated with micro-embossing, hot foil, and pinpoint spot UV.',
-          b2_s1: 'Tight-register hot foil & multi-level blind emboss',
-          b2_s2: 'Auto-lock bottom or protective bottle neck collar',
-          b2_s3: 'Ships completely flat for ultra-low air freight',
-          b3_tag: 'Flagship Sets & Luxury Gifting',
-          b3_title: 'Architectural Rigid Boxes',
-          b3_desc: '1200g greyboard wrapped in woven specialty linen with concealed neodymium magnets. Engineered to ship flat—cutting international ocean freight volume by up to 65%.',
-          b3_s1: 'Collapsible flat-pack saves 65% freight volume',
-          b3_s2: '100% plastic-free molded pulp or kraft inserts',
-          b3_s3: 'Zero-bubble 90° V-grooved architectural edges',
-          configure_this: 'Configure This Structure',
-          fin_eyebrow: '02 / Material & Finish Lab',
-          fin_title: 'Tactile <em>Surface Craft</em>',
-          fin_lead: 'Hover or tap each swatch to inspect optical behavior. Every finish is executed in-house with calibrated dies for repeatable batch consistency.',
+          arch_eyebrow: '01 / Signature Craft Lines',
+          arch_title: 'Three Flagship <em>Specialties</em>',
+          arch_lead: 'Engineered for emerging niche brands, independent perfumers, and tarot creators who demand museum-grade details without factory-scale minimums. Select any line to load its live configurator.',
+          p1_moq: 'MOQ 300–500 PCS',
+          p2_moq: 'MOQ 100–300 PCS',
+          p3_moq: 'MOQ 300–500 SETS',
+          b1_tag: 'Flagship Gifting & Skincare Sets',
+          b1_title: 'Collapsible Magnetic Boxes',
+          b1_desc: '1200g rigid greyboard wrapped in stock dyed specialty linen with concealed neodymium magnets. Ships completely flat and pops upright in 3 seconds—slashing volumetric air & sea freight by 65–70%.',
+          b1_s1: 'Public die-lines eliminate costly new offset setup fees',
+          b1_s2: 'Stock textured paper + crisp one-color foil or blind deboss',
+          b1_s3: 'Plastic-free molded pulp or precision kraft paper cradles',
+          b2_tag: 'Niche Fragrance & Scented Candles',
+          b2_title: 'Custom Metal Vessel Labels',
+          b2_desc: 'Precision-etched and embossed aluminum, satin brass, or antique bronze plaques tailored for glass perfume bottles and ceramic candle jars. Ultra-lightweight for effortless air courier delivery.',
+          b2_s1: 'Pre-curved profile available for seamless cylindrical fit',
+          b2_s2: 'Heat-resistant & fragrance-oil-proof 3M industrial backing',
+          b2_s3: 'Brushed satin, mirror gold, pewter, or debossed enamel fill',
+          b3_tag: 'Indie Creators & Kickstarter Editions',
+          b3_title: 'Tarot & Oracle Rigid Sets',
+          b3_desc: 'Complete collector editions printed and assembled under one roof: snappy 350gsm black-core cards with velvet lamination and gilded edges, nestled inside a bespoke two-piece rigid lid-and-base box.',
+          b3_s1: '350gsm German/import black-core stock with zero light bleed',
+          b3_s2: 'Satin gold, matte black, or holographic gilded card edges',
+          b3_s3: 'Snug two-piece rigid box, satin ribbon pull & stitched guidebook',
+          configure_this: 'Configure This Line',
+          sup_k: 'COMPLEMENTARY OUTER PACKAGING',
+          sup_t: 'Need Retail Cartons or Transit Mailers Too?',
+          sup_p: 'We also run FSC folding cartons and E-flute mailers so your vessel labels, rigid boxes, or tarot editions ship in matching branded outer cartons.',
+          fin_eyebrow: '02 / Material & Surface Craft Lab',
+          fin_title: 'Tactile <em>Details</em> That Close the Sale',
+          fin_lead: 'Hover or tap any swatch to preview surface sheen and automatically attach it to your Bespoke Brief below.',
           f1_title: 'Hot Foil Stamping',
-          f1_desc: 'Brass-die stamped satin champagne gold, copper, or matte silver foils with razor-sharp hairlines down to 0.25mm.',
+          f1_desc: 'Brass-die stamped satin champagne gold, copper, or matte silver foils on paperboards and tarot backs with hairlines down to 0.25mm.',
+          f5_title: 'Metal Etching & Brushing',
+          f5_desc: 'Micro-etched hairline grain and recessed emblem relief in aluminum or brass—pre-curved to hug glass perfume bottles and candle jars.',
+          f6_title: 'Gilded Edges & Black-Core',
+          f6_desc: 'Smooth-shuffle 350gsm opaque black-core card stock sealed with anti-scratch matte velvet film and shimmering metallic gilded edges.',
           f2_title: 'Blind Debossing',
           f2_desc: 'Deep sculpted relief pressed directly into cotton or uncoated specialty board—quiet luxury felt immediately in hand.',
           f3_title: 'Soft-Touch & Spot UV',
-          f3_desc: 'Velvet matte lamination paired with raised high-gloss UV accents that catch light only on your emblem and typography.',
+          f3_desc: 'Velvet matte lamination paired with raised high-gloss UV accents that catch light selectively across emblems and linework.',
           f4_title: 'Linen & Molded Pulp',
           f4_desc: 'Dyed-through woven specialty wraps matched with custom-tooled biodegradable bagasse and paper pulp shock trays.',
           case_eyebrow: '03 / Sector Applications',
           case_title: 'Engineered by <em>Category</em>',
-          case_lead: 'Each category carries distinct fragility, moisture, and unboxing dynamics. Inspect how we tailor board grades and inserts across four core niches.',
-          tab_skincare: 'Clean Skincare',
-          tab_coffee: 'Specialty Coffee',
-          tab_dtc: 'DTC Subscription',
-          tab_gifting: 'Luxury Gifting',
-          cm_board: 'Board Spec',
-          cm_finish: 'Key Finish',
-          cm_insert: 'Inner Fitment',
+          case_lead: 'Each niche demands exact tolerances—from heat-safe candle adhesives to zero-warp card shuffling and flat-pack shipping economics. Explore four signature benchmarks.',
+          tab_fragrance: 'Perfume & Candles',
+          tab_tarot: 'Tarot & Oracle Decks',
+          tab_skincare: 'Botanical Skincare',
+          tab_gifting: 'Collapsible Gift Sets',
+          cm_board: 'Material Spec',
+          cm_finish: 'Key Craft',
+          cm_insert: 'Adhesive / Fitment',
           cm_moq: 'Pilot Volume',
           case_cta: 'Build Similar Brief',
           fac_eyebrow: '04 / Source Workshop & QC',
-          fac_title: 'Direct Press, <em>White-Glove</em> QC',
-          fac_lead: 'No blind brokering. Every production run is color-calibrated on multi-color offset presses and inspected edge-by-edge prior to export packing.',
-          fac_cap1: 'Multi-Color High-Speed Offset & Pantone Calibration',
-          fac_cap2: '100% Manual Foil Alignment & Corner Glue Audit',
-          p1_title: 'Free 3D Dieline',
-          p1_desc: 'Send your bottle or product dimensions; our structural engineers return an exact CAD dieline within 24 hours.',
-          p2_title: '5–7 Day Physical Sample',
-          p2_desc: 'Approve paper weight, magnetic snap, and color fidelity in your own hands before committing to mass production.',
-          p3_title: 'Press & Edge QC',
-          p3_desc: 'Dedicated production scheduling from 500 pcs upward, with photo/video QC reports sent prior to sealing cartons.',
+          fac_title: 'Direct Presses, <em>White-Glove</em> QC',
+          fac_lead: 'No blind brokering. From multi-color offset card presses and rigid box mounting to metal plaque curvature audits, every batch passes piece-level inspection before export packing.',
+          fac_cap1: 'Multi-Color Offset Presses & Pantone Calibration',
+          fac_cap2: '100% Manual Foil, Gilded Edge & Metal Plaque Audit',
+          p1_title: 'Free CAD Dieline',
+          p1_desc: 'Share your bottle diameter, card count, or box size; our engineers send exact print-ready dielines within 24 hours.',
+          p2_title: '5–7 Day Physical Proof',
+          p2_desc: 'Test metal curve adhesion, card shuffle snap, and magnetic fold precision in your own hands prior to mass runs.',
+          p3_title: 'Small-Batch Press QC',
+          p3_desc: 'Dedicated production runs from 100 labels or 300 boxes/decks upward, backed by pre-shipment photo & video QC.',
           p4_title: 'Global DDP Delivery',
-          p4_desc: 'Delivered Duty Paid straight to your US, UK, EU, or AU studio or 3PL warehouse—customs clearance handled end to end.',
+          p4_desc: 'Delivered Duty Paid straight to your US, UK, EU, or AU studio or Kickstarter fulfillment center—customs cleared end to end.',
           stu_eyebrow: '05 / Bespoke Brief Studio',
           stu_title: 'Configure & Request <em>Source Quote</em>',
-          stu_lead: 'Custom paper engineering varies tightly by millimeter dimensions, board gsm, and ink coverage. Configure your brief on the left—your live specification dossier syncs automatically on the right for a 24-hour factory quote.',
-          cfg_s1: '01. Box Architecture',
-          cfg_s1_hint: 'Live-syncs preview',
+          stu_lead: 'Select your product line, pilot quantity, and surface crafts on the left—your live technical dossier updates automatically on the right for an exact 24-hour DDP factory quote.',
+          cfg_s1: '01. Select Craft Line',
+          cfg_s1_hint: 'Auto-adjusts MOQ & preview',
+          opt_rigid: 'Collapsible Rigid Box',
+          opt_metal: 'Custom Metal Label',
+          opt_tarot: 'Tarot & Oracle Set',
+          opt_carton: 'Luxury Folding Carton',
           opt_mailer: 'Corrugated Mailer',
-          opt_carton: 'Folding Carton',
-          opt_rigid: 'Magnetic Rigid Box',
           cfg_s2: '02. Estimated Quantity',
-          tick_500: '500 (MOQ)',
-          tick_2000: '2,000',
-          tick_5000: '5,000',
-          tick_10000: '10,000+',
-          cfg_s3: '03. Finishes & Eco Fitments',
+          cfg_s3: '03. Finishes & Specialty Details',
           cfg_s3_hint: 'Multi-select',
           ch_fsc: '100% FSC Paper',
           ch_foil: 'Hot Foil Stamping',
+          ch_metal: 'Metal Etching + 3M Adhesive',
+          ch_gilded: '350g Black-Core + Gilded Edge',
           ch_emboss: 'Blind Deboss / Emboss',
           ch_uv: 'Soft-Touch + Spot UV',
           ch_pulp: 'Molded Pulp / Paper Insert',
@@ -1889,196 +2217,277 @@
           cfg_s4_hint: 'Optional · Millimeters (mm)',
           ph_len: 'Length',
           ph_wid: 'Width',
-          ph_hei: 'Height',
+          ph_hei: 'Height / Dia',
           ds_sample: 'Physical Sample',
           ds_bulk: 'Bulk Lead Time',
           ds_ship: 'Recommended Route',
-          ds_dieline: '3D Structural Dieline',
+          ds_dieline: 'CAD Dieline / Spec',
           ds_complimentary: 'Complimentary',
           form_auto_note: 'All selections above attach automatically to your brief.',
           f_name: 'Name & Brand *',
-          ph_name: 'e.g. Elena / Solis Botanicals',
+          ph_name: 'e.g. Elena / Solis Fragrance',
           f_email: 'Work Email *',
           f_country: 'Destination Country / Zip (For DDP Freight)',
           ph_country: 'e.g. United States (90210), UK, Germany, Australia',
-          f_notes: 'Product Link or Notes (Optional)',
-          ph_notes: 'Share a product URL, artwork readiness, or target launch date...',
+          f_notes: 'Product Link, Card Count or Vessel Notes (Optional)',
+          ph_notes: 'Share a bottle diameter, card count (e.g. 78 cards + guidebook), or target launch date...',
           f_submit: 'Send Brief for 24h Factory Quote',
           f_submitting: 'Transmitting Brief to Studio...',
-          footer_desc: 'ApexPaper Studio — Source-direct custom paper packaging partner for independent skincare, specialty coffee, fragrance, and lifestyle brands worldwide.',
+          footer_desc: 'Atelier Apex Studio — Source-direct collapsible magnetic rigid boxes, custom fragrance & candle metal plaques, and indie tarot & oracle rigid deck sets for independent brands worldwide.',
           footer_direct: 'DIRECT STUDIO DESK',
-          footer_cert: 'FSC® CERTIFIED STOCK · 500 PCS MOQ · GLOBAL DDP',
+          footer_cert: 'LOW MOQ 100–500 · 5–7 DAY SAMPLES · GLOBAL DDP',
           err_required: 'Please enter your name/brand and a valid work email so our engineers can reply.',
-          msg_success: 'Brief received. Our structural engineers have logged your specifications and will reply with a tailored DDP factory quote & dieline advice within 24 hours.',
+          msg_success: 'Brief received. Our production engineers have logged your specifications and will reply with a tailored DDP factory quote & dieline advice within 24 hours.',
           msg_timeout: 'Network response timed out. To make sure your brief is never lost, please email us directly at <a href="mailto:pandaohe10@gmail.com">pandaohe10@gmail.com</a>.',
           msg_error: 'Unable to submit right now. Please send your brief directly to <a href="mailto:pandaohe10@gmail.com">pandaohe10@gmail.com</a> for a 24-hour response.'
         },
         zh: {
-          doc_title: 'ATELIER APEX — 高定纸盒包装源头工坊',
-          nav_arch: '核心盒型',
+          doc_title: 'ATELIER APEX — 高定礼盒、金属标牌与塔罗卡牌套装源头工坊',
+          nav_arch: '三大王牌',
           nav_finishes: '工艺实验室',
           nav_cases: '行业案例',
           nav_atelier: '源头车间',
           nav_studio: '定制工作台',
           nav_quote: '获取核价',
-          hero_eyebrow: '源头直供 · 建筑级纸品包装工坊',
-          hero_title: '为独立品牌打造的<br/><em>建筑感纸盒包装</em>。',
-          hero_desc: '跳过中间商，直连国内源头纸盒印刷产线。专注 FSC 环保认证瓦楞飞机盒、精品烫金卡纸彩盒与可折叠磁吸精装礼盒——支持 500 个灵活起订、5–7 天实物打样及全球 DDP 双清包税到门。',
+          hero_eyebrow: '源头直供 · 高定包装与独立卡牌工坊',
+          hero_title: '为独立品牌打造的<br/><em>触感级工艺美学</em>。',
+          hero_desc: '跳过中间商，直连国内源头印刷产线与精密金属标牌工坊。专注可折叠磁吸精装礼盒、香水/香薰蜡烛定制弧面金属标牌，以及塔罗牌/神谕卡天地盖精装套装——支持 100～500 灵活低起订量与全球 DDP 双清包税到门。',
+          hp_1: '01 · 折叠磁吸礼盒',
+          hp_2: '02 · 香水/蜡烛金属标牌',
+          hp_3: '03 · 塔罗/神谕卡套装',
           hero_cta_primary: '进入定制工作台',
-          hero_cta_secondary: '浏览核心盒型',
-          hero_badge: 'FSC® 特种纸材 · 定制环保纸浆内托',
-          stat1_num: '500 个',
-          stat1_label: '灵活低起订量 MOQ',
+          hero_cta_secondary: '浏览三大王牌线',
+          stat1_num: '100–500',
+          stat1_label: '灵活试单起订（标牌与套装）',
           stat2_num: '5–7 天',
           stat2_label: '上机实物打样周期',
-          stat3_label: 'FSC 国际环保认证纸张',
+          stat3_num: '省 70%',
+          stat3_label: '平铺折叠国际体积运费',
           stat4_num: '全球 DDP',
           stat4_label: '双清包税直达门到门',
-          arch_eyebrow: '01 / 盒型结构体系',
-          arch_title: '三大源头 <em>核心盒型</em>',
-          arch_lead: '绝非公版现货，每一款盒子都按您的产品毫米级公差独立开刀版。点击任意盒型即可一键载入下方定制工作台。',
-          b1_tag: '跨境电商与 DTC 订阅盒',
-          b1_title: '瓦楞飞机盒',
-          b1_desc: '高强抗压 E 瓦 / B 瓦材质，无需额外套箱即可直发国际物流；支持箱体内外双面专色与四色精准满印，拉满开箱仪式感。',
-          b1_s1: '支持箱体内外双面潘通专色精准印刷',
-          b1_s2: '自锁防尘翼结构，免胶带优雅封箱',
-          b1_s3: '原色牛皮、哑光白瓦与通体深墨绿可选',
-          b2_tag: '纯净护肤、精华精油与精品咖啡',
-          b2_title: '精品卡纸彩盒',
-          b2_desc: '甄选 350g–400g FSC 认证高挺度白卡及肌理特种纸，搭配多层次立体击凸、精细烫金与局部 UV，打造专柜级货架辨识度。',
-          b2_s1: '0.25mm 精细烫金与多层次无墨压纹',
-          b2_s2: '自动扣底或内置防晃玻璃瓶护颈卡位',
-          b2_s3: '全平铺发货，大幅压缩国际空运体积费',
-          b3_tag: '高定礼赠套装与品牌旗舰款',
-          b3_title: '高定磁吸精装礼盒',
-          b3_desc: '1200g 高密灰板裱特种布纹纸，内置隐藏式强磁吸扣；支持可折叠平铺结构运输，直省 65% 国际海运体积运费。',
-          b3_s1: '可折叠平铺设计，节省 65% 国际海运费',
-          b3_s2: '100% 零塑环保模塑纸浆或卡纸防震内托',
-          b3_s3: '90° V 槽精准开槽，棱角笔直无气泡',
-          configure_this: '以此盒型定制核价',
-          fin_eyebrow: '02 / 纸张与触感工艺室',
-          fin_title: '触手可及的 <em>表面工艺</em>',
-          fin_lead: '将鼠标悬停或点击下方色卡体验光影细节。所有特种工艺均由自有车间精准套印，确保试单与大货品质如一。',
+          arch_eyebrow: '01 / 三大王牌产品线',
+          arch_title: '源头专攻的 <em>三大工艺</em>',
+          arch_lead: '专为独立香氛品牌、小众护肤品与 Kickstarter 塔罗/神谕卡作者打造——既享大牌级细节，又无需承担大厂高起订量。点击任意品类即可一键带入下方工作台。',
+          p1_moq: '300–500 个起订',
+          p2_moq: '100–300 枚起订',
+          p3_moq: '300–500 套起订',
+          b1_tag: '高定礼赠与独立护肤套装',
+          b1_title: '可折叠磁吸精装礼盒',
+          b1_desc: '1200g 高密灰板裱特种染色布纹纸，内置隐藏强磁吸扣；支持全平铺出货、3 秒立起成型，直省 65–70% 国际空海运体积运费。',
+          b1_s1: '提供公版结构刀版，大幅节省独立开印版费',
+          b1_s2: '库存特种肌理纸 + 单色精细烫金或无墨盲压',
+          b1_s3: '100% 零塑模塑纸浆内托或环保卡纸防震卡槽',
+          b2_tag: '小众沙龙香水与香薰蜡烛',
+          b2_title: '香水 / 蜡烛定制金属标牌',
+          b2_desc: '专为玻璃香水瓶与陶瓷香薰杯打造的精密蚀刻拉丝黄铜、铝制与古铜浮雕标牌；单枚极轻，发国际空运几乎无运费压力。',
+          b2_s1: '支持按瓶身直径预弯弧度，贴合圆柱玻璃不起翘',
+          b2_s2: '标配耐高温、抗香精挥发的 3M 工业级背胶',
+          b2_s3: '香槟拉丝金、镜面金、做旧古铜与凹刻填漆可选',
+          b3_tag: '独立插画师与众筹发行套装',
+          b3_title: '塔罗牌 / 神谕卡 + 天地盖套装',
+          b3_desc: '卡牌印刷、滚金边、精装说明书与亚麻天地盖硬盒一站式同厂交付，彻底解决独立作者多厂对接的色差与盒卡不合缝痛点。',
+          b3_s1: '350g 进口黑芯扑克纸，手感弹韧完全不透光',
+          b3_s2: '香槟金、哑黑或镭射滚金边 + 亲肤丝绒哑膜',
+          b3_s3: '精准公差天地盖硬盒、香槟丝带抽条与精装手册',
+          configure_this: '配置此产品线核价',
+          sup_k: '配套外箱延伸能力',
+          sup_t: '同时需要零售彩盒或快递飞机盒？',
+          sup_p: '我们同步配套生产 FSC 精品卡纸彩盒与高抗压瓦楞飞机盒，让您的金属标牌礼盒或塔罗套装拥有统一调性的发运外箱。',
+          fin_eyebrow: '02 / 材质与触感工艺室',
+          fin_title: '触手可及的 <em>高定表面工艺</em>',
+          fin_lead: '将鼠标悬停或点击下方色卡体验光影细节，点击即可同步勾选至下方定制工作台。',
           f1_title: '精细热烫金 / 烫银',
-          f1_desc: '采用高精密铜版热压香槟金、古铜或哑银电化铝，纤细线条最细可清晰呈现 0.25mm。',
+          f1_desc: '高精密铜版热压香槟金、古铜或哑银电化铝，纤细线条最细可清晰呈现 0.25mm。',
+          f5_title: '金属拉丝与立体蚀刻',
+          f5_desc: '细腻金属拉丝纹理叠加精密蚀刻浮雕边框，可按玻璃香水瓶与蜡烛杯弧度预成型。',
+          f6_title: '350g 黑芯纸与滚金边',
+          f6_desc: '洗牌顺滑的 350g 不透光黑芯卡纸，覆防刮丝绒哑膜并配高亮度金属滚金卡边。',
           f2_title: '立体击凸 / 无墨盲压',
-          f2_desc: '在棉质或未涂布特种纸上直接压出深邃浮雕立体感，无需多余油墨即显克制高级质感。',
+          f2_desc: '在棉质或未涂布特种纸上直接压出深邃浮雕立体感，无需多余油墨即显克制高级感。',
           f3_title: '丝绒哑膜与局部 UV',
-          f3_desc: '亲肤触感哑膜叠加局部高亮立体 UV，仅在品牌徽标处反射微光，形成极致明暗对比。',
+          f3_desc: '亲肤触感哑膜叠加局部高亮立体 UV，仅在品牌徽标与星象线条处反射微光。',
           f4_title: '特种布纹与模塑纸浆',
-          f4_desc: '通体染色布纹裱纸搭配 100% 可降解甘蔗渣模塑纸浆内托，兼顾防震保护与欧美环保合规。',
+          f4_desc: '通体染色布纹裱纸搭配 100% 可降解甘蔗渣模塑纸浆内托，兼顾防震与欧美环保合规。',
           case_eyebrow: '03 / 垂直行业方案',
-          case_title: '按品类定制 <em>结构与内托</em>',
-          case_lead: '不同品类的易碎度、防潮需求与开箱节奏截然不同。切换查看我们在四大出海高增长品类的定制落地方案。',
-          tab_skincare: '纯净护肤',
-          tab_coffee: '精品咖啡',
-          tab_dtc: 'DTC 订阅盒',
-          tab_gifting: '高定礼盒',
-          cm_board: '纸材规格',
-          cm_finish: '核心工艺',
-          cm_insert: '防震内托',
+          case_title: '按品类定制 <em>结构与工艺</em>',
+          case_lead: '从蜡烛高温防脱背胶、塔罗牌顺滑洗牌手感，到礼盒省运费折叠结构，切换查看四大出海高增长品类落地方案。',
+          tab_fragrance: '香水与香薰蜡烛',
+          tab_tarot: '塔罗 / 神谕卡套装',
+          tab_skincare: '纯净护肤礼盒',
+          tab_gifting: '折叠磁吸礼盒',
+          cm_board: '核心材质',
+          cm_finish: '关键工艺',
+          cm_insert: '背胶 / 内托配套',
           cm_moq: '试单门槛',
-          case_cta: '套用同类结构配置',
+          case_cta: '套用同类配置核价',
           fac_eyebrow: '04 / 源头产线与质检',
-          fac_title: '自有胶印产线，<em>白手套级</em> 全检',
-          fac_lead: '拒绝盲目转包。每一批订单均经多色高速胶印机校色，出货前逐只手工核验烫金对位与边角贴合度。',
+          fac_title: '自有胶印与工坊，<em>白手套级</em> 全检',
+          fac_lead: '拒绝盲目转包。从多色高速胶印校色、卡牌金边套印到金属标牌弧度与背胶检测，每批货封箱前逐项实拍品控。',
           fac_cap1: '多色高速胶印车间与潘通专色标准校色',
-          fac_cap2: '出厂前白手套手工复检烫金边缘与压纹精度',
-          p1_title: '免费 3D 刀版图',
-          p1_desc: '提供产品尺寸或链接，结构工程师 24 小时内免费出具精确 CAD 刀版图纸与材质建议。',
+          fac_cap2: '出厂前手工全检烫金对位、卡牌金边与金属标牌弧度',
+          p1_title: '免费 CAD 刀版图',
+          p1_desc: '提供瓶身直径、卡牌张数或盒体尺寸，工程师 24 小时内免费出具精确印刷刀版图。',
           p2_title: '5–7 天实物打样',
-          p2_desc: '大货投产前先收实物样盒，亲手验收纸张挺度、磁吸手感与印刷色彩准确度。',
-          p3_title: '排产与出货全检',
-          p3_desc: '500 个起享独立排产标准，封箱前提供高清实拍与视频质检报告确认放行。',
+          p2_desc: '大货前亲手实测金属标牌贴合弧度、卡牌洗牌手感与磁吸盒折叠阻尼。',
+          p3_title: '小批量专机品控',
+          p3_desc: '100 枚标牌 / 300 套礼盒卡牌起享同等品控标准，发货前提供高清质检照片与视频。',
           p4_title: '全球 DDP 双清到门',
-          p4_desc: '覆盖美、英、欧、澳全境，包税清关直达您的海外工作室或第三方海外仓，全程省心。',
+          p4_desc: '覆盖美、英、欧、澳全境，包税清关直达工作室或众筹履约海外仓，全程省心。',
           stu_eyebrow: '05 / 一体化定制工作台',
           stu_title: '实时配置并获取 <em>24h 源头核价</em>',
-          stu_lead: '定制纸盒成本随毫米级尺寸、克重与印色面积精细波动，故不设失真的估算单价。您在左侧勾选配置，右侧高定工单将毫秒级同步，提交后 24 小时内由源头团队出具精确美金 DDP 报价。',
-          cfg_s1: '01. 选择盒子结构类型',
-          cfg_s1_hint: '右侧实拍图实时联动',
-          opt_mailer: '瓦楞飞机盒',
+          stu_lead: '在左侧选择产品线、起订量与工艺细节，右侧高定工单将自动联动匹配打样周期与最优国际物流方案，提交后 24 小时内出具精确美金 DDP 报价。',
+          cfg_s1: '01. 选择定制产品线',
+          cfg_s1_hint: '自动联动起订量与预览图',
+          opt_rigid: '折叠磁吸礼盒',
+          opt_metal: '定制金属标牌',
+          opt_tarot: '塔罗 / 神谕卡套装',
           opt_carton: '精品卡纸彩盒',
-          opt_rigid: '磁吸精装礼盒',
+          opt_mailer: '瓦楞飞机盒',
           cfg_s2: '02. 预计采购批量',
-          tick_500: '500 个 (起订)',
-          tick_2000: '2,000 个',
-          tick_5000: '5,000 个',
-          tick_10000: '10,000+ 个',
-          cfg_s3: '03. 工艺与环保内托',
+          cfg_s3: '03. 工艺与特色配件',
           cfg_s3_hint: '支持多选',
           ch_fsc: '100% FSC 环保纸材',
           ch_foil: '热烫金 / 烫银',
+          ch_metal: '金属拉丝蚀刻 + 3M 背胶',
+          ch_gilded: '350g 黑芯纸 + 滚金边',
           ch_emboss: '立体击凸 / 盲压',
           ch_uv: '丝绒哑膜 + 局部 UV',
           ch_pulp: '环保纸浆 / 卡纸内托',
-          cfg_s4: '04. 目标尺寸（长 × 宽 × 高）',
+          cfg_s4: '04. 目标尺寸（长 × 宽 × 高/直径）',
           cfg_s4_hint: '选填 · 单位毫米 (mm)',
           ph_len: '长',
           ph_wid: '宽',
-          ph_hei: '高',
+          ph_hei: '高 / 瓶径',
           ds_sample: '实物打样周期',
           ds_bulk: '预计大货货期',
           ds_ship: '推荐国际物流',
-          ds_dieline: '3D 结构刀版图',
+          ds_dieline: 'CAD 结构刀版图',
           ds_complimentary: '免费赠送',
           form_auto_note: '上方全部已选配置将自动随询盘一并发送，无需重复填写。',
           f_name: '您的称呼与品牌 *',
-          ph_name: '例如：林小姐 / 某某护肤品牌',
+          ph_name: '例如：林小姐 / 某某香氛品牌',
           f_email: '联系邮箱 *',
           f_country: '收货国家 / 地区与邮编（核算 DDP 运费）',
           ph_country: '例如：美国 (90210)、英国、德国、澳大利亚',
-          f_notes: '产品链接或补充说明（选填）',
-          ph_notes: '可附上产品网址、设计稿进度或期望收货档期...',
+          f_notes: '产品链接、卡牌张数或瓶型说明（选填）',
+          ph_notes: '可填写香水瓶直径、塔罗牌张数（如 78 张+说明书）或期望上市档期...',
           f_submit: '发送配置至源头团队（24h 核价）',
           f_submitting: '正在将定制工单发送至源头团队...',
-          footer_desc: 'ApexPaper Studio — 面向全球独立护肤、精品咖啡、香氛与生活方式品牌的源头纸盒定制工坊。',
+          footer_desc: 'Atelier Apex Studio — 面向全球独立品牌、香氛工作室与塔罗卡牌创作者的源头礼盒、金属标牌及卡牌套装定制工坊。',
           footer_direct: '源头商务直连邮箱',
-          footer_cert: 'FSC® 环保认证 · 500 个低起订量 · 全球 DDP 到门',
+          footer_cert: '100–500 低起订量 · 5–7 天打样 · 全球 DDP 到门',
           err_required: '请填写您的称呼/品牌及有效的联系邮箱，以便工程师 24 小时内回复报价。',
-          msg_success: '定制工单已送达源头团队！工程师已收到您的盒型与工艺参数，将在 24 小时内通过邮件回复精准 DDP 报价及结构建议。',
+          msg_success: '定制工单已送达源头团队！工程师已收到您的产品线与工艺参数，将在 24 小时内通过邮件回复精准 DDP 报价及刀版建议。',
           msg_timeout: '当前网络响应超时。为确保不漏单，请直接发送邮件至 <a href="mailto:pandaohe10@gmail.com">pandaohe10@gmail.com</a> 与我们联系。',
           msg_error: '暂时无法提交表单，请直接致信 <a href="mailto:pandaohe10@gmail.com">pandaohe10@gmail.com</a>，我们同样在 24 小时内响应。'
         }
       };
 
       const BOX_META = {
-        mailer: {
+        rigid: {
+          code: 'RB',
+          img: 'box3.webp',
+          tiers: [300, 500, 1000, 2000, 5000, 10000],
+          defaultFinishes: ['fsc', 'foil'],
+          en: { name: 'Collapsible Magnetic Rigid Box', unit: 'pcs', sample: '5–7 Business Days' },
+          zh: { name: '可折叠磁吸精装礼盒', unit: '个', sample: '5–7 个工作日' }
+        },
+        metal_label: {
           code: 'ML',
-          img: 'box1.webp',
-          en: { name: 'Corrugated Mailer Box', sample: '5–7 Business Days' },
-          zh: { name: '定制瓦楞飞机盒', sample: '5–7 个工作日' }
+          img: 'metal-label.webp',
+          tiers: [100, 300, 500, 1000, 3000, 5000],
+          defaultFinishes: ['metal_etch'],
+          en: { name: 'Custom Metal Vessel Label', unit: 'pcs', sample: '5–6 Business Days' },
+          zh: { name: '香水 / 蜡烛定制金属标牌', unit: '枚', sample: '5–6 个工作日' }
+        },
+        tarot_set: {
+          code: 'TR',
+          img: 'tarot-set.webp',
+          tiers: [300, 500, 1000, 2000, 3000, 5000],
+          defaultFinishes: ['fsc', 'gilded_edge', 'foil'],
+          en: { name: 'Tarot / Oracle Deck + Rigid Box Set', unit: 'sets', sample: '6–7 Business Days' },
+          zh: { name: '定制塔罗 / 神谕卡 + 天地盖套装', unit: '套', sample: '6–7 个工作日' }
         },
         carton: {
           code: 'FC',
           img: 'box2.webp',
-          en: { name: 'Luxury Folding Carton', sample: '5–7 Business Days' },
-          zh: { name: '精品卡纸彩盒', sample: '5–7 个工作日' }
+          tiers: [500, 1000, 2000, 3000, 5000, 10000],
+          defaultFinishes: ['fsc', 'emboss'],
+          en: { name: 'Luxury Folding Carton', unit: 'pcs', sample: '5–7 Business Days' },
+          zh: { name: '精品卡纸彩盒', unit: '个', sample: '5–7 个工作日' }
         },
-        rigid: {
-          code: 'RB',
-          img: 'box3.webp',
-          en: { name: 'Architectural Rigid Box', sample: '6–7 Business Days' },
-          zh: { name: '高定磁吸精装礼盒', sample: '6–7 个工作日' }
+        mailer: {
+          code: 'CM',
+          img: 'box1.webp',
+          tiers: [500, 1000, 2000, 3000, 5000, 10000],
+          defaultFinishes: ['fsc'],
+          en: { name: 'Corrugated Mailer Box', unit: 'pcs', sample: '5–7 Business Days' },
+          zh: { name: '定制瓦楞飞机盒', unit: '个', sample: '5–7 个工作日' }
         }
       };
 
       const FINISH_LABELS = {
         fsc: { en: '100% FSC Paper', zh: '100% FSC 环保纸材' },
         foil: { en: 'Hot Foil Stamping', zh: '热烫金/烫银' },
-        emboss: { en: 'Blind Deboss', zh: '立体击凸/盲压' },
+        metal_etch: { en: 'Metal Etching + 3M Adhesive', zh: '金属拉丝蚀刻+3M背胶' },
+        gilded_edge: { en: '350g Black-Core + Gilded Edge', zh: '350g黑芯纸+滚金边' },
+        emboss: { en: 'Blind Deboss / Emboss', zh: '立体击凸/盲压' },
         uv: { en: 'Soft-Touch + Spot UV', zh: '丝绒哑膜+局部UV' },
         pulp: { en: 'Molded Pulp Insert', zh: '环保纸浆/卡纸内托' }
       };
 
       const CASES = {
+        fragrance: {
+          img: 'metal-label.webp',
+          box: 'metal_label',
+          en: {
+            cat: 'NICHE FRAGRANCE & CANDLE / METAL PLAQUES',
+            title: 'Curved Brushed Brass Plaques for Glass & Ceramic Vessels',
+            summary: 'Paper stickers peel under candle heat and perfume mist. We produce pre-curved 0.4mm brushed brass and aluminum plaques with heat-resistant 3M adhesive—shipping lightweight from 100 pieces per SKU.',
+            board: '0.4mm Brushed Brass / Aluminum',
+            finish: 'Micro-Etched Border + Pre-Curved Fit',
+            insert: 'Heat-Proof 3M 467MP / 468MP',
+            moq: 'From 100 pcs · Air-Light Shipping'
+          },
+          zh: {
+            cat: '小众香水与香薰蜡烛 / 定制金属标牌',
+            title: '耐高温、贴合瓶身弧度的拉丝黄铜金属标牌',
+            summary: '普通纸标遇蜡烛发热或香水雾气极易起翘。我们按您的瓶径预弯成型 0.4mm 拉丝黄铜/铝标牌，配耐高温 3M 背胶，100 枚即可起订且空运几乎无重压。',
+            board: '0.4mm 拉丝黄铜 / 氧化铝板',
+            finish: '精密蚀刻浮雕边框 + 瓶身预弯弧度',
+            insert: '耐高温抗香精 3M 467MP/468MP',
+            moq: '100 枚起订 · 超轻量化空运直达'
+          }
+        },
+        tarot: {
+          img: 'scene-tarot.webp',
+          box: 'tarot_set',
+          en: {
+            cat: 'INDIE TAROT & ORACLE / COLLECTOR RIGID SET',
+            title: '350gsm Black-Core Gilded Decks in Linen Rigid Boxes',
+            summary: 'Built for Kickstarter creators and boutique metaphysical brands. Every set pairs smooth-shuffle black-core cards with velvet lamination, satin gold gilded edges, a stitched guidebook, and a snug two-piece rigid box.',
+            board: '350gsm Black-Core + 1200g Linen Box',
+            finish: 'Gold Foil Backs + Satin Gilded Edges',
+            insert: 'Satin Ribbon Pull + Stitched Guidebook',
+            moq: 'From 300 Sets · 7-Day Physical Proof'
+          },
+          zh: {
+            cat: '独立塔罗与神谕卡 / 天地盖收藏套装',
+            title: '350g 进口黑芯金边牌 + 亚麻天地盖一站式交付',
+            summary: '专为 Kickstarter 众筹作者与独立疗愈品牌定制。防刮丝绒哑膜黑芯牌配香槟滚金边，与同厂裱装的亚麻天地盖硬盒、抽拉丝带及精装说明书精准契合。',
+            board: '350g 黑芯纸 + 1200g 亚麻布纹硬盒',
+            finish: '牌背精细烫金 + 香槟金属滚金边',
+            insert: '丝带抽拉内托 + 同风格精装说明书',
+            moq: '300 套起订 · 7 天实物打样'
+          }
+        },
         skincare: {
           img: 'scene1.webp',
           box: 'carton',
           en: {
             cat: 'BOTANICAL SKINCARE / RIGID & CARTON',
             title: 'Glass Dropper Protection Meets Quiet Luxury',
-            summary: 'Heavy amber glass serum bottles demand zero-rattle shock absorption without plastic foam. We paired 400gsm uncoated cotton-touch cartons with precision molded pulp cradles.',
+            summary: 'Heavy amber glass serum bottles demand zero-rattle shock absorption without plastic foam. We paired 400gsm uncoated cotton-touch cartons and rigid boxes with precision molded pulp cradles.',
             board: '400gsm FSC Tactile Board',
             finish: 'Champagne Foil + Blind Deboss',
             insert: 'Biodegradable Molded Pulp',
@@ -2094,70 +2503,26 @@
             moq: '500 个起订 · 7 天实物样'
           }
         },
-        coffee: {
-          img: 'scene2.webp',
-          box: 'carton',
-          en: {
-            cat: 'SPECIALTY COFFEE / ROASTER SERIES',
-            title: 'Roastery Shelf Presence & Drip Gift Kits',
-            summary: 'Single-origin roasters need agile seasonal SKUs without massive warehousing. Our 500-pc low MOQ lets roasters launch rotating harvest editions on tactile kraft and matte dyed boards.',
-            board: '380gsm Uncoated Specialty Kraft',
-            finish: 'Matte Black Foil + Crisp Crease',
-            insert: 'Die-Cut Corrugated Dividers',
-            moq: 'From 500 pcs · Seasonal Agility'
-          },
-          zh: {
-            cat: '精品咖啡烘焙 / 挂耳与豆盒系列',
-            title: '小批量产季限定与精品咖啡礼盒方案',
-            summary: '精品烘焙商经常需要随产季推出限定豆款，传统大厂高起订量造成严重库存积压。500 个灵活起订配合特种哑光牛皮纸，轻松支撑高频上新。',
-            board: '380g 未涂布特种环保牛皮卡',
-            finish: '哑黑电化铝烫印 + 精准压痕',
-            insert: '模切环保卡纸分格内衬',
-            moq: '500 个起订 · 灵活应对产季上新'
-          }
-        },
-        dtc: {
-          img: 'box1.webp',
-          box: 'mailer',
-          en: {
-            cat: 'DTC SUBSCRIPTION / E-COMMERCE MAILERS',
-            title: 'Double-Sided Unboxing Built for Global Transit',
-            summary: 'Eliminate drab shipping cartons. Our high-crush E-flute mailers keep a discreet matte exterior while revealing vibrant custom brand storytelling inside the lid.',
-            board: 'High-Crush E-Flute Corrugated',
-            finish: 'Inside & Outside Pantone Print',
-            insert: 'Self-Locking Folding Tray',
-            moq: 'From 500 pcs · Ships Flat'
-          },
-          zh: {
-            cat: 'DTC 跨境电商 / 订阅制配送盒',
-            title: '抗暴力运输与内外双面惊喜开箱体验',
-            summary: '告别平庸素面快递箱。高抗压 E 瓦飞机盒外层保持克制低调防盗窃，开盖瞬间呈现满版品牌故事与潘通专色，让每一单复购都成为社交传播名片。',
-            board: '高强抗压 E 瓦环保瓦楞',
-            finish: '箱体内外双面专色满版印刷',
-            insert: '一体折叠自锁防晃卡位',
-            moq: '500 个起订 · 全平铺低运费'
-          }
-        },
         gifting: {
           img: 'box3.webp',
           box: 'rigid',
           en: {
             cat: 'LUXURY GIFTING / ARCHITECTURAL RIGID',
-            title: 'Collapsible Magnetic Boxes Saving 65% Freight',
-            summary: 'Traditional rigid boxes ship mostly empty air. Our precision-creased flat-pack magnetic structure folds upright in 3 seconds with hidden corner adhesives—cutting sea freight volume by 65%.',
-            board: '1200gsm Greyboard + Linen Wrap',
-            finish: 'Concealed Magnets + Gold Foil',
-            insert: 'Custom Molded Pulp / Paper Cradle',
-            moq: 'From 500 pcs · 65% Vol. Saved'
+            title: 'Collapsible Magnetic Boxes Saving 65–70% Freight',
+            summary: 'Traditional rigid boxes ship mostly empty air. Our precision-creased flat-pack magnetic structure folds upright in 3 seconds with hidden corner adhesives—cutting air & sea freight volume by up to 70%.',
+            board: '1200gsm Greyboard + Stock Linen Wrap',
+            finish: 'Concealed Magnets + One-Color Foil',
+            insert: 'Public Die-Line + Molded Pulp Cradle',
+            moq: 'From 300 pcs · 65–70% Vol. Saved'
           },
           zh: {
             cat: '高端礼赠 / 可折叠磁吸精装盒',
-            title: '3 秒折叠成型，直省 65% 国际海运费',
-            summary: '传统天地盖精装礼盒海运几乎都在运空气。我们研发的折叠磁吸结构采用隐藏式背胶与高精压槽，平铺出货节省 65% 体积运费，3 秒即可立起成型。',
-            board: '1200g 灰板裱特种深墨绿布纹纸',
-            finish: '隐藏强磁扣 + 精细香槟烫金',
-            insert: '定制米白模塑纸浆 / 环保卡槽',
-            moq: '500 个起订 · 运费直降 65%'
+            title: '3 秒折叠成型，直省 65–70% 国际体积运费',
+            summary: '传统精装盒运输几乎都在运空气。我们的折叠磁吸结构采用库存特种布纹纸与公版刀版，免去高额开版费，平铺出货直省 65–70% 空海运体积运费。',
+            board: '1200g 灰板裱库存深墨绿布纹纸',
+            finish: '隐藏强磁扣 + 单色香槟烫金',
+            insert: '公版刀版 + 环保纸浆/卡槽内托',
+            moq: '300 个起订 · 运费直降 65–70%'
           }
         }
       };
@@ -2171,6 +2536,53 @@
         navbar.classList.toggle('scrolled', window.scrollY > 36);
       }, { passive: true });
 
+      // Hero Showcase Switcher + gentle auto-cycle
+      let heroTimer = null;
+      function renderHeroSlide(index, animate) {
+        state.heroIndex = index;
+        const slide = HERO_SLIDES[index];
+        const copy = slide[state.lang];
+        const frame = qs('#heroFrame');
+
+        qsa('[data-hero-slide]').forEach((el) => {
+          el.classList.toggle('active', Number(el.dataset.heroSlide) === index);
+        });
+
+        const apply = () => {
+          qs('#heroImg').src = slide.img;
+          qs('#heroBadgeCode').textContent = copy.code;
+          qs('#heroBadgeText').textContent = copy.text;
+        };
+
+        if (animate) {
+          frame.classList.add('switching');
+          setTimeout(() => {
+            apply();
+            frame.classList.remove('switching');
+          }, 220);
+        } else {
+          apply();
+        }
+      }
+
+      function startHeroCycle() {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => {
+          renderHeroSlide((state.heroIndex + 1) % HERO_SLIDES.length, true);
+        }, 6200);
+      }
+
+      qsa('[data-hero-slide]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          renderHeroSlide(Number(btn.dataset.heroSlide), true);
+          startHeroCycle();
+        });
+      });
+
+      const heroFrameEl = qs('#heroFrame');
+      heroFrameEl.addEventListener('mouseenter', () => clearInterval(heroTimer));
+      heroFrameEl.addEventListener('mouseleave', startHeroCycle);
+
       // Intersection Observer for reveals
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -2179,7 +2591,7 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.1 });
       qsa('.reveal').forEach((el) => observer.observe(el));
 
       // Auto-grow textarea
@@ -2227,12 +2639,31 @@
       });
 
       qs('#caseCtaBtn').addEventListener('click', () => {
-        selectBox(CASES[state.activeCase].box);
+        selectBox(CASES[state.activeCase].box, true);
       });
 
+      // Sync finish chips & swatch cards UI
+      function syncFinishUI() {
+        qsa('.finish-chip').forEach((chip) => {
+          chip.classList.toggle('active', state.finishes.has(chip.dataset.finish));
+        });
+        qsa('.swatch-card').forEach((card) => {
+          card.classList.toggle('active', state.finishes.has(card.dataset.toggleFinish));
+        });
+      }
+
       // Configurator Logic
-      function selectBox(boxKey) {
+      function selectBox(boxKey, resetDefaults) {
+        if (!BOX_META[boxKey]) return;
         state.box = boxKey;
+        state.qtyIndex = 0;
+        qs('#qtySlider').value = '0';
+
+        if (resetDefaults && BOX_META[boxKey].defaultFinishes) {
+          state.finishes = new Set(BOX_META[boxKey].defaultFinishes);
+          syncFinishUI();
+        }
+
         qsa('.box-option').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.box === boxKey);
         });
@@ -2240,12 +2671,12 @@
       }
 
       qsa('.box-option').forEach((btn) => {
-        btn.addEventListener('click', () => selectBox(btn.dataset.box));
+        btn.addEventListener('click', () => selectBox(btn.dataset.box, true));
       });
 
       qsa('[data-select-box]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          selectBox(btn.dataset.selectBox);
+          selectBox(btn.dataset.selectBox, true);
           qs('#studio').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       });
@@ -2260,68 +2691,90 @@
           const key = chip.dataset.finish;
           if (state.finishes.has(key)) {
             state.finishes.delete(key);
-            chip.classList.remove('active');
           } else {
             state.finishes.add(key);
-            chip.classList.add('active');
           }
+          syncFinishUI();
           updateDossier();
         });
       });
 
-      // Clicking finish swatch in Lab also toggles & highlights
       qsa('.swatch-card').forEach((card) => {
         card.addEventListener('click', () => {
           const key = card.dataset.toggleFinish;
-          card.classList.toggle('active');
-          const chip = document.querySelector('.finish-chip[data-finish="' + key + '"]');
-          if (chip) {
-            if (card.classList.contains('active')) {
-              state.finishes.add(key);
-              chip.classList.add('active');
-            } else {
-              state.finishes.delete(key);
-              chip.classList.remove('active');
-            }
-            updateDossier();
+          if (state.finishes.has(key)) {
+            state.finishes.delete(key);
+          } else {
+            state.finishes.add(key);
           }
+          syncFinishUI();
+          updateDossier();
         });
       });
 
       function getTierMeta(qty, boxKey, lang) {
+        if (boxKey === 'metal_label') {
+          if (qty <= 300) {
+            return lang === 'en'
+              ? { status: 'Boutique Label Pilot', bulk: '7–9 Business Days', ship: 'DDP Express Air (Ultra-Light)' }
+              : { status: '小批量金属标牌试单', bulk: '7–9 个工作日', ship: 'DDP 国际空运直达（超轻）' };
+          }
+          return lang === 'en'
+            ? { status: 'Scale Plaque Production', bulk: '9–12 Business Days', ship: 'DDP Express Air Door-to-Door' }
+            : { status: '规模化标牌蚀刻排产', bulk: '9–12 个工作日', ship: 'DDP 国际空运双清到门' };
+        }
+        if (boxKey === 'tarot_set') {
+          if (qty <= 500) {
+            return lang === 'en'
+              ? { status: 'Indie Deck Launch Tier', bulk: '12–15 Business Days', ship: 'DDP Air / Fast Sea Freight' }
+              : { status: '独立卡牌首发试单档', bulk: '12–15 个工作日', ship: 'DDP 空运 / 美森快船海派' };
+          }
+          return lang === 'en'
+            ? { status: 'Kickstarter Fulfillment Tier', bulk: '15–18 Business Days', ship: 'DDP Dedicated Sea to 3PL' }
+            : { status: '众筹大货履约专线档', bulk: '15–18 个工作日', ship: 'DDP 海运专线直达海外仓' };
+        }
         const isRigid = boxKey === 'rigid';
         if (qty <= 500) {
           return lang === 'en'
-            ? { status: 'Low-MOQ Pilot Ready', bulk: '8–10 Business Days', ship: 'DDP Express Air' }
-            : { status: '灵活低起订量试单', bulk: '8–10 个工作日', ship: 'DDP 国际空运直达' };
+            ? { status: 'Low-MOQ Pilot Ready', bulk: '8–10 Business Days', ship: isRigid ? 'DDP Flat-Pack Air (70% Vol. Saved)' : 'DDP Express Air' }
+            : { status: '灵活低起订量试单', bulk: '8–10 个工作日', ship: isRigid ? 'DDP 平铺空运（省 70% 体积费）' : 'DDP 国际空运直达' };
         }
-        if (qty <= 1000) {
+        if (qty <= 2000) {
           return lang === 'en'
-            ? { status: 'Boutique Launch Tier', bulk: '10–12 Business Days', ship: isRigid ? 'DDP Flat-Pack Air / Fast Sea' : 'DDP Air / Fast Sea' }
-            : { status: '精品首发批量档', bulk: '10–12 个工作日', ship: isRigid ? 'DDP 平铺空运 / 快船海派' : 'DDP 空运 / 快船海派' };
-        }
-        if (qty <= 3000) {
-          return lang === 'en'
-            ? { status: 'Scale Production Tier', bulk: '12–15 Business Days', ship: isRigid ? 'DDP Flat-Pack Sea (65% Vol. Saved)' : 'DDP Sea Freight Door-to-Door' }
-            : { status: '规模化量产优享档', bulk: '12–15 个工作日', ship: isRigid ? 'DDP 折叠海派（省 65% 体积费）' : 'DDP 海运双清包税到门' };
+            ? { status: 'Boutique Launch Tier', bulk: '10–13 Business Days', ship: isRigid ? 'DDP Flat-Pack Fast Sea' : 'DDP Air / Fast Sea' }
+            : { status: '精品首发批量档', bulk: '10–13 个工作日', ship: isRigid ? 'DDP 折叠快船海派（省 65%）' : 'DDP 空运 / 快船海派' };
         }
         return lang === 'en'
-          ? { status: 'Direct Press Allocation', bulk: '15–18 Business Days', ship: isRigid ? 'DDP Dedicated Flat-Pack Sea' : 'DDP Dedicated Sea Freight' }
-          : { status: '专机优先排产档', bulk: '15–18 个工作日', ship: isRigid ? 'DDP 折叠海运专线（直省 65%）' : 'DDP 海运专线 / 整柜双清' };
+          ? { status: 'Direct Press Allocation', bulk: '14–18 Business Days', ship: isRigid ? 'DDP Dedicated Flat-Pack Sea' : 'DDP Dedicated Sea Freight' }
+          : { status: '专机优先排产档', bulk: '14–18 个工作日', ship: isRigid ? 'DDP 折叠海运专线（直省 65%）' : 'DDP 海运专线 / 整柜双清' };
       }
 
-      function formatQty(qty, lang) {
-        const formatted = qty === 10000 ? '10,000+' : qty.toLocaleString('en-US');
-        return lang === 'en' ? (formatted + ' pcs') : (formatted + ' 个');
+      function formatQty(qty, boxKey, lang) {
+        const box = BOX_META[boxKey];
+        const isMax = qty === box.tiers[box.tiers.length - 1];
+        const formatted = qty.toLocaleString('en-US') + (isMax ? '+' : '');
+        return formatted + ' ' + box[lang].unit;
+      }
+
+      function renderQtyTicks(boxKey, lang) {
+        const tiers = BOX_META[boxKey].tiers;
+        const picks = [tiers[0], tiers[2], tiers[4], tiers[5]];
+        const moqSuffix = lang === 'en' ? ' (MOQ)' : ' (起订)';
+        const ticksEl = qs('#qtyTicks');
+        ticksEl.innerHTML = picks.map((v, idx) => {
+          const text = v.toLocaleString('en-US') + (idx === 0 ? moqSuffix : (idx === 3 ? '+' : ''));
+          return '<span>' + text + '</span>';
+        }).join('');
       }
 
       function updateDossier() {
         const lang = state.lang;
-        const qty = QTY_TIERS[state.qtyIndex];
         const box = BOX_META[state.box];
+        const qty = box.tiers[state.qtyIndex] || box.tiers[0];
         const tier = getTierMeta(qty, state.box, lang);
 
-        qs('#qtyDisplay').textContent = formatQty(qty, lang);
+        renderQtyTicks(state.box, lang);
+        qs('#qtyDisplay').textContent = formatQty(qty, state.box, lang);
         qs('#dossierId').textContent = 'BRIEF REF · AX-' + box.code + '-' + String(qty).padStart(4, '0');
         qs('#dossierStatus').textContent = tier.status;
         qs('#dossierBoxName').textContent = box[lang].name;
@@ -2336,7 +2789,7 @@
         }
 
         const finishList = Array.from(state.finishes).map((k) => FINISH_LABELS[k][lang]);
-        const fallbackFinish = lang === 'en' ? 'Standard CMYK Print' : '标准四色印刷';
+        const fallbackFinish = lang === 'en' ? 'Standard Production Finish' : '标准定制工艺';
         qs('#dossierFinishes').textContent = finishList.length ? finishList.join(' · ') : fallbackFinish;
 
         qs('#dsSample').textContent = box[lang].sample;
@@ -2372,6 +2825,7 @@
           qs('#submitBtnText').textContent = dict.f_submitting;
         }
 
+        renderHeroSlide(state.heroIndex, false);
         renderCase(state.activeCase, false);
         updateDossier();
       }
@@ -2380,7 +2834,7 @@
         btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
       });
 
-      // Form Submission (Verified Google Apps Script Contract)
+      // Form Submission (Verified Google Apps Script Contract — unchanged)
       const form = qs('#inquiryForm');
       const submitBtn = qs('#submitBtn');
       const submitBtnText = qs('#submitBtnText');
@@ -2406,11 +2860,11 @@
           return;
         }
 
-        // Silently package configurator parameters + optional dimensions + user notes
-        const qty = QTY_TIERS[state.qtyIndex];
         const boxInfo = BOX_META[state.box];
+        const qty = boxInfo.tiers[state.qtyIndex] || boxInfo.tiers[0];
+        const isMax = qty === boxInfo.tiers[boxInfo.tiers.length - 1];
         const tierEn = getTierMeta(qty, state.box, 'en');
-        const finishesText = Array.from(state.finishes).map((k) => FINISH_LABELS[k].en).join(', ') || 'Standard CMYK';
+        const finishesText = Array.from(state.finishes).map((k) => FINISH_LABELS[k].en).join(', ') || 'Standard Finish';
         const l = qs('#dimL').value.trim();
         const w = qs('#dimW').value.trim();
         const h = qs('#dimH').value.trim();
@@ -2418,9 +2872,9 @@
 
         const detailsLines = [
           '[Brief Ref] ' + qs('#dossierId').textContent,
-          '[Architecture] ' + boxInfo.en.name + ' (' + boxInfo.zh.name + ')',
-          '[Estimated Qty] ' + (qty === 10000 ? '10,000+' : qty) + ' pcs',
-          '[Finishes & Inserts] ' + finishesText,
+          '[Craft Line] ' + boxInfo.en.name + ' (' + boxInfo.zh.name + ')',
+          '[Estimated Qty] ' + qty + (isMax ? '+' : '') + ' ' + boxInfo.en.unit,
+          '[Finishes & Details] ' + finishesText,
           '[Target Dimensions] ' + dimText,
           '[Recommended Route] ' + tierEn.ship + ' | Bulk: ' + tierEn.bulk
         ];
@@ -2487,7 +2941,9 @@
       });
 
       // Initialize
+      syncFinishUI();
       applyLanguage('en');
+      startHeroCycle();
     })();
   </script>
 </body>
